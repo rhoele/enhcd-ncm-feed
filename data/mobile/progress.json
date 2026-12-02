@@ -1,1 +1,1 @@
-{"schema_version":1,"timezone":"Asia/Shanghai","scanning":true,"phase":"new","done":2800,"total":9608,"percent":20,"hits":702,"ok":2795,"fail":5,"started_at":"2026-12-02T13:56:03.350Z","updated_at":"2026-12-02T14:47:39.245Z"}
+{"schema_version":1,"timezone":"Asia/Shanghai","scanning":false,"phase":"done","done":9608,"total":9608,"percent":100,"hits":1249,"ok":9603,"fail":5,"started_at":"2026-12-02T15:16:06.620Z","updated_at":"2026-12-02T15:56:56.415Z"}
