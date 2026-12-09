@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "timezone": "Asia/Shanghai",
-  "updated_at": "2026-12-09T04:56:01.239Z",
+  "updated_at": "2026-12-09T14:50:41.117Z",
   "latest_date": "2026-12-09",
   "days": 7,
   "artist_count": 9608,
@@ -9,40 +9,40 @@
   "dates": [
     {
       "date": "2026-12-09",
-      "count": 133,
-      "generated_at": "2026-12-09T04:56:01.239Z"
+      "count": 142,
+      "generated_at": "2026-12-09T14:50:41.117Z"
     },
     {
       "date": "2026-12-08",
       "count": 62,
-      "generated_at": "2026-12-09T04:56:01.239Z"
+      "generated_at": "2026-12-09T14:50:41.117Z"
     },
     {
       "date": "2026-12-07",
       "count": 74,
-      "generated_at": "2026-12-09T04:56:01.239Z"
+      "generated_at": "2026-12-09T14:50:41.117Z"
     },
     {
       "date": "2026-12-06",
       "count": 66,
-      "generated_at": "2026-12-09T04:56:01.239Z"
+      "generated_at": "2026-12-09T14:50:41.117Z"
     },
     {
       "date": "2026-12-05",
-      "count": 106,
-      "generated_at": "2026-12-09T04:56:01.239Z"
+      "count": 107,
+      "generated_at": "2026-12-09T14:50:41.117Z"
     },
     {
       "date": "2026-12-04",
-      "count": 634,
-      "generated_at": "2026-12-09T04:56:01.239Z"
+      "count": 635,
+      "generated_at": "2026-12-09T14:50:41.117Z"
     },
     {
       "date": "2026-12-03",
       "count": 105,
-      "generated_at": "2026-12-09T04:56:01.239Z"
+      "generated_at": "2026-12-09T14:50:41.117Z"
     }
   ],
-  "compilation_shard": 7,
+  "compilation_shard": 0,
   "compilation_shards": 8
 }
