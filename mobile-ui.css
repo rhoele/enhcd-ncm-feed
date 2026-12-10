@@ -8,12 +8,13 @@
 [hidden] { display: none !important; }
 :focus-visible { outline: 2px solid var(--md-primary); outline-offset: 3px; }
 .public-page #settingsDialog,
-.public-page #globalPanel,
-.public-page main > .mt-xl { display: none !important; }
+.public-page #globalPanel { display: none !important; }
+.public-page:not(.personal-page) .sp-local-only,
 .public-page:not(.personal-page) .preview-controls,
 .public-page:not(.personal-page) .track-preview-btn,
 .public-page:not(.personal-page) .track-collect-btn,
-.public-page:not(.personal-page) .album-collect-btn { display: none !important; }
+.public-page:not(.personal-page) .album-collect-btn,
+.public-page:not(.personal-page) .album-comment-btn { display: none !important; }
 .personal-settings { max-height: 90dvh; overscroll-behavior: contain; }
 .personal-settings fieldset { min-width: 0; border: 1px solid var(--md-outline); border-radius: 16px; padding: 16px; }
 .personal-settings select {

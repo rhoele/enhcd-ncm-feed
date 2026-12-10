@@ -163,3 +163,59 @@ test('NcmReadClient sets X-Apicache-Bypass and records latency stats', async () 
   assert.equal(typeof summary.avgMs, 'number');
   assert.equal(typeof summary.p95Ms, 'number');
 });
+
+const spotifyCatalog = require('../spotify-labels-catalog.js');
+test('spotify catalog covers requested bass/dnb labels and DnB Allstars anti-miss queries', () => {
+  const required = [
+    'Dark Machine Recs', 'Disciple', 'Killed It!', 'TELEFUZZ', 'Darkshire Sound',
+    'V Recordings', 'Fokuz Recordings', 'DeVice', 'YosH', 'Crucast',
+    'Sofa Sound', 'Mugic.us', 'Elevate Records', 'Galacy Records',
+    'Wobbles & Waffles', 'Soulvent Records', 'DnB Allstars Records'
+  ];
+  for (const name of required) {
+    const entry = spotifyCatalog.findCatalogEntry(name);
+    assert.ok(entry && entry.aliases.length >= 1, `missing catalog entry for ${name}`);
+  }
+  const dnbEntry = spotifyCatalog.findCatalogEntry('DnB Allstars Records');
+  const queries = spotifyCatalog.buildLabelQueries(dnbEntry, { rangeDays: 1, yearQuery: ' year:2026', mode: 'smart', heatTier: 'hot' });
+  assert.ok(queries.some(q => q.q.includes('label:"DnB Allstars Records" tag:new')));
+  assert.ok(queries.some(q => q.kind === 'artist' && q.q.includes('artist:"DnB Allstars"')));
+});
+
+test('spotify weekday heatmap ranks high-probability labels first', () => {
+  const hm = {
+    labels: {
+      'Sofa Sound': { ncm: [0, 0, 0, 0, 15, 2, 0], spo: [0, 0, 0, 0, 5, 0, 0] },
+      'V Recordings': { ncm: [0, 0, 0, 0, 0, 20, 0], spo: [0, 0, 0, 0, 0, 5, 0] }
+    }
+  };
+  const thuSofa = spotifyCatalog.computeDayHeat('Sofa Sound', 4, hm);
+  const thuV = spotifyCatalog.computeDayHeat('V Recordings', 4, hm);
+  assert.equal(thuSofa.tier, 'hot');
+  assert.equal(thuV.tier, 'cold');
+  const ordered = spotifyCatalog.planLabelScanOrder(['V Recordings', 'Sofa Sound'], 4, hm);
+  assert.equal(ordered[0].entry.name, 'Sofa Sound');
+});
+
+test('spotify to NetEase album fuzzy matcher scores exact & feat variants accurately', () => {
+  const sp = {
+    name: 'Size Up Vol.3',
+    artists: [{ name: 'DnB Allstars' }],
+    release_date: '2026-12-10',
+    label: 'DnB Allstars Records'
+  };
+  const hit = {
+    name: 'Size Up Vol.3',
+    artists: [{ name: 'DnB Allstars' }],
+    publishTime: Date.parse('2026-12-10T00:00:00+08:00'),
+    company: '华纳音乐'
+  };
+  const miss = {
+    name: 'Totally Unrelated Album',
+    artists: [{ name: 'Other Artist' }],
+    publishTime: Date.parse('2024-01-01T00:00:00Z'),
+    company: 'Other'
+  };
+  assert.ok(spotifyCatalog.scoreNcmAlbumMatch(sp, hit) >= 0.85);
+  assert.ok(spotifyCatalog.scoreNcmAlbumMatch(sp, miss) < 0.35);
+});

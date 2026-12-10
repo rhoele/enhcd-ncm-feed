@@ -6483,4 +6483,10 @@
     };
     return (fn) => new Promise((resolve,reject)=>{ queue.push({fn,resolve,reject}); next(); });
   }
+
+  window.__NAF_CARD_API__ = {
+    ensurePreviewBound: () => bindPreviewUI(loadSettings()),
+    loadSettings,
+    buildCardHTML
+  };
 })();

@@ -1,0 +1,127 @@
+name: 云端 Spotify 厂牌雷达扫描
+
+# 每日北京时间 00:15 触发（与 00:00 网易云主扫描共用 cloud-scan 并发锁，互不冲突）
+on:
+  schedule:
+    - cron: '15 0 * * *'
+      timezone: 'Asia/Shanghai'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: '扫描策略 (smart / hot / full)'
+        required: false
+        default: 'smart'
+      days:
+        description: '回溯天数（1~30，默认 7 天滚动窗口）'
+        required: false
+        default: '7'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cloud-scan
+  cancel-in-progress: false
+
+env:
+  TZ: Asia/Shanghai
+
+jobs:
+  spotify-labels-scan:
+    name: Spotify 厂牌快照扫描与网易云关联
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: 拉取 gh-pages
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+
+      - name: 准备 Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 检查公开配置隐私
+        run: node scripts/lib/check-public.js .
+
+      - name: 运行单元测试
+        run: node --test scripts/test-public.js
+
+      - name: 缓存 NeteaseCloudMusicApi 依赖
+        id: ncm-cache
+        uses: actions/cache@v4
+        with:
+          path: /tmp/ncm-api/node_modules
+          key: ${{ runner.os }}-ncm-api-4.32.0
+
+      - name: 安装 NeteaseCloudMusicApi（缓存未命中时）
+        if: steps.ncm-cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p /tmp/ncm-api
+          npm install --no-save --omit=dev --prefix /tmp/ncm-api NeteaseCloudMusicApi@4.32.0
+
+      - name: 启动网易云 API 服务（用于专辑匹配与曲目关联）
+        env:
+          PORT: '3100'
+        run: |
+          node scripts/lib/patch-ncm-keepalive.js /tmp/ncm-api/node_modules/NeteaseCloudMusicApi/util/request.js || true
+          NODE_ENV=production HOST=127.0.0.1 PORT=3100 \
+            node /tmp/ncm-api/node_modules/NeteaseCloudMusicApi/app.js > /tmp/ncm-api.log 2>&1 &
+          for i in $(seq 1 45); do
+            if curl -sf "http://127.0.0.1:3100/album/new?area=ALL&limit=1" > /dev/null; then
+              echo "NeteaseCloudMusicApi 已就绪（${i}s 内）"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "::error::网易云 API 启动超时"
+          tail -n 40 /tmp/ncm-api.log
+          exit 1
+
+      - name: 执行 Spotify 厂牌热力扫描与网易云匹配
+        env:
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_REFRESH_TOKEN: ${{ secrets.SPOTIFY_REFRESH_TOKEN }}
+          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+          NAF_NCM_COOKIE: ${{ secrets.NETEASE_MUSIC_U }}
+        run: |
+          node scripts/cloud-spotify-scan.js \
+            --out . \
+            --api http://127.0.0.1:3100 \
+            --days "${{ github.event.inputs.days || 7 }}" \
+            --mode "${{ github.event.inputs.mode || 'smart' }}" \
+            --concurrency 4
+
+      - name: 提交并推送 Spotify 快照
+        run: |
+          git config user.name  "naf-scan-bot"
+          git config user.email "naf-scan-bot@users.noreply.github.com"
+
+          cleanup_rebase_state() {
+            git rebase --abort >/dev/null 2>&1 || true
+            rm -rf .git/rebase-merge .git/rebase-apply
+          }
+
+          cleanup_rebase_state
+          git add data/mobile/spotify
+          if git diff --cached --quiet; then
+            echo "Spotify 快照无变化，跳过提交"
+            exit 0
+          fi
+          git commit -m "chore(spotify): 云端厂牌快照 $(TZ=Asia/Shanghai date +'%Y-%m-%d %H:%M')"
+          for i in 1 2 3 4 5; do
+            if git push origin gh-pages; then
+              echo "Spotify 快照已推送（第 $i 次尝试）"
+              exit 0
+            fi
+            echo "第 $i 次推送失败，同步远端后重试…"
+            cleanup_rebase_state
+            git fetch origin gh-pages || true
+            if ! git rebase origin/gh-pages; then
+              cleanup_rebase_state
+            fi
+            sleep $((i * 5))
+          done
+          echo "::error::Spotify 快照推送连续 5 次失败"
+          exit 1
