@@ -584,30 +584,45 @@
       : (t === 'cold' ? '<span class="sp-heat-tag is-cold">低频</span>' : '<span class="sp-heat-tag is-warm">常规</span>');
 
     return `
-      <div class="sp-heat-head">
+      <div class="sp-heat-meta">
         <span>厂牌（按${WEEKDAY_LABELS[dow]}活跃度排序，展示前 ${topRows.length}/${planned.length} 个）</span>
-        <div class="sp-heat-weekdays">
-          ${DISPLAY_DOW_ORDER.map(d => `<span class="${d === dow ? 'is-today' : ''}">${WEEKDAY_LABELS[d].replace('周', '')}</span>`).join('')}
+        <div class="sp-heat-legend">
+          <span>低</span>
+          <i class="sp-heat-cell lvl-0"></i>
+          <i class="sp-heat-cell lvl-1"></i>
+          <i class="sp-heat-cell lvl-2"></i>
+          <i class="sp-heat-cell lvl-3"></i>
+          <i class="sp-heat-cell lvl-4"></i>
+          <span>高 · 金框=目标日(${WEEKDAY_LABELS[dow]})</span>
         </div>
       </div>
-      <div class="sp-heat-list">
-        ${topRows.map(({ entry, heat }) => `
-          <div class="sp-heat-row">
-            <div class="sp-heat-label" title="${escapeAttr(entry.name)} · 历史样本 ${heat.realSamples}">
-              ${tierBadge(heat.tier)}
-              <span class="sp-heat-name">${escapeHtml(entry.name)}</span>
-              <span class="sp-heat-sample">${heat.realSamples > 0 ? `${heat.realSamples}条` : '先验'}</span>
-            </div>
-            <div class="sp-heat-cells">
-              ${DISPLAY_DOW_ORDER.map(d => {
-                const p = heat.probs[d] || 0;
-                const level = p >= 0.35 ? 4 : (p >= 0.22 ? 3 : (p >= 0.12 ? 2 : (p >= 0.05 ? 1 : 0)));
-                const rawCnt = (heat.ncm[d] || 0) + (heat.spo[d] || 0);
-                return `<span class="sp-heat-cell lvl-${level}${d === dow ? ' is-today' : ''}" title="${WEEKDAY_LABELS[d]} 概率 ${(p * 100).toFixed(0)}%（实测 ${rawCnt}）">${rawCnt > 0 ? rawCnt : ''}</span>`;
-              }).join('')}
-            </div>
+      <div class="sp-heat-table">
+        <div class="sp-heat-head">
+          <span>厂牌名称 / 样本数</span>
+          <div class="sp-heat-weekdays">
+            ${DISPLAY_DOW_ORDER.map(d => `<span class="${d === dow ? 'is-today' : ''}">${WEEKDAY_LABELS[d].replace('周', '')}</span>`).join('')}
           </div>
-        `).join('')}
+        </div>
+        <div class="sp-heat-list">
+          ${topRows.map(({ entry, heat }) => `
+            <div class="sp-heat-row">
+              <div class="sp-heat-label" title="${escapeAttr(entry.name)} · 历史样本 ${heat.realSamples}">
+                ${tierBadge(heat.tier)}
+                <span class="sp-heat-name">${escapeHtml(entry.name)}</span>
+                <span class="sp-heat-sample">${heat.realSamples > 0 ? `${heat.realSamples}条` : '先验'}</span>
+              </div>
+              <div class="sp-heat-cells">
+                ${DISPLAY_DOW_ORDER.map(d => {
+                  const p = heat.probs[d] || 0;
+                  const level = p >= 0.35 ? 4 : (p >= 0.22 ? 3 : (p >= 0.12 ? 2 : (p >= 0.05 ? 1 : 0)));
+                  const rawCnt = (heat.ncm[d] || 0) + (heat.spo[d] || 0);
+                  const dayShort = WEEKDAY_LABELS[d].replace('周', '');
+                  return `<span class="sp-heat-cell lvl-${level}${d === dow ? ' is-today' : ''}" data-day="${dayShort}" title="${WEEKDAY_LABELS[d]} 概率 ${(p * 100).toFixed(0)}%（实测 ${rawCnt}）">${rawCnt > 0 ? rawCnt : ''}</span>`;
+                }).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
       </div>
     `;
   }
@@ -1231,7 +1246,13 @@
       if (!res.ok) {
         throw new Error(data?.message || `HTTP ${res.status}`);
       }
-      logStatus(`✅ 已导出到云端快照（${data.latestDate || targetDate} · ${data.writtenItems || spResults.length} 张专辑 / ${data.matchedNcmCount || 0} 条网易云关联），请提交并推送 D:\\netease-artist-feed-ghpages 到 GitHub (gh-pages) 生效。`);
+      if (data.pushed) {
+        logStatus(`✅ 已导出并自动推送到云端 GitHub Pages（${data.latestDate || targetDate} · ${data.writtenItems || spResults.length} 张专辑 / ${data.matchedNcmCount || 0} 条网易云关联${data.commitSha ? ` · commit ${String(data.commitSha).slice(0, 7)}` : ''}），约 1 分钟内线上生效。`);
+      } else if (data.pushError) {
+        logStatus(`⚠️ 已写入云端仓库（${data.latestDate || targetDate} · ${data.writtenItems || spResults.length} 张专辑），但自动推送失败：${data.pushError}。请手动推送 D:\\netease-artist-feed-ghpages 到 gh-pages。`, 'warn');
+      } else {
+        logStatus(`✅ 已导出到云端快照（${data.latestDate || targetDate} · ${data.writtenItems || spResults.length} 张专辑 / ${data.matchedNcmCount || 0} 条网易云关联）。`);
+      }
     } catch (e) {
       logStatus(`❌ 导出到云端快照失败：${e?.message || e}`, 'err');
     } finally {

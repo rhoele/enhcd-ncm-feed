@@ -1473,24 +1473,67 @@ main {
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
   flex-wrap: wrap;
 }
 
-.sp-heat-head {
+.sp-heat-meta {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+
+.sp-heat-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   font-size: 11.5px;
   color: var(--text-muted);
-  padding-bottom: 6px;
+}
+
+.sp-heat-legend i.sp-heat-cell {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  line-height: 14px;
+  border-radius: 3px;
+}
+
+.sp-heat-table {
+  max-height: 420px;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  background: rgba(12, 15, 22, 0.72);
+}
+
+.sp-heat-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) 238px;
+  gap: 12px;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 9px 12px;
+  background: rgba(14, 17, 24, 0.96);
+  backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border-light);
 }
 
 .sp-heat-weekdays,
 .sp-heat-cells {
   display: grid;
-  grid-template-columns: repeat(7, 28px);
+  grid-template-columns: repeat(7, 30px);
   gap: 4px;
   text-align: center;
 }
@@ -1501,21 +1544,21 @@ main {
 }
 
 .sp-heat-list {
-  max-height: 300px;
-  overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  margin-top: 6px;
 }
 
 .sp-heat-row {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) 238px;
+  gap: 12px;
   align-items: center;
-  gap: 10px;
-  padding: 4px 6px;
-  border-radius: 6px;
+  padding: 7px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.sp-heat-row:nth-child(even) {
+  background: rgba(255, 255, 255, 0.015);
 }
 
 .sp-heat-row:hover {
@@ -1527,11 +1570,11 @@ main {
   align-items: center;
   gap: 8px;
   min-width: 0;
-  flex: 1 1 auto;
 }
 
 .sp-heat-name {
-  font-size: 12.5px;
+  font-size: 13px;
+  font-weight: 500;
   color: var(--text-main);
   white-space: nowrap;
   overflow: hidden;
@@ -1556,12 +1599,12 @@ main {
 .sp-heat-tag.is-cold { background: rgba(255, 255, 255, 0.06); color: var(--text-muted); }
 
 .sp-heat-cell {
-  height: 22px;
-  line-height: 22px;
-  border-radius: 4px;
-  font-size: 10.5px;
+  height: 24px;
+  line-height: 24px;
+  border-radius: 5px;
+  font-size: 11px;
   font-variant-numeric: tabular-nums;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.88);
 }
 .sp-heat-cell.lvl-0 { background: rgba(255, 255, 255, 0.04); color: transparent; }
 .sp-heat-cell.lvl-1 { background: rgba(29, 185, 84, 0.18); }

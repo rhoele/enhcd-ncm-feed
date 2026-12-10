@@ -1631,7 +1631,9 @@
   });
 
   // 扫码登录（通过 NeteaseCloudMusicApi）
-  els.qrLogin?.addEventListener('click', async () => {
+  els.qrLogin?.addEventListener('click', async (ev) => {
+    ev?.preventDefault?.();
+    ev?.stopPropagation?.();
     const cfg = loadSettings();
     // 直接读取当前输入框的值，未保存也可使用
     const base = (els.apiBase?.value?.trim() || cfg.apiBase || '').trim();
@@ -1655,13 +1657,13 @@
     }
     els.qrStatus.textContent = '正在生成二维码…';
     els.qrImg.src = '';
-    els.qrDialog.showModal();
+    if(!els.qrDialog.open) els.qrDialog.showModal();
     try{
       const ts = Date.now();
-      const keyData = await fetchJSON(new URL(`/login/qr/key?timestamp=${ts}`, apiBaseUrl));
+      const keyData = await fetchJSON(new URL(`/login/qr/key?timestamp=${ts}`, apiBaseUrl), undefined, { throttle: false });
       const key = keyData?.data?.unikey;
       if(!key) throw new Error('未获取到二维码 key');
-      const createData = await fetchJSON(new URL(`/login/qr/create?key=${encodeURIComponent(key)}&qrimg=1&timestamp=${Date.now()}`, apiBaseUrl));
+      const createData = await fetchJSON(new URL(`/login/qr/create?key=${encodeURIComponent(key)}&qrimg=1&timestamp=${Date.now()}`, apiBaseUrl), undefined, { throttle: false });
       const img = createData?.data?.qrimg;
       if(!img) throw new Error('未获取到二维码图片');
       els.qrImg.src = img;
@@ -1673,7 +1675,7 @@
         if(stopped) return;
         try{
           const checkUrl = new URL(`/login/qr/check?key=${encodeURIComponent(key)}&timestamp=${Date.now()}`, apiBaseUrl);
-          const res = await fetchJSON(checkUrl, undefined, { acceptCodes: [800, 801, 802, 803] });
+          const res = await fetchJSON(checkUrl, undefined, { acceptCodes: [800, 801, 802, 803], throttle: false });
           const code = res?.code;
           if(code === 801){
             els.qrStatus.textContent = '等待扫码…';
@@ -1689,6 +1691,7 @@
               let s = writeSettingsObject({ apiBase: apiBaseUrl.toString(), cookie });
               try{
                 s = await refreshNcmCookie(s);
+                bindSettingsUI(s);
                 const probe = await probeNcmAuth(s);
                 els.qrStatus.textContent = probe?.cookie?.hasCsrf
                   ? '登录成功，Cookie 已补全写入设置'

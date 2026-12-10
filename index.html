@@ -9,8 +9,8 @@
   <!-- 界面字体 Allo（SIL OFL 1.1，可商用）。它没有中文字形，中文会自动回退到系统字体。 -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/allo-font@1.1.0/allo.css" />
-  <link rel="stylesheet" href="styles.css?v=20261210-sp3" />
-  <link rel="stylesheet" href="mobile-ui.css?v=20261210-sp3">
+  <link rel="stylesheet" href="styles.css?v=20261210-sp4" />
+  <link rel="stylesheet" href="mobile-ui.css?v=20261210-sp4">
 </head>
 <body>
   <header class="topbar">
@@ -200,7 +200,7 @@
         <textarea id="cookie" rows="4" placeholder="示例：MUSIC_U=...; __remember_me=true; NMTID=...;"></textarea>
       </label>
       <div class="inline-actions">
-        <button id="qrLogin" class="btn">扫码登录（推荐）</button>
+        <button id="qrLogin" type="button" class="btn">扫码登录（推荐）</button>
         <a id="openWeb" class="btn" href="#" onclick="return false;">打开网易云网页</a>
       </div>
       <label>
@@ -208,14 +208,14 @@
         <textarea id="manualArtistIds" rows="3" placeholder="如：2116,5781,12429072"></textarea>
         <div class="inline-actions">
           <input id="manualArtistName" type="text" placeholder="按艺人名搜索并加入，例如：Said The Sky" />
-          <button id="addArtistByName" class="btn" onclick="return false;">添加</button>
+          <button id="addArtistByName" type="button" class="btn" onclick="return false;">添加</button>
         </div>
         <small id="addArtistStatus" class="hint"></small>
         <div class="inline-actions">
           <input id="importIdsFile" type="file" accept=".txt,.csv" />
-          <button id="btnImportIds" class="btn" onclick="return false;">导入 IDs 文件</button>
-          <button id="btnExportFollow" class="btn" onclick="return false;">导出关注窗口快照</button>
-          <button id="btnExportFollowJson" class="btn" onclick="return false;">导出关注 (JSON)</button>
+          <button id="btnImportIds" type="button" class="btn" onclick="return false;">导入 IDs 文件</button>
+          <button id="btnExportFollow" type="button" class="btn" onclick="return false;">导出关注窗口快照</button>
+          <button id="btnExportFollowJson" type="button" class="btn" onclick="return false;">导出关注 (JSON)</button>
         </div>
         <small id="importIdsStatus" class="hint"></small>
       </label>
@@ -433,7 +433,7 @@
 
   <script>window.__ENHANCED_MODE__ = true;</script>
   <script src="seed-settings.js"></script>
-  <script src="app.js?v=20261210-sp3"></script>
+  <script src="app.js?v=20261210-sp4"></script>
   <script>
   (function(){
     try {
@@ -646,8 +646,8 @@
     } catch(e){}
   })();
   </script>
-<script src="spotify-labels-catalog.js?v=20261210-sp3"></script>
-  <script src="spotify-module.js?v=20261210-sp3"></script>
+<script src="spotify-labels-catalog.js?v=20261210-sp4"></script>
+  <script src="spotify-module.js?v=20261210-sp4"></script>
 </body>
 <style>
 /* 简易进度条样式（仅增强版使用） */
