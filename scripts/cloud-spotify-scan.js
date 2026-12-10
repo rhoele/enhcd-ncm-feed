@@ -333,7 +333,8 @@ async function main() {
     console.log(`[Spotify-Cloud] NetEase label fallback collected ${allItems.length} releases across ${dayKeys.length} days.`);
   } else {
     const { token, authType } = await getSpotifyAccessToken({ clientId, refreshToken, clientSecret });
-    console.log(`[Spotify-Cloud] Authenticated via ${authType}, mode=${opts.mode}, days=${opts.days}`);
+    const market = String(process.env.SPOTIFY_MARKET || 'NZ').trim().toUpperCase() || 'NZ';
+    console.log(`[Spotify-Cloud] Authenticated via ${authType}, mode=${opts.mode}, days=${opts.days}, market=${market}`);
 
   const todayDow = catalog.beijingWeekday(Date.now());
   let planList = catalog.planLabelScanOrder(catalog.LABEL_CATALOG, todayDow, heatmapStore, 'all');
@@ -366,7 +367,7 @@ async function main() {
         const observed = [];
         for (const qSpec of queries) {
           for (let page = 0; page < qSpec.maxPages; page++) {
-            const u = `https://api.spotify.com/v1/search?q=${encodeURIComponent(qSpec.q)}&type=album&limit=10&offset=${page * 10}&market=US`;
+            const u = `https://api.spotify.com/v1/search?q=${encodeURIComponent(qSpec.q)}&type=album&limit=10&offset=${page * 10}&market=${encodeURIComponent(market)}`;
             const data = await fetchSpotifyJson(u, token);
             const items = data?.albums?.items || [];
             for (const it of items) {
@@ -390,7 +391,7 @@ async function main() {
           let meta = albumMetaCache.get(item.id);
           if (meta === undefined) {
             try {
-              const det = await fetchSpotifyJson(`https://api.spotify.com/v1/albums/${encodeURIComponent(item.id)}?market=US`, token, 2);
+              const det = await fetchSpotifyJson(`https://api.spotify.com/v1/albums/${encodeURIComponent(item.id)}?market=${encodeURIComponent(market)}`, token, 2);
               meta = det ? { label: String(det.label || '').trim(), album_type: det.album_type || '' } : null;
             } catch (e) {
               if (e.status === 401 || e.status === 403) throw e;

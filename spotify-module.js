@@ -13,6 +13,7 @@
   const SP_LABEL_SCAN_CACHE_KEY = 'spotify-label-scan-cache-v1';
   const SP_HEATMAP_LIVE_KEY = 'spotify-label-heatmap-live-v1';
   const SP_LABEL_CACHE_TTL_MS = 12 * 3600 * 1000;
+  const SP_EMPTY_CACHE_TTL_MS = 15 * 60 * 1000;
   const WEEKDAY_LABELS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
   const DISPLAY_DOW_ORDER = [1, 2, 3, 4, 5, 6, 0];
 
@@ -36,6 +37,20 @@
   let spAutoPublishPending = false;
 
   function getEl(id) { return document.getElementById(id); }
+
+  function getBeijingTodayStr() {
+    return new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
+  }
+
+  function getSelectedSpMarket() {
+    const selVal = String(getEl('spScanMarket')?.value || '').trim().toUpperCase();
+    if (/^[A-Z]{2}$/.test(selVal)) return selVal;
+    const saved = String(STORE.getItem('sp_scan_market') || '').trim().toUpperCase();
+    if (/^[A-Z]{2}$/.test(saved)) return saved;
+    const cfgMarket = String(getSettingsObj()?.spotifyMarket || '').trim().toUpperCase();
+    if (/^[A-Z]{2}$/.test(cfgMarket) && cfgMarket !== 'US') return cfgMarket;
+    return 'NZ';
+  }
 
   function isPublicReadOnly() {
     return Boolean(window.NAF_PUBLIC_MODE && !window.NAF_PERSONAL_MODE);
@@ -472,7 +487,8 @@
     if (cached && cached.ts && (Date.now() - cached.ts) < 7 * 24 * 3600 * 1000) {
       return cached;
     }
-    const dUrl = `https://api.spotify.com/v1/albums/${encodeURIComponent(id)}?market=US`;
+    const market = String(opts.market || getSelectedSpMarket()).trim().toUpperCase() || 'NZ';
+    const dUrl = `https://api.spotify.com/v1/albums/${encodeURIComponent(id)}?market=${encodeURIComponent(market)}`;
     try {
       const d = await fetchSpotifyWithRetry(dUrl, token, { maxRetries: 2, allowWhenIdle: opts.allowWhenIdle });
       if (d && d.id) {
@@ -889,11 +905,13 @@
   async function scanSingleLabelEntry(planItem, ctx) {
     const { entry, heat } = planItem;
     const label = entry.name;
-    const { dayLabelCache, validDates, yearQ, range, mode, token, albumMetaCache, resultsMap } = ctx;
+    const { dayLabelCache, validDates, yearQ, range, mode, market, token, albumMetaCache, resultsMap } = ctx;
 
     const cachedEntry = dayLabelCache[label];
+    const hasCachedItems = Array.isArray(cachedEntry?.items) && cachedEntry.items.length > 0;
+    const cacheTtl = hasCachedItems ? SP_LABEL_CACHE_TTL_MS : SP_EMPTY_CACHE_TTL_MS;
     const cacheCompatible = cachedEntry
-      && (Date.now() - Number(cachedEntry.ts || 0)) < SP_LABEL_CACHE_TTL_MS
+      && (Date.now() - Number(cachedEntry.ts || 0)) < cacheTtl
       && (mode === 'hot' || cachedEntry.mode === mode || cachedEntry.mode === 'full');
 
     if (cacheCompatible) {
@@ -921,7 +939,7 @@
       for (let page = 0; page < qSpec.maxPages; page++) {
         if (!spIsSearching) break;
         const offset = page * 10;
-        const url = `https://api.spotify.com/v1/search?q=${encodeURIComponent(qSpec.q)}&type=album&limit=10&offset=${offset}&market=US`;
+        const url = `https://api.spotify.com/v1/search?q=${encodeURIComponent(qSpec.q)}&type=album&limit=10&offset=${offset}&market=${encodeURIComponent(market)}`;
         const res = await fetchSpotifyWithRetry(url, token, { maxRetries: 4 });
         const items = res?.albums?.items || [];
         for (const item of items) {
@@ -952,7 +970,7 @@
         const { item, queryKind } = candidateEntries[cIdx++];
         let meta = null;
         try {
-          meta = await fetchSingleAlbumMeta(item.id, token, albumMetaCache);
+          meta = await fetchSingleAlbumMeta(item.id, token, albumMetaCache, { market });
         } catch (detailErr) {
           if (detailErr && (detailErr.status === 401 || detailErr.status === 403)) {
             console.warn('[SpotifyEnhanced] Single album detail rejected, using search metadata:', detailErr.message);
@@ -993,8 +1011,9 @@
       }
 
       const curYear = new Date().getFullYear();
+      const market = getSelectedSpMarket();
       const sData = await fetchSpotifyWithRetry(
-        `https://api.spotify.com/v1/search?q=${encodeURIComponent(`label:"Monstercat" year:${curYear}`)}&type=album&limit=3&offset=0&market=US`,
+        `https://api.spotify.com/v1/search?q=${encodeURIComponent(`label:"Monstercat" year:${curYear}`)}&type=album&limit=3&offset=0&market=${encodeURIComponent(market)}`,
         token,
         { maxRetries: 1, allowWhenIdle: true }
       );
@@ -1002,7 +1021,7 @@
       let detailInfo = '无候选专辑可测详情';
       if (items[0]) {
         const metaCache = loadJsonStore(SP_ALBUM_META_CACHE_KEY);
-        const meta = await fetchSingleAlbumMeta(items[0].id, token, metaCache, { allowWhenIdle: true });
+        const meta = await fetchSingleAlbumMeta(items[0].id, token, metaCache, { allowWhenIdle: true, market });
         saveJsonStore(SP_ALBUM_META_CACHE_KEY, metaCache);
         detailInfo = meta ? `单张专辑详情正常（label: "${meta.label || 'API未返回'}"）` : '单张专辑详情未返回';
         const itemObj = { ...items[0], label: meta?.label || 'Monstercat', matchedLabel: 'Monstercat', category: 'house-trance' };
@@ -1033,24 +1052,23 @@
     window.__stopSpotifyAppScan = true;
 
     let dateStr = getEl('spBatchDate')?.value;
-    if (!dateStr && getEl('spBatchDate')) {
-      getEl('spBatchDate').valueAsDate = new Date();
-      dateStr = getEl('spBatchDate').value;
+    if (!dateStr) {
+      dateStr = getBeijingTodayStr();
+      if (getEl('spBatchDate')) getEl('spBatchDate').value = dateStr;
     }
     const range = Math.max(1, Math.min(30, parseInt(getEl('spBatchDays')?.value || '1', 10) || 1));
     spScanMode = getEl('spScanMode')?.value || spScanMode || 'smart';
+    const market = getSelectedSpMarket();
 
-    const targetDateObj = new Date(dateStr || Date.now());
+    const baseUtcMs = Date.parse(`${dateStr}T00:00:00Z`) || Date.parse(`${getBeijingTodayStr()}T00:00:00Z`);
     const validDates = new Set();
     for (let i = -1; i < range; i++) {
-      const d = new Date(targetDateObj);
-      d.setDate(d.getDate() - i);
-      validDates.add(d.toISOString().split('T')[0]);
+      validDates.add(new Date(baseUtcMs - i * 86400000).toISOString().slice(0, 10));
     }
-    const year = targetDateObj.getFullYear();
-    const prevYearObj = new Date(targetDateObj);
-    prevYearObj.setDate(prevYearObj.getDate() - (range + 1));
-    const yearQ = (prevYearObj.getFullYear() !== year) ? ` year:${prevYearObj.getFullYear()}-${year}` : ` year:${year}`;
+    const baseDateObj = new Date(baseUtcMs);
+    const year = baseDateObj.getUTCFullYear();
+    const prevYearObj = new Date(baseUtcMs - (range + 1) * 86400000);
+    const yearQ = (prevYearObj.getUTCFullYear() !== year) ? ` year:${prevYearObj.getUTCFullYear()}-${year}` : ` year:${year}`;
 
     spIsSearching = true;
     spScanStartedAt = Date.now();
@@ -1075,7 +1093,7 @@
 
     const albumMetaCache = loadJsonStore(SP_ALBUM_META_CACHE_KEY);
     const scanCacheAll = loadJsonStore(SP_LABEL_SCAN_CACHE_KEY);
-    const cacheDayKey = `${dateStr}_r${range}`;
+    const cacheDayKey = `${dateStr}_r${range}_${market}`;
     if (!scanCacheAll[cacheDayKey] || typeof scanCacheAll[cacheDayKey] !== 'object') {
       scanCacheAll[cacheDayKey] = {};
     }
@@ -1113,6 +1131,7 @@
             yearQ,
             range,
             mode: spScanMode,
+            market,
             token: spAccessToken,
             albumMetaCache,
             resultsMap
@@ -1206,7 +1225,7 @@
   };
 
   window.showSpMockCard = async function () {
-    const todayStr = new Date().toISOString().split('T')[0];
+    const todayStr = getBeijingTodayStr();
     const mockItem = {
       id: 'mock_sizeup_vol3',
       name: 'Size Up Vol.3',
@@ -1244,7 +1263,7 @@
       btn.textContent = '导出中…';
     }
     try {
-      const targetDate = getEl('spBatchDate')?.value || new Date().toISOString().slice(0, 10);
+      const targetDate = getEl('spBatchDate')?.value || getBeijingTodayStr();
       const res = await fetch(getScanBackendUrl('/api/spotify-snapshot/publish'), {
         method: 'POST',
         credentials: 'include',
@@ -1289,7 +1308,7 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `spotify_labels_${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `spotify_labels_${getBeijingTodayStr()}.csv`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -1377,11 +1396,12 @@
 
   function restoreCachedLocalDayResults() {
     if (isPublicReadOnly()) return;
-    const dateStr = getEl('spBatchDate')?.value || new Date().toISOString().split('T')[0];
+    const dateStr = getEl('spBatchDate')?.value || getBeijingTodayStr();
     const range = Math.max(1, Math.min(30, parseInt(getEl('spBatchDays')?.value || '1', 10) || 1));
-    const cacheDayKey = `${dateStr}_r${range}`;
+    const market = getSelectedSpMarket();
+    const cacheDayKey = `${dateStr}_r${range}_${market}`;
     const scanCacheAll = loadJsonStore(SP_LABEL_SCAN_CACHE_KEY);
-    const dayCache = scanCacheAll[cacheDayKey];
+    const dayCache = scanCacheAll[cacheDayKey] || scanCacheAll[`${dateStr}_r${range}`];
     if (!dayCache || typeof dayCache !== 'object') {
       renderFilteredSpotifyResults();
       return;
@@ -1499,7 +1519,17 @@
         }
       }
       if (getEl('spBatchDate') && !getEl('spBatchDate').value) {
-        getEl('spBatchDate').valueAsDate = new Date();
+        getEl('spBatchDate').value = getBeijingTodayStr();
+      }
+      const mSel = getEl('spScanMarket');
+      if (mSel) {
+        mSel.value = getSelectedSpMarket();
+        if (!mSel.__spBound) {
+          mSel.__spBound = true;
+          mSel.addEventListener('change', () => {
+            try { STORE.setItem('sp_scan_market', mSel.value || 'NZ'); } catch {}
+          });
+        }
       }
 
       bindPanelEvents();

@@ -9,8 +9,8 @@
   <!-- 界面字体 Allo（SIL OFL 1.1，可商用）。它没有中文字形，中文会自动回退到系统字体。 -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/allo-font@1.1.0/allo.css" />
-  <link rel="stylesheet" href="styles.css?v=20261210-sp5" />
-  <link rel="stylesheet" href="mobile-ui.css?v=20261210-sp5">
+  <link rel="stylesheet" href="styles.css?v=20261211-sp6" />
+  <link rel="stylesheet" href="mobile-ui.css?v=20261211-sp6">
 </head>
 <body>
   <header class="topbar">
@@ -116,6 +116,17 @@
                 <option value="smart" selected>智能热力提速（全覆盖）</option>
                 <option value="hot">今日高热极速</option>
                 <option value="full">全量深度扫描</option>
+              </select>
+            </label>
+            <label class="sp-field sp-local-only">
+              市场
+              <select id="spScanMarket">
+                <option value="NZ" selected>NZ (最早解锁)</option>
+                <option value="SG">SG (新加坡)</option>
+                <option value="AU">AU (澳洲)</option>
+                <option value="JP">JP (日本)</option>
+                <option value="GB">GB (英国)</option>
+                <option value="US">US (美国)</option>
               </select>
             </label>
             <button id="btnSpBatchStart" class="btn primary sm sp-local-only" onclick="window.startSpBatchSearch(); return false;">开始智能扫描</button>
@@ -436,7 +447,7 @@
 
   <script>window.__ENHANCED_MODE__ = true;</script>
   <script src="seed-settings.js"></script>
-  <script src="app.js?v=20261210-sp5"></script>
+  <script src="app.js?v=20261211-sp6"></script>
   <script>
   (function(){
     try {
@@ -649,8 +660,8 @@
     } catch(e){}
   })();
   </script>
-<script src="spotify-labels-catalog.js?v=20261210-sp5"></script>
-  <script src="spotify-module.js?v=20261210-sp5"></script>
+<script src="spotify-labels-catalog.js?v=20261211-sp6"></script>
+  <script src="spotify-module.js?v=20261211-sp6"></script>
 </body>
 <style>
 /* 简易进度条样式（仅增强版使用） */
