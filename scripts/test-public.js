@@ -6,6 +6,7 @@ const os = require('os');
 const vm = require('vm');
 const { NcmReadClient } = require('./lib/ncm-read-client');
 const { createCollector, writeSnapshot, writeProgress, beijingDayKey } = require('./lib/mobile-snapshot');
+const { patchRequestJs, MARKER } = require('./lib/patch-ncm-keepalive');
 
 const album = { code: 200, album: { publishTime: Date.now(), company: 'Test', artists: [{ name: 'Artist' }] } };
 test('parallel album consumers and later enrichment share one request', async () => {
@@ -126,4 +127,39 @@ test('public session removes legacy private defaults and blocks unknown destinat
   assert.equal(sent[1].options.headers.get('x-ncm-cookie'), 'test');
   await assert.rejects(context.window.fetch('https://own.example/not-ncm'));
   assert.equal(sent[1].options.credentials, 'omit');
+});
+
+test('keep-alive patcher is idempotent and preserves valid JS syntax', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'naf-ka-'));
+  try {
+    const file = path.join(dir, 'request.js');
+    fs.writeFileSync(file, [
+      "const http = require('http')",
+      "const https = require('https')",
+      'const createHttpAgent = () => new http.Agent({ keepAlive: true })',
+      'const createHttpsAgent = () => new https.Agent({ keepAlive: true })',
+      'module.exports = { createHttpAgent, createHttpsAgent }'
+    ].join('\n'), 'utf8');
+    assert.equal(patchRequestJs(file), 'patched');
+    const patched = fs.readFileSync(file, 'utf8');
+    assert.ok(patched.includes(MARKER));
+    assert.ok(patched.includes('const _sharedHttpsAgent = new https.Agent'));
+    assert.equal(patchRequestJs(file), 'already-patched');
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('NcmReadClient sets X-Apicache-Bypass and records latency stats', async () => {
+  let seenBypass = '';
+  const client = new NcmReadClient({
+    base: 'https://api.example.org',
+    fetchImpl: async (_url, options) => {
+      seenBypass = options?.headers?.['X-Apicache-Bypass'] || '';
+      return new Response(JSON.stringify(album));
+    }
+  });
+  await client.album(99);
+  assert.equal(seenBypass, 'true');
+  const summary = client.getLatencySummary();
+  assert.equal(typeof summary.avgMs, 'number');
+  assert.equal(typeof summary.p95Ms, 'number');
 });

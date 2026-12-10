@@ -5,31 +5,25 @@
  * 云端（GitHub Actions）逐艺人扫描，产出与本地 export-mobile-snapshot.js 完全同构的
  * data/mobile/ 静态快照，供移动端只读浏览。
  *
- * 扫描逻辑复刻本地 start-static.js 的 fetchArtistOwnedAlbumSnapshotBackend：
- *   对每个艺人调 GET {api}/artist/album?id=<id>&limit=100，取 hotAlbums，按发行日期归档。
+ * 模式支持：
+ *   - 默认模式：全量新作扫描 + 合辑分片 + 厂牌补齐
+ *   - --no-compilations：新作主扫描 + 厂牌补齐（保留已有合辑条目与分片游标，供每日 00:00 主任务 ≤10min 完成）
+ *   - --compilations-only：合辑分片独立扫描（保留已有新作与合辑条目，延迟按需校验所属专辑，供独立工作流运行）
  *
- * 「合辑参与」另走一条通道（复刻 start-static.js 的 scanArtistCompilationBackend）：
- *   GET /artist/songs?id=<id>&order=time 取近期单曲，其中不属于本人 hotAlbums 的候选专辑
- *   再逐个 GET /album?id 拿发行时间；落在窗口内的记为该艺人参与的合辑。
- *   实测每位艺人约产生 5 个候选专辑，全量一次要 6.9 万请求（约 3 小时），远超单 job 上限，
- *   因此按 --compilation-shards 轮转分片：每次只扫 1/N 的艺人，并把已确认的专辑发行日期
- *   写进 data/mobile/album-dates.json，跨次累积（旧专辑第二次就直接跳过，不再请求 /album）。
- *
- * 注意：网易云 /album/new 只是「精选子集」（实测仅覆盖本地新作的 1.4%），因此这里
- *       不使用该接口，而是逐艺人全量扫描。
- *
- * 用法：
- *   node scripts/cloud-scan.js                                  # 扫全部艺人，写到 --out
- *   node scripts/cloud-scan.js --out . --api http://127.0.0.1:3100
- *   node scripts/cloud-scan.js --max-artists 200 --concurrency 8   # 小批量试跑
- *   node scripts/cloud-scan.js --cookie "$NETEASE_MUSIC_U"
- *   node scripts/cloud-scan.js --no-compilations                   # 只扫新作，跳过合辑
- *   node scripts/cloud-scan.js --compilation-shards 8              # 合辑分 8 片轮转
- *   node scripts/cloud-scan.js --push-every 180                    # 扫描中每 3 分钟增量推一次
+ * 优化特性：
+ *   - 复用已有 7 天快照中的厂牌缓存（knownLabels），避免每轮重复请求 ~800+ 次 /album
+ *   - 异步非阻塞增量发布（execFile 替代 execFileSync），不冻结扫描事件循环
+ *   - 失败艺人有界低速补扫（--slow-retry-rounds），降低瞬时限流/超时导致的漏扫
+ *   - 全流程耗时与延迟分位数（avg / P50 / P95）统计，支持记录计划/启动/扫描/发布时间戳
  */
+'use strict';
+
 const fs = require('fs');
 const path = require('path');
-const { execFileSync } = require('child_process');
+const { execFile } = require('child_process');
+const { promisify } = require('util');
+const execFileAsync = promisify(execFile);
+
 const { NcmReadClient } = require('./lib/ncm-read-client');
 const {
   createCollector,
@@ -55,52 +49,75 @@ const API = (pickArg('--api', process.env.NAF_CLOUD_API || 'http://127.0.0.1:310
 const DST_DIR = path.resolve(pickArg('--out', process.env.NAF_GHPAGES_DIR || '.'));
 const DST_MOBILE_DIR = path.join(DST_DIR, 'data', 'mobile');
 const DAYS = Math.max(1, Math.min(60, parseInt(pickArg('--days', '7'), 10) || 7));
-const CONCURRENCY = Math.max(1, Math.min(32, parseInt(pickArg('--concurrency', '6'), 10) || 6));
+const CONCURRENCY = Math.max(1, Math.min(32, parseInt(pickArg('--concurrency', '16'), 10) || 16));
 const ALBUM_LIMIT = Math.max(1, Math.min(200, parseInt(pickArg('--limit', '100'), 10) || 100));
 const MAX_ARTISTS = Math.max(0, parseInt(pickArg('--max-artists', '0'), 10) || 0);
 const TIMEOUT_MS = Math.max(3000, parseInt(pickArg('--timeout', '15000'), 10) || 15000);
 const COOKIE = pickArg('--cookie', process.env.NAF_NCM_COOKIE || '');
 const apiClient = new NcmReadClient({ base: API, cookie: COOKIE, timeout: TIMEOUT_MS });
-// 「合辑参与」通道：默认开启，按分片轮转以控制在单 job 时间内
-const COMPILATIONS = !args.includes('--no-compilations');
+
+const COMPILATIONS_ONLY = args.includes('--compilations-only');
+const COMPILATIONS = COMPILATIONS_ONLY || !args.includes('--no-compilations');
+const RUN_NEW_RELEASES = !COMPILATIONS_ONLY;
 const COMPILATION_SHARDS = Math.max(1, Math.min(60, parseInt(pickArg('--compilation-shards', '8'), 10) || 8));
 const SONGS_LIMIT = Math.max(1, Math.min(200, parseInt(pickArg('--songs-limit', '30'), 10) || 30));
-// 合辑阶段的硬预算：超时即停，剩下的艺人交给下一次轮转
 const COMPILATION_BUDGET_MS = Math.max(60, parseInt(pickArg('--compilation-budget-sec', '1800'), 10) || 1800) * 1000;
-// 部分扫描（--max-artists > 0，试跑用）不能代表全量结果：
-//   1) 必须合并已有快照，否则会把线上完整数据冲成一小撮
-//   2) 必须关闭清理，否则没扫到的日期文件会被删掉
+const SLOW_RETRY_ROUNDS = Math.max(0, Math.min(3, parseInt(pickArg('--slow-retry-rounds', '1'), 10)));
+
 const PARTIAL = MAX_ARTISTS > 0;
-const MERGE = PARTIAL || args.includes('--merge');
-const PRUNE = !PARTIAL && !args.includes('--keep-old');
+const MERGE = PARTIAL || COMPILATIONS_ONLY || args.includes('--merge');
+const PRUNE = !PARTIAL && !COMPILATIONS_ONLY && !args.includes('--keep-old');
 const ENRICH = !args.includes('--no-enrich');
 const ARTISTS_FILE_PATH = path.resolve(pickArg('--artists', path.join(DST_MOBILE_DIR, ARTISTS_FILE)));
-// 扫描过程中的增量发布间隔（秒）。0 = 关闭（本地跑不需要，只有 Actions 要边扫边让页面看到结果）。
-// 整轮只保留一个提交（后续用 --amend 覆盖），所以不会把仓库历史刷爆。
 const PUSH_EVERY_MS = Math.max(0, Math.round((parseFloat(pickArg('--push-every', '0')) || 0) * 1000));
-// 增量落盘（写快照 + progress.json）的最小间隔，避免每 200 位艺人就把 8 个日期文件重写一遍
 const FLUSH_EVERY_MS = 30000;
+
+const SCHEDULED_AT = String(pickArg('--scheduled-at', process.env.NAF_SCHEDULED_AT || '')).trim();
+const WORKFLOW_STARTED_AT = String(pickArg('--workflow-started-at', process.env.NAF_WORKFLOW_STARTED_AT || '')).trim();
 const SCAN_STARTED_AT = new Date().toISOString();
 
 function readPrevIndex() {
   try { return JSON.parse(fs.readFileSync(path.join(DST_MOBILE_DIR, 'index.json'), 'utf8')); } catch { return null; }
 }
 
-// ===== 扫描过程中的增量发布 =====
-// 只读页面看不到 Actions 的日志，只能在扫描过程中把 data/mobile 增量推到远端，
-// 页面才能「进度条往前走 + 当天卡片逐个出现」。本地跑时 --push-every 默认为 0，不做任何 git 操作。
-// 为了让仓库历史只多出一个提交，第 2 次起改用 git commit --amend 覆盖同一个提交，
-// 并用 --force-with-lease 推送：万一期间有人（本机）也推过，租约失效会安全地拒绝推送，
-// 不会覆盖别人；此时交给 workflow 末尾的正常 pull --rebase + push 兜底。
-let pushInFlight = false;
+/** 从现有 7 天快照提取已补齐过的厂牌信息（albumId -> label），避免每轮重复查 /album */
+function loadKnownLabels(dstMobileDir, wantedDays) {
+  const labels = new Map();
+  if (!fs.existsSync(dstMobileDir)) return labels;
+  for (const day of wantedDays) {
+    const file = path.join(dstMobileDir, day + '.json');
+    if (!fs.existsSync(file)) continue;
+    let payload = null;
+    try { payload = JSON.parse(fs.readFileSync(file, 'utf8')); } catch { continue; }
+    const items = Array.isArray(payload) ? payload : (payload && payload.items);
+    if (!Array.isArray(items)) continue;
+    for (const item of items) {
+      const id = Number(item && item.id) || 0;
+      const lbl = String((item && (item.label || item.company)) || '').trim();
+      if (id > 0 && lbl && lbl !== '未知厂牌') {
+        labels.set(id, lbl);
+      }
+    }
+  }
+  return labels;
+}
+
+// ===== 异步非阻塞增量发布 =====
+let pushInFlightPromise = null;
 let pushCommitReady = false;
 let lastPushAt = 0;
+let totalPublishMs = 0;
 
-function cleanupGitRebaseState(git) {
-  try { git('rebase', '--abort'); } catch {}
+async function gitAsync(...a) {
+  const { stdout } = await execFileAsync('git', ['-C', DST_DIR, ...a], { encoding: 'utf8', maxBuffer: 10 * 1024 * 1024 });
+  return stdout;
+}
+
+async function cleanupGitRebaseState() {
+  try { await gitAsync('rebase', '--abort'); } catch {}
   let gitDir = '';
   try {
-    const rawGitDir = (git('rev-parse', '--git-dir') || '').trim();
+    const rawGitDir = (await gitAsync('rev-parse', '--git-dir') || '').trim();
     gitDir = rawGitDir ? (path.isAbsolute(rawGitDir) ? rawGitDir : path.join(DST_DIR, rawGitDir)) : '';
   } catch {}
   if (!gitDir) return;
@@ -109,92 +126,104 @@ function cleanupGitRebaseState(git) {
   }
 }
 
-function syncBranchForRetry(git, branch) {
-  cleanupGitRebaseState(git);
-  try { git('fetch', 'origin', branch); } catch {}
+async function syncBranchForRetry(branch) {
+  await cleanupGitRebaseState();
+  try { await gitAsync('fetch', 'origin', branch); } catch {}
   try {
-    git('rebase', 'origin/' + branch);
+    await gitAsync('rebase', 'origin/' + branch);
     return true;
   } catch {
-    cleanupGitRebaseState(git);
+    await cleanupGitRebaseState();
     return false;
   }
 }
 
 function publishProgress(message, force) {
-  if (!PUSH_EVERY_MS || pushInFlight) return;
-  if (!force && lastPushAt && Date.now() - lastPushAt < PUSH_EVERY_MS) return;
-  pushInFlight = true;
-  lastPushAt = Date.now();
-  const git = (...a) => execFileSync('git', ['-C', DST_DIR, ...a], { stdio: 'pipe', encoding: 'utf8' });
-  try {
-    cleanupGitRebaseState(git);
-    let branch = 'gh-pages';
-    try { branch = (git('rev-parse', '--abbrev-ref', 'HEAD') || '').trim() || branch; } catch {}
-    git('add', '--', 'data/mobile');
-    let staged = true;
-    try { git('diff', '--cached', '--quiet'); staged = false; } catch { staged = true; }
-    if (staged) {
-      if (pushCommitReady) git('commit', '--amend', '--no-verify', '-m', message);
-      else git('commit', '--no-verify', '-m', message);
-      pushCommitReady = true;
-    }
-    if (!staged && !pushCommitReady) return;
-    // 推送最多重试 3 轮：网络抖动直接重试，租约失效则先同步远端再把自己的提交 rebase 上去。
-    // 单轮失败不再让这次增量白丢——数据已在本地，下一轮 flush 会连它一起推。
-    let pushed = false;
-    for (let attempt = 1; attempt <= 3 && !pushed; attempt++) {
-      try {
-        git('push', '--force-with-lease', 'origin', 'HEAD:' + branch);
-        pushed = true;
-      } catch (e) {
-        if (attempt === 3) throw e;
-        syncBranchForRetry(git, branch);
-      }
-    }
-    console.log('  [增量发布] ' + message);
-  } catch (e) {
-    console.warn('[WARN] 增量发布失败（不影响扫描）：' + String(e.message || e).split('\n')[0]);
-  } finally {
-    pushInFlight = false;
+  if (!PUSH_EVERY_MS) return Promise.resolve();
+  if (pushInFlightPromise) {
+    if (!force) return pushInFlightPromise;
+    return pushInFlightPromise.then(() => publishProgress(message, true));
   }
+  if (!force && lastPushAt && Date.now() - lastPushAt < PUSH_EVERY_MS) return Promise.resolve();
+  lastPushAt = Date.now();
+
+  const startedAt = Date.now();
+  const run = (async () => {
+    try {
+      await cleanupGitRebaseState();
+      let branch = 'gh-pages';
+      try { branch = ((await gitAsync('rev-parse', '--abbrev-ref', 'HEAD')) || '').trim() || branch; } catch {}
+      await gitAsync('add', '--', 'data/mobile');
+      let staged = true;
+      try { await gitAsync('diff', '--cached', '--quiet'); staged = false; } catch { staged = true; }
+      if (staged) {
+        if (pushCommitReady) await gitAsync('commit', '--amend', '--no-verify', '-m', message);
+        else await gitAsync('commit', '--no-verify', '-m', message);
+        pushCommitReady = true;
+      }
+      if (!staged && !pushCommitReady) return;
+      let pushed = false;
+      for (let attempt = 1; attempt <= 3 && !pushed; attempt++) {
+        try {
+          await gitAsync('push', '--force-with-lease', 'origin', 'HEAD:' + branch);
+          pushed = true;
+        } catch (e) {
+          if (attempt === 3) throw e;
+          await syncBranchForRetry(branch);
+        }
+      }
+      console.log('  [增量发布] ' + message);
+    } catch (e) {
+      console.warn('[WARN] 增量发布失败（不影响扫描）：' + String(e.message || e).split('\n')[0]);
+    } finally {
+      totalPublishMs += (Date.now() - startedAt);
+      pushInFlightPromise = null;
+    }
+  })();
+  pushInFlightPromise = run;
+  return run;
 }
 
-// 进度条总进度：阶段一（逐艺人新作）0~70%、阶段二（合辑）70~95%、补厂牌 95~100%
 function phasePercent(phase, doneCount, totalCount) {
   const ratio = totalCount > 0 ? Math.max(0, Math.min(1, doneCount / totalCount)) : 0;
+  if (COMPILATIONS_ONLY) {
+    if (phase === 'compilation') return Math.round(ratio * 95);
+    if (phase === 'enrich') return 97;
+    return 100;
+  }
+  if (!COMPILATIONS) {
+    if (phase === 'new') return Math.round(ratio * 92);
+    if (phase === 'retry') return 94;
+    if (phase === 'enrich') return 97;
+    return 100;
+  }
   if (phase === 'new') return Math.round(ratio * 70);
+  if (phase === 'retry') return 70;
   if (phase === 'compilation') return 70 + Math.round(ratio * 25);
-  if (phase === 'enrich') return 95;
+  if (phase === 'enrich') return 96;
   return 100;
 }
 
 async function fetchArtistAlbums(artistId) {
-    const json = await apiClient.read('/artist/album', { id: artistId, limit: ALBUM_LIMIT });
-    const list = Array.isArray(json.hotAlbums) ? json.hotAlbums
-      : (Array.isArray(json.albums) ? json.albums : []);
-    return list.map(item => ({
-      id: Number(item && item.id) || 0,
-      name: String((item && item.name) || ''),
-      picUrl: String((item && item.picUrl) || ''),
-      publishTime: Number(item && item.publishTime) || 0,
-      // /artist/album 返回的是艺人对象数组，这里只保留名字以对齐本地缓存结构
-      artists: (Array.isArray(item && item.artists) ? item.artists : [])
-        .map(a => String((a && a.name) || '').trim())
-        .filter(Boolean)
-    })).filter(a => a.id > 0);
+  const json = await apiClient.read('/artist/album', { id: artistId, limit: ALBUM_LIMIT });
+  const list = Array.isArray(json.hotAlbums) ? json.hotAlbums
+    : (Array.isArray(json.albums) ? json.albums : []);
+  return list.map(item => ({
+    id: Number(item && item.id) || 0,
+    name: String((item && item.name) || ''),
+    picUrl: String((item && item.picUrl) || ''),
+    publishTime: Number(item && item.publishTime) || 0,
+    artists: (Array.isArray(item && item.artists) ? item.artists : [])
+      .map(a => String((a && a.name) || '').trim())
+      .filter(Boolean)
+  })).filter(a => a.id > 0);
 }
 
-/** 取艺人最近单曲（order=time），用于「合辑参与」的候选专辑 */
 async function fetchArtistSongs(artistId) {
   const json = await apiClient.read('/artist/songs', { id: artistId, order: 'time', limit: SONGS_LIMIT });
   return Array.isArray(json.songs) ? json.songs : [];
 }
 
-/**
- * 取专辑发行时间 / 厂牌 / 实际艺人（/artist/songs 的 song 对象不带 publishTime，只能再查一次）
- * @returns {Promise<null|{publishTime:number,company:string,artists:string[]}>}
- */
 async function fetchAlbumMeta(albumId) {
   try {
     return await apiClient.album(albumId);
@@ -203,7 +232,6 @@ async function fetchAlbumMeta(albumId) {
   }
 }
 
-/** 补齐厂牌信息（对齐本地 VA_Album_Date_Cache 里的 company 字段） */
 async function fetchAlbumCompany(albumId) {
   return (await fetchAlbumMeta(albumId))?.company || '';
 }
@@ -212,7 +240,6 @@ async function enrichCompanies(collector) {
   const items = [];
   for (const bucket of collector.byDay.values()) {
     for (const item of bucket.values()) {
-      // 合辑条目在扫描时已从 /album 拿到厂牌，无需重复请求
       if (!item.label) items.push(item);
     }
   }
@@ -221,8 +248,7 @@ async function enrichCompanies(collector) {
   let filled = 0;
   async function worker() {
     for (;;) {
-      const i = cursor;
-      cursor += 1;
+      const i = cursor++;
       if (i >= items.length) return;
       const company = await fetchAlbumCompany(items[i].id);
       if (company) {
@@ -245,54 +271,72 @@ async function enrichCompanies(collector) {
   }
   const targets = MAX_ARTISTS > 0 ? ids.slice(0, MAX_ARTISTS) : ids;
   const prevIndex = readPrevIndex();
-  // 分片游标存在 index.json 里，每次运行前进一步，保证 8 片被 9 次日程依次覆盖
+  const prevShard = Number.isFinite(Number(prevIndex?.compilation_shard)) ? Number(prevIndex.compilation_shard) : -1;
+  const prevShardsTotal = Number(prevIndex?.compilation_shards) || COMPILATION_SHARDS;
   const compilationShard = COMPILATIONS
-    ? ((Number(prevIndex?.compilation_shard ?? -1) + 1) % COMPILATION_SHARDS)
-    : -1;
+    ? ((prevShard + 1) % COMPILATION_SHARDS)
+    : prevShard;
 
-  console.log('云端扫描开始');
+  const modeLabel = COMPILATIONS_ONLY ? 'compilations-only' : (COMPILATIONS ? 'full' : 'new-only');
+  console.log('云端扫描开始 [' + modeLabel + ']');
   console.log('  API        : ' + API);
   console.log('  输出目录   : ' + DST_MOBILE_DIR);
   console.log('  艺人清单   : ' + ARTISTS_FILE_PATH + '（共 ' + ids.length + '，本轮扫 ' + targets.length + '）');
-  console.log('  并发/天数  : ' + CONCURRENCY + ' / ' + DAYS + ' 天');
+  console.log('  并发/天数  : ' + CONCURRENCY + ' / ' + DAYS + ' 天（limit=' + ALBUM_LIMIT + '）');
   console.log('  Cookie     : ' + (COOKIE ? '已提供' : '无（匿名）'));
+  if (SCHEDULED_AT) console.log('  计划触发   : ' + SCHEDULED_AT);
+  if (WORKFLOW_STARTED_AT) console.log('  工作流启动 : ' + WORKFLOW_STARTED_AT);
+  console.log('  扫描开始   : ' + SCAN_STARTED_AT);
   if (COMPILATIONS) {
     console.log('  合辑分片   : 第 ' + (compilationShard + 1) + '/' + COMPILATION_SHARDS
       + ' 片（每艺人最多取 ' + SONGS_LIMIT + ' 首单曲，预算 ' + Math.round(COMPILATION_BUDGET_MS / 60000) + ' 分钟）');
   } else {
-    console.log('  合辑分片   : 已关闭（--no-compilations）');
+    console.log('  合辑分片   : 跳过（--no-compilations，保留现有合辑条目与游标 ' + (prevShard + 1) + '/' + prevShardsTotal + '）');
   }
 
   const collector = createCollector(DAYS);
+  const knownLabels = loadKnownLabels(DST_MOBILE_DIR, collector.wanted);
+  console.log('  厂牌缓存   : 已从现有快照载入 ' + knownLabels.size + ' 条');
 
-  // 已有快照先读进来
-  //   - 部分扫描（试跑）：全部合并，避免把线上完整数据冲成一小撮
-  //   - 全量扫描：只合并「合辑」条目，因为合辑是分片轮转产出的，不合并就会把其他片的结果抹掉
+  // 合并已有快照：
+  //   - 部分扫描 / --compilations-only / --merge：合并全部已有条目（新作 + 合辑）
+  //   - 全量新作扫描（无论是否开启合辑）：必须保留已有合辑条目，避免新作主扫把合辑分片结果清掉！
   let merged = 0;
   if (MERGE) {
     merged = loadExistingInto(DST_MOBILE_DIR, collector);
     console.log('  已合并现有快照条目：' + merged + ' 条');
-  } else if (COMPILATIONS) {
+  } else {
     merged = loadExistingInto(DST_MOBILE_DIR, collector, item => item && item.resultTab === 'compilation');
-    console.log('  已合并现有合辑条目：' + merged + ' 条（新作由本轮全量重扫）');
+    console.log('  已保留现有合辑条目：' + merged + ' 条（新作由本轮全量重扫）');
   }
 
   let done = 0;
   let okCount = 0;
   let failCount = 0;
+  let recoveredCount = 0;
   let albumSeen = 0;
-  const failedIds = [];
+  let labelCacheHits = 0;
+  let failedIds = [];
   const t0 = Date.now();
-  // 记录每位艺人本轮 /artist/album 拿到的专辑 id，供合辑阶段判断「是否本人名下」
+  let phase1Ms = 0;
+  let phase2Ms = 0;
+  let enrichMs = 0;
   const albumIdsByArtist = new Map();
 
-  // 增量落盘 + 增量发布：页面靠它实现「进度条前进」与「当天卡片逐个出现」。
-  // prune 必须为 false —— 只有最后那次 writeSnapshot 才允许清理过期日期文件，
-  // 否则扫描中途会反复删除还没来得及重写的旧日期快照。
+  function buildIndexExtra() {
+    if (COMPILATIONS) {
+      return { compilation_shard: compilationShard, compilation_shards: COMPILATION_SHARDS };
+    }
+    if (prevShard >= 0) {
+      return { compilation_shard: prevShard, compilation_shards: prevShardsTotal };
+    }
+    return {};
+  }
+
   let lastFlushAt = 0;
   function flushProgress(phase, doneCount, totalCount, message, force) {
     const now = Date.now();
-    if (!force && now - lastFlushAt < FLUSH_EVERY_MS) return;
+    if (!force && now - lastFlushAt < FLUSH_EVERY_MS) return Promise.resolve();
     lastFlushAt = now;
     const artistCount = Math.max(targets.length, Number(prevIndex?.artist_count) || 0);
     const albumCount = Math.max(albumSeen, Number(prevIndex?.album_count) || 0);
@@ -304,10 +348,7 @@ async function enrichCompanies(collector) {
         artistCount,
         albumCount,
         prune: false,
-        extra: COMPILATIONS ? {
-          compilation_shard: compilationShard,
-          compilation_shards: COMPILATION_SHARDS
-        } : {}
+        extra: buildIndexExtra()
       });
       writeProgress(DST_MOBILE_DIR, {
         scanning: phase !== 'done',
@@ -322,70 +363,120 @@ async function enrichCompanies(collector) {
       });
     } catch (e) {
       console.warn('[WARN] 增量落盘失败（不影响扫描）：' + String(e.message || e).split('\n')[0]);
-      return;
+      return Promise.resolve();
     }
-    publishProgress(message, force);
+    return publishProgress(message, force);
   }
 
-  let cursor = 0;
-  async function worker() {
-    for (;;) {
-      const i = cursor;
-      cursor += 1;
-      if (i >= targets.length) return;
-      const artistId = targets[i];
-      try {
-        const albums = await fetchArtistAlbums(artistId);
-        okCount += 1;
-        albumSeen += albums.length;
-        albumIdsByArtist.set(artistId, new Set(albums.map(a => a.id)));
-        for (const album of albums) collector.add(album, artistId, '');
-      } catch (e) {
-        failCount += 1;
-        if (failedIds.length < 30) failedIds.push(artistId);
-      }
-      done += 1;
-      if (done % 200 === 0 || done === targets.length) {
-        const secs = (Date.now() - t0) / 1000;
-        const rate = done / (secs || 1);
-        const eta = rate > 0 ? Math.round((targets.length - done) / rate) : 0;
-        console.log('  进度 ' + done + '/' + targets.length
-          + '（成功 ' + okCount + '，失败 ' + failCount + '，命中 ' + collector.hitCount + '）'
-          + ' 用时 ' + secs.toFixed(0) + 's，预计剩余 ' + eta + 's');
-        flushProgress('new', done, targets.length,
-          'chore(snapshot): 云端扫描中 ' + done + '/' + targets.length);
+  // ===== 阶段一：逐艺人新作扫描 =====
+  if (RUN_NEW_RELEASES) {
+    const p1Start = Date.now();
+    let cursor = 0;
+    async function worker() {
+      for (;;) {
+        const i = cursor++;
+        if (i >= targets.length) return;
+        const artistId = targets[i];
+        try {
+          const albums = await fetchArtistAlbums(artistId);
+          okCount += 1;
+          albumSeen += albums.length;
+          if (COMPILATIONS) {
+            albumIdsByArtist.set(artistId, new Set(albums.map(a => a.id)));
+          }
+          for (const album of albums) {
+            const cachedLabel = knownLabels.get(album.id) || '';
+            if (cachedLabel) labelCacheHits += 1;
+            collector.add(album, artistId, cachedLabel);
+          }
+        } catch (e) {
+          failCount += 1;
+          failedIds.push(artistId);
+        }
+        done += 1;
+        if (done % 400 === 0 || done === targets.length) {
+          const secs = (Date.now() - p1Start) / 1000;
+          const rate = done / (secs || 1);
+          const eta = rate > 0 ? Math.round((targets.length - done) / rate) : 0;
+          console.log('  进度 ' + done + '/' + targets.length
+            + '（成功 ' + okCount + '，失败 ' + failCount + '，命中 ' + collector.hitCount + '）'
+            + ' 用时 ' + secs.toFixed(0) + 's，速率 ' + rate.toFixed(1) + '/s，预计剩余 ' + eta + 's');
+          flushProgress('new', done, targets.length,
+            'chore(snapshot): 云端扫描中 ' + done + '/' + targets.length, false);
+        }
       }
     }
+
+    await Promise.all(Array.from({ length: Math.min(CONCURRENCY, targets.length) }, worker));
+
+    // 有界低速补扫失败艺人（最多 SLOW_RETRY_ROUNDS 轮，防止瞬时限流导致漏扫）
+    if (SLOW_RETRY_ROUNDS > 0 && failedIds.length > 0 && failedIds.length <= 500) {
+      for (let round = 1; round <= SLOW_RETRY_ROUNDS && failedIds.length > 0; round++) {
+        console.log('\n  失败艺人低速补扫 第 ' + round + '/' + SLOW_RETRY_ROUNDS + ' 轮：待重试 ' + failedIds.length + ' 位…');
+        await new Promise(r => setTimeout(r, 3000 * round));
+        const pending = failedIds.slice();
+        failedIds = [];
+        let retryCursor = 0;
+        const retryConcurrency = Math.min(4, CONCURRENCY, pending.length);
+        async function retryWorker() {
+          for (;;) {
+            const idx = retryCursor++;
+            if (idx >= pending.length) return;
+            const artistId = pending[idx];
+            try {
+              const albums = await fetchArtistAlbums(artistId);
+              okCount += 1;
+              failCount = Math.max(0, failCount - 1);
+              recoveredCount += 1;
+              albumSeen += albums.length;
+              if (COMPILATIONS) {
+                albumIdsByArtist.set(artistId, new Set(albums.map(a => a.id)));
+              }
+              for (const album of albums) {
+                const cachedLabel = knownLabels.get(album.id) || '';
+                if (cachedLabel) labelCacheHits += 1;
+                collector.add(album, artistId, cachedLabel);
+              }
+            } catch {
+              failedIds.push(artistId);
+            }
+          }
+        }
+        await Promise.all(Array.from({ length: retryConcurrency }, retryWorker));
+        console.log('  低速补扫第 ' + round + ' 轮结束：累计恢复 ' + recoveredCount + ' 位，剩余失败 ' + failedIds.length + ' 位');
+      }
+    }
+
+    phase1Ms = Date.now() - p1Start;
+    console.log('\n逐艺人新作扫描完成，用时 ' + (phase1Ms / 1000).toFixed(1) + 's'
+      + '（成功 ' + okCount + ' / 失败 ' + failCount + ' / 补扫恢复 ' + recoveredCount + '，抓取专辑 ' + albumSeen + ' 张）');
+
+    if (COMPILATIONS) {
+      await flushProgress('new', targets.length, targets.length,
+        'chore(snapshot): 云端扫描中 阶段一完成', true);
+    }
   }
-
-  await Promise.all(Array.from({ length: Math.min(CONCURRENCY, targets.length) }, worker));
-
-  const elapsedScan = ((Date.now() - t0) / 1000).toFixed(1);
-  console.log('\n逐艺人扫描完成，用时 ' + elapsedScan + 's'
-    + '（成功 ' + okCount + ' / 失败 ' + failCount + '，抓取专辑 ' + albumSeen + ' 张）');
-  // 阶段一结束立刻把进度推到 70%，避免合辑阶段开始前进度条长时间停在原地
-  flushProgress('new', targets.length, targets.length,
-    'chore(snapshot): 云端扫描中 阶段一完成', true);
 
   /**
-   * 扫描单个艺人的「合辑参与」，复刻本地 start-static.js 的 scanArtistCompilationBackend：
-   *   /artist/songs(order=time) 取近期单曲 → 归并其所属专辑 → 排除本人 hotAlbums 里的专辑
-   *   → 用专辑日期缓存判断发行时间（未命中、或已命中窗口内时才请求 /album）→ 写入 collector。
-   * 「已知发行时间且不在窗口内」的专辑直接跳过，这正是分片轮转能持续提速的关键。
-   * @returns {Promise<number>} 本次新增的合辑条数
+   * 扫描单个艺人的「合辑参与」：
+   *   /artist/songs(order=time) 取近期单曲 → 归并其所属专辑 → 用专辑日期缓存过滤窗口外旧专辑
+   *   → 未命中或在窗口内的请求 /album（由 apiClient 全局合并去重）→ 仅当存在窗口内候选时，
+   *   按需校验是否本人所属专辑（compilations-only 模式下可省去 ~95% 的 /artist/album 请求）。
    */
   async function scanArtistCompilations(artistId) {
-    // 阶段一没成功拿到该艺人的所属专辑时无法判定归属，直接跳过（避免把本人专辑误判成合辑）
-    const owned = albumIdsByArtist.get(artistId);
-    if (!owned) return 0;
+    let owned = albumIdsByArtist.get(artistId);
+    if (RUN_NEW_RELEASES && !owned) return 0;
+
     const songs = await fetchArtistSongs(artistId);
     if (!songs.length) return 0;
 
     const seen = new Set();
-    let added = 0;
+    const inWindowCandidates = [];
+
     for (const song of songs) {
       const albumId = Number(song && song.al && song.al.id) || 0;
-      if (!albumId || owned.has(albumId) || seen.has(albumId)) continue;
+      if (!albumId || seen.has(albumId)) continue;
+      if (owned && owned.has(albumId)) continue;
       seen.add(albumId);
 
       const cachedTs = albumDateCache.get(albumId) || 0;
@@ -396,6 +487,25 @@ async function enrichCompanies(collector) {
       albumDateCache.set(albumId, meta.publishTime);
       if (!collector.wanted.has(beijingDayKey(meta.publishTime))) continue;
 
+      inWindowCandidates.push({ albumId, song, meta });
+    }
+
+    if (!inWindowCandidates.length) return 0;
+
+    // compilations-only 模式下：只在真正命中 7 天窗口内候选专辑时，才按需拉取本人所属专辑列表做精确排除
+    if (!owned) {
+      try {
+        const ownedAlbums = await fetchArtistAlbums(artistId);
+        owned = new Set(ownedAlbums.map(a => a.id));
+        albumIdsByArtist.set(artistId, owned);
+      } catch {
+        return 0;
+      }
+    }
+
+    let added = 0;
+    for (const { albumId, song, meta } of inWindowCandidates) {
+      if (owned.has(albumId)) continue;
       for (const matchedSong of songs.filter(s => Number(s?.al?.id) === albumId)) {
         const ar = Array.isArray(matchedSong.ar) ? matchedSong.ar
           : (Array.isArray(matchedSong.artists) ? matchedSong.artists : []);
@@ -440,104 +550,112 @@ async function enrichCompanies(collector) {
     async function compilationWorker() {
       for (;;) {
         if (Date.now() - compStartedAt > COMPILATION_BUDGET_MS) return;
-        const i = compCursor;
-        compCursor += 1;
+        const i = compCursor++;
         if (i >= shardTargets.length) return;
         const artistId = shardTargets[i];
         try {
-          // 注意：不能写成 compilationHits += await ...（复合赋值会在 await 之前读取左值，
-          // 并发 worker 会互相覆盖计数），必须先 await 拿到结果再累加
           const hits = await scanArtistCompilations(artistId);
           compilationHits += hits;
           compilationArtists += 1;
+          if (COMPILATIONS_ONLY) okCount += 1;
         } catch (e) {
-          // 合辑是尽力而为的增量通道，单个艺人失败不影响整体
+          if (COMPILATIONS_ONLY) failCount += 1;
         }
         compDone += 1;
-        if (compDone % 200 === 0) {
+        if (compDone % 200 === 0 || compDone === shardTargets.length) {
           const secs = ((Date.now() - compStartedAt) / 1000).toFixed(0);
           console.log('  合辑进度 ' + compDone + '/' + shardTargets.length
             + '（新增合辑 ' + compilationHits + ' 条）用时 ' + secs + 's');
           flushProgress('compilation', compDone, shardTargets.length,
-            'chore(snapshot): 云端扫描中 合辑 ' + compDone + '/' + shardTargets.length);
+            'chore(snapshot): 云端合辑扫描中 ' + compDone + '/' + shardTargets.length, false);
         }
       }
     }
 
     await Promise.all(Array.from({ length: Math.min(CONCURRENCY, shardTargets.length) }, compilationWorker));
-    const compSecs = ((Date.now() - compStartedAt) / 1000).toFixed(1);
-    const overBudget = Date.now() - compStartedAt > COMPILATION_BUDGET_MS;
+    phase2Ms = Date.now() - compStartedAt;
+    const overBudget = phase2Ms > COMPILATION_BUDGET_MS;
     console.log('  合辑阶段完成：扫描 ' + compilationArtists + '/' + shardTargets.length + ' 位艺人，'
-      + '新增/更新合辑 ' + compilationHits + ' 条，用时 ' + compSecs + 's'
+      + '新增/更新合辑 ' + compilationHits + ' 条，用时 ' + (phase2Ms / 1000).toFixed(1) + 's'
       + (overBudget ? '（已达预算上限，剩余艺人交给下次运行）' : ''));
   }
 
+  // ===== 阶段三：补齐缺失厂牌信息 =====
   let companyFilled = 0;
   let companyTotal = 0;
   if (ENRICH && collector.hitCount > 0) {
-    const pending = Array.from(collector.byDay.values()).reduce((n, b) => n + b.size, 0);
-    console.log('\n  补齐厂牌信息（共 ' + pending + ' 张专辑，其中已有厂牌的会跳过）…');
-    flushProgress('enrich', 0, 0, 'chore(snapshot): 云端扫描中 补齐厂牌', true);
+    const enrichStart = Date.now();
+    const pendingTotal = Array.from(collector.byDay.values()).reduce((n, b) => n + b.size, 0);
+    console.log('\n  补齐厂牌信息（共 ' + pendingTotal + ' 张专辑，已复用缓存厂牌 ' + labelCacheHits + ' 次，仅查缺失项）…');
     const enrichResult = await enrichCompanies(collector);
     companyFilled = enrichResult.filled;
     companyTotal = enrichResult.total;
-    console.log('  厂牌补齐：' + companyFilled + ' / ' + companyTotal);
+    enrichMs = Date.now() - enrichStart;
+    console.log('  厂牌补齐：' + companyFilled + ' / ' + companyTotal + '（耗时 ' + (enrichMs / 1000).toFixed(1) + 's）');
   }
 
+  // 失败率过高保护：不把大面积失败的结果当作完整快照覆盖线上
+  if (RUN_NEW_RELEASES && okCount === 0) {
+    console.error('[ERROR] 全部请求失败，请检查 API 是否可用：' + API);
+    process.exit(2);
+  }
+  if (RUN_NEW_RELEASES && failCount > okCount) {
+    console.error('[ERROR] 失败数超过成功数（ok=' + okCount + ', fail=' + failCount + '），拒绝覆盖线上快照');
+    process.exit(3);
+  }
+  const highFailureRate = RUN_NEW_RELEASES && targets.length > 0 && (failCount / targets.length) > 0.15;
+  if (highFailureRate) {
+    console.warn('[WARN] 失败率超过 15%（fail=' + failCount + '/' + targets.length + '），保留已有旧快照不执行 prune');
+  }
+
+  const scanFinishedAt = new Date().toISOString();
   const elapsed = ((Date.now() - t0) / 1000).toFixed(1);
-  // 部分扫描时沿用旧的统计数（否则页头会出现「已扫描 300 个艺人」这种误导数字）
   const { indexDates, indexPayload, pruned } = writeSnapshot({
     dstMobileDir: DST_MOBILE_DIR,
     collector,
     days: DAYS,
     artistCount: Math.max(targets.length, Number(prevIndex?.artist_count) || 0),
     albumCount: Math.max(albumSeen, Number(prevIndex?.album_count) || 0),
-    prune: PRUNE,
-    extra: COMPILATIONS ? {
-      compilation_shard: compilationShard,
-      compilation_shards: COMPILATION_SHARDS
-    } : {}
+    prune: PRUNE && !highFailureRate,
+    extra: buildIndexExtra()
   });
   if (albumDateCache.size) {
     writeAlbumDates(DST_MOBILE_DIR, albumDateCache);
   }
-  // 收尾：把进度标记为已结束（前端据此收起进度条），并把最终结果增量发布出去
+
+  const latency = apiClient.getLatencySummary();
   writeProgress(DST_MOBILE_DIR, {
     scanning: false,
     phase: 'done',
-    done: targets.length,
-    total: targets.length,
+    done: COMPILATIONS_ONLY ? compilationArtists : targets.length,
+    total: COMPILATIONS_ONLY ? Math.ceil(targets.length / COMPILATION_SHARDS) : targets.length,
     percent: 100,
     hits: collector.hitCount,
     ok: okCount,
     fail: failCount,
     started_at: SCAN_STARTED_AT
   });
-  publishProgress('chore(snapshot): 云端扫描 ' + new Date(Date.now() + 8 * 3600 * 1000)
+
+  const commitPrefix = COMPILATIONS_ONLY ? 'chore(snapshot): 云端合辑分片 ' : 'chore(snapshot): 云端扫描 ';
+  await publishProgress(commitPrefix + new Date(Date.now() + 8 * 3600 * 1000)
     .toISOString().slice(0, 16).replace('T', ' '), true);
+  const publishedAt = new Date().toISOString();
 
   const compilationCount = Array.from(collector.byDay.values())
     .reduce((n, b) => n + Array.from(b.values()).filter(i => i.resultTab === 'compilation').length, 0);
 
-  console.log('\n云端扫描完成，用时 ' + elapsed + 's');
+  console.log('\n云端扫描完成 [' + modeLabel + ']，总用时 ' + elapsed + 's');
+  console.log('  时间节点   : started=' + SCAN_STARTED_AT + ' | scan_done=' + scanFinishedAt + ' | published=' + publishedAt);
+  console.log('  分阶段耗时 : 新作=' + (phase1Ms / 1000).toFixed(1) + 's | 合辑=' + (phase2Ms / 1000).toFixed(1)
+    + 's | 厂牌=' + (enrichMs / 1000).toFixed(1) + 's | 发布=' + (totalPublishMs / 1000).toFixed(1) + 's');
   if (MERGE) console.log('  合并已有条目 ' + merged + ' 条' + (PARTIAL ? '（部分扫描模式，不清理旧快照）' : ''));
-  console.log('  成功 ' + okCount + ' / 失败 ' + failCount + '，抓取专辑 ' + albumSeen + ' 张');
-  console.log('  快照条目：共 ' + collector.hitCount + ' 条（其中合辑 ' + compilationCount + ' 条）');
-  console.log('  专辑日期缓存：' + albumDateCache.size + ' 条（本次由 ' + albumDateCacheLoaded + ' 增长而来）');
-  console.log('  API requests/cache/coalesced/retries: ' + JSON.stringify(apiClient.stats));
+  console.log('  成功 ' + okCount + ' / 失败 ' + failCount + '（补扫恢复 ' + recoveredCount + '），抓取专辑 ' + albumSeen + ' 张');
+  console.log('  快照条目   : 共 ' + collector.hitCount + ' 条（其中合辑 ' + compilationCount + ' 条）');
+  console.log('  专辑日期缓存: ' + albumDateCache.size + ' 条（本次由 ' + albumDateCacheLoaded + ' 增长而来）');
+  console.log('  API 统计   : ' + JSON.stringify({ ...apiClient.stats, ...latency, labelCacheHits }));
   for (const d of indexDates) console.log('    ' + d.date + ' → ' + d.count + ' 条');
   if (pruned) console.log('  已清理过期快照：' + pruned + ' 个文件');
   console.log('  索引：' + path.join(DST_MOBILE_DIR, 'index.json')
     + '（latest_date=' + indexPayload.latest_date + '）');
-  if (failedIds.length) console.log('  失败样例：' + failedIds.slice(0, 10).join(','));
-
-  // 全部失败说明是环境问题（API 未起 / 被墙），让 workflow 失败以便告警
-  if (okCount === 0) {
-    console.error('[ERROR] 全部请求失败，请检查 API 是否可用：' + API);
-    process.exit(2);
-  }
-  if (failCount > okCount) {
-    console.error('[ERROR] 失败数超过成功数，疑似被限流');
-    process.exit(3);
-  }
+  if (failedIds.length) console.log('  最终失败样例（' + failedIds.length + ' 位）：' + failedIds.slice(0, 20).join(','));
 })();

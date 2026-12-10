@@ -1,0 +1,136 @@
+name: 云端合辑分片扫描（独立轮转）
+
+# 与新作主扫描（scan.yml）拆分运行：
+#   - 每日 8 次轮转（北京时间 01:30/04:30/07:30/10:30/13:30/16:30/19:30/22:30），
+#     错开 00:00 新作主扫描，每天完整轮转全部 8 片合辑分片。
+#   - 与 scan.yml 共用 concurrency.group = cloud-scan，彻底避免同时修改 data/mobile 冲突。
+#   - 使用 --compilations-only：保留已有新作与合辑条目，按需校验本人所属专辑，
+#     并将已确认专辑日期累积写入 data/mobile/album-dates.json 跨次复用。
+
+on:
+  schedule:
+    - cron: '30 1,4,7,10,13,16,19,22 * * *'
+      timezone: 'Asia/Shanghai'
+  workflow_dispatch:
+    inputs:
+      max_artists:
+        description: '只扫描前 N 个艺人（试跑用，0 = 全部艺人分片）'
+        required: false
+        default: '0'
+      concurrency:
+        description: '并发数（默认 16）'
+        required: false
+        default: '16'
+      compilation_shards:
+        description: '合辑分片数（默认 8）'
+        required: false
+        default: '8'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cloud-scan
+  cancel-in-progress: false
+
+env:
+  TZ: Asia/Shanghai
+
+jobs:
+  compilations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: 拉取 gh-pages
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+
+      - name: 准备 Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 检查公开配置隐私
+        run: node scripts/lib/check-public.js .
+
+      - name: 缓存 NeteaseCloudMusicApi 依赖
+        id: ncm-cache
+        uses: actions/cache@v4
+        with:
+          path: /tmp/ncm-api/node_modules
+          key: ${{ runner.os }}-ncm-api-4.32.0
+
+      - name: 安装 NeteaseCloudMusicApi（缓存未命中时）
+        if: steps.ncm-cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p /tmp/ncm-api
+          npm install --no-save --omit=dev --prefix /tmp/ncm-api NeteaseCloudMusicApi@4.32.0
+
+      - name: 启动网易云 API 服务（启用 Keep-Alive 连接复用）
+        env:
+          PORT: '3100'
+        run: |
+          node scripts/lib/patch-ncm-keepalive.js /tmp/ncm-api/node_modules/NeteaseCloudMusicApi/util/request.js || true
+          NODE_ENV=production HOST=127.0.0.1 PORT=3100 \
+            node /tmp/ncm-api/node_modules/NeteaseCloudMusicApi/app.js > /tmp/ncm-api.log 2>&1 &
+          for i in $(seq 1 45); do
+            if curl -sf "http://127.0.0.1:3100/album/new?area=ALL&limit=1" > /dev/null; then
+              echo "NeteaseCloudMusicApi 已就绪（${i}s 内）"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "::error::网易云 API 启动超时"
+          tail -n 40 /tmp/ncm-api.log
+          exit 1
+
+      - name: 配置 Git 身份
+        run: |
+          git config user.name  "naf-scan-bot"
+          git config user.email "naf-scan-bot@users.noreply.github.com"
+
+      - name: 执行合辑分片扫描并合并快照
+        env:
+          NAF_NCM_COOKIE: ${{ secrets.NETEASE_MUSIC_U }}
+        run: |
+          node scripts/cloud-scan.js \
+            --out . \
+            --api http://127.0.0.1:3100 \
+            --days 7 \
+            --compilations-only \
+            --concurrency "${{ github.event.inputs.concurrency || 16 }}" \
+            --compilation-shards "${{ github.event.inputs.compilation_shards || 8 }}" \
+            --compilation-budget-sec 1200 \
+            --push-every 180 \
+            --max-artists "${{ github.event.inputs.max_artists || 0 }}"
+
+      - name: 提交合辑快照
+        run: |
+          cleanup_rebase_state() {
+            git rebase --abort >/dev/null 2>&1 || true
+            rm -rf .git/rebase-merge .git/rebase-apply
+          }
+
+          cleanup_rebase_state
+          git add data/mobile
+          if git diff --cached --quiet; then
+            echo "合辑快照无变化，跳过提交"
+          else
+            git commit -m "chore(snapshot): 云端合辑分片 $(TZ=Asia/Shanghai date +'%Y-%m-%d %H:%M')"
+          fi
+          for i in 1 2 3 4 5; do
+            if git push origin gh-pages; then
+              echo "合辑快照已推送（第 $i 次尝试）"
+              exit 0
+            fi
+            echo "第 $i 次推送失败，同步远端后重试…"
+            cleanup_rebase_state
+            git fetch origin gh-pages || true
+            if ! git rebase origin/gh-pages; then
+              cleanup_rebase_state
+            fi
+            sleep $((i * 5))
+          done
+          echo "::error::合辑快照推送连续 5 次失败"
+          exit 1
