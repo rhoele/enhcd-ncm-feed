@@ -63,11 +63,15 @@ const COMPILATION_SHARDS = Math.max(1, Math.min(60, parseInt(pickArg('--compilat
 const SONGS_LIMIT = Math.max(1, Math.min(200, parseInt(pickArg('--songs-limit', '30'), 10) || 30));
 const COMPILATION_BUDGET_MS = Math.max(60, parseInt(pickArg('--compilation-budget-sec', '1800'), 10) || 1800) * 1000;
 const SLOW_RETRY_ROUNDS = Math.max(0, Math.min(3, parseInt(pickArg('--slow-retry-rounds', '1'), 10)));
+const SHARD_TOTAL = Math.max(1, Math.min(32, parseInt(pickArg('--shard-total', '1'), 10) || 1));
+const SHARD_INDEX = Math.max(0, Math.min(SHARD_TOTAL - 1, parseInt(pickArg('--shard-index', '0'), 10) || 0));
+const EMIT_SHARD_PATH = pickArg('--emit-shard', '') ? path.resolve(pickArg('--emit-shard', '')) : '';
+const MERGE_SHARDS_DIR = pickArg('--merge-shards', '') ? path.resolve(pickArg('--merge-shards', '')) : '';
 
 const PARTIAL = MAX_ARTISTS > 0;
 const MERGE = PARTIAL || COMPILATIONS_ONLY || args.includes('--merge');
 const PRUNE = !PARTIAL && !COMPILATIONS_ONLY && !args.includes('--keep-old');
-const ENRICH = !args.includes('--no-enrich');
+const ENRICH = !args.includes('--no-enrich') && !EMIT_SHARD_PATH;
 const ARTISTS_FILE_PATH = path.resolve(pickArg('--artists', path.join(DST_MOBILE_DIR, ARTISTS_FILE)));
 const PUSH_EVERY_MS = Math.max(0, Math.round((parseFloat(pickArg('--push-every', '0')) || 0) * 1000));
 const FLUSH_EVERY_MS = 30000;
@@ -269,7 +273,10 @@ async function enrichCompanies(collector) {
     console.error('        先在本地跑 node scripts/export-mobile-snapshot.js 生成 data/mobile/artists.json');
     process.exit(1);
   }
-  const targets = MAX_ARTISTS > 0 ? ids.slice(0, MAX_ARTISTS) : ids;
+  const baseTargets = MAX_ARTISTS > 0 ? ids.slice(0, MAX_ARTISTS) : ids;
+  const targets = (!MERGE_SHARDS_DIR && SHARD_TOTAL > 1)
+    ? baseTargets.filter((_, idx) => idx % SHARD_TOTAL === SHARD_INDEX)
+    : baseTargets;
   const prevIndex = readPrevIndex();
   const prevShard = Number.isFinite(Number(prevIndex?.compilation_shard)) ? Number(prevIndex.compilation_shard) : -1;
   const prevShardsTotal = Number(prevIndex?.compilation_shards) || COMPILATION_SHARDS;
@@ -277,37 +284,46 @@ async function enrichCompanies(collector) {
     ? ((prevShard + 1) % COMPILATION_SHARDS)
     : prevShard;
 
-  const modeLabel = COMPILATIONS_ONLY ? 'compilations-only' : (COMPILATIONS ? 'full' : 'new-only');
+  const modeLabel = MERGE_SHARDS_DIR
+    ? 'merge-shards'
+    : (EMIT_SHARD_PATH
+      ? ('shard-' + SHARD_INDEX + '/' + SHARD_TOTAL)
+      : (COMPILATIONS_ONLY ? 'compilations-only' : (COMPILATIONS ? 'full' : 'new-only')));
   console.log('云端扫描开始 [' + modeLabel + ']');
   console.log('  API        : ' + API);
-  console.log('  输出目录   : ' + DST_MOBILE_DIR);
+  console.log('  输出目录   : ' + (EMIT_SHARD_PATH || DST_MOBILE_DIR));
   console.log('  艺人清单   : ' + ARTISTS_FILE_PATH + '（共 ' + ids.length + '，本轮扫 ' + targets.length + '）');
   console.log('  并发/天数  : ' + CONCURRENCY + ' / ' + DAYS + ' 天（limit=' + ALBUM_LIMIT + '）');
   console.log('  Cookie     : ' + (COOKIE ? '已提供' : '无（匿名）'));
   if (SCHEDULED_AT) console.log('  计划触发   : ' + SCHEDULED_AT);
   if (WORKFLOW_STARTED_AT) console.log('  工作流启动 : ' + WORKFLOW_STARTED_AT);
   console.log('  扫描开始   : ' + SCAN_STARTED_AT);
-  if (COMPILATIONS) {
+  if (COMPILATIONS && !EMIT_SHARD_PATH && !MERGE_SHARDS_DIR) {
     console.log('  合辑分片   : 第 ' + (compilationShard + 1) + '/' + COMPILATION_SHARDS
       + ' 片（每艺人最多取 ' + SONGS_LIMIT + ' 首单曲，预算 ' + Math.round(COMPILATION_BUDGET_MS / 60000) + ' 分钟）');
-  } else {
-    console.log('  合辑分片   : 跳过（--no-compilations，保留现有合辑条目与游标 ' + (prevShard + 1) + '/' + prevShardsTotal + '）');
+  } else if (!EMIT_SHARD_PATH) {
+    console.log('  合辑分片   : 跳过（保留现有合辑条目与游标 ' + (prevShard + 1) + '/' + prevShardsTotal + '）');
   }
 
   const collector = createCollector(DAYS);
-  const knownLabels = loadKnownLabels(DST_MOBILE_DIR, collector.wanted);
-  console.log('  厂牌缓存   : 已从现有快照载入 ' + knownLabels.size + ' 条');
+  const knownLabels = EMIT_SHARD_PATH ? new Map() : loadKnownLabels(DST_MOBILE_DIR, collector.wanted);
+  if (!EMIT_SHARD_PATH) {
+    console.log('  厂牌缓存   : 已从现有快照载入 ' + knownLabels.size + ' 条');
+  }
 
   // 合并已有快照：
+  //   - shard emit 模式不读取已有快照，只输出本分片的新作命中
   //   - 部分扫描 / --compilations-only / --merge：合并全部已有条目（新作 + 合辑）
-  //   - 全量新作扫描（无论是否开启合辑）：必须保留已有合辑条目，避免新作主扫把合辑分片结果清掉！
+  //   - 全量新作扫描 / --merge-shards：必须保留已有合辑条目，避免新作主扫把合辑分片结果清掉！
   let merged = 0;
-  if (MERGE) {
-    merged = loadExistingInto(DST_MOBILE_DIR, collector);
-    console.log('  已合并现有快照条目：' + merged + ' 条');
-  } else {
-    merged = loadExistingInto(DST_MOBILE_DIR, collector, item => item && item.resultTab === 'compilation');
-    console.log('  已保留现有合辑条目：' + merged + ' 条（新作由本轮全量重扫）');
+  if (!EMIT_SHARD_PATH) {
+    if (MERGE) {
+      merged = loadExistingInto(DST_MOBILE_DIR, collector);
+      console.log('  已合并现有快照条目：' + merged + ' 条');
+    } else {
+      merged = loadExistingInto(DST_MOBILE_DIR, collector, item => item && item.resultTab === 'compilation');
+      console.log('  已保留现有合辑条目：' + merged + ' 条（新作由本轮全量重扫）');
+    }
   }
 
   let done = 0;
@@ -368,8 +384,55 @@ async function enrichCompanies(collector) {
     return publishProgress(message, force);
   }
 
-  // ===== 阶段一：逐艺人新作扫描 =====
-  if (RUN_NEW_RELEASES) {
+  // ===== 阶段一：逐艺人新作扫描（或 --merge-shards 汇总） =====
+  if (MERGE_SHARDS_DIR) {
+    const p1Start = Date.now();
+    const shardFiles = [];
+    function collectShardFiles(dir) {
+      if (!fs.existsSync(dir)) return;
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) collectShardFiles(full);
+        else if (/^shard-\d+\.json$/i.test(entry.name)) shardFiles.push(full);
+      }
+    }
+    collectShardFiles(MERGE_SHARDS_DIR);
+    shardFiles.sort();
+    if (!shardFiles.length) {
+      console.error('[ERROR] 未找到任何分片结果文件：' + MERGE_SHARDS_DIR);
+      process.exit(1);
+    }
+    console.log('  汇总分片   : 发现 ' + shardFiles.length + ' 个分片文件');
+    let mergedShardTargets = 0;
+    for (const file of shardFiles) {
+      const shard = JSON.parse(fs.readFileSync(file, 'utf8'));
+      mergedShardTargets += Number(shard.targetCount || 0);
+      okCount += Number(shard.ok || 0);
+      failCount += Number(shard.fail || 0);
+      recoveredCount += Number(shard.recovered || 0);
+      albumSeen += Number(shard.albumSeen || 0);
+      if (Array.isArray(shard.failedIds)) failedIds.push(...shard.failedIds);
+      const shardItems = Array.isArray(shard.items) ? shard.items : [];
+      for (const item of shardItems) {
+        const album = {
+          id: item.id,
+          name: item.name,
+          picUrl: item.picUrl,
+          publishTime: item.publishTime,
+          artists: Array.isArray(item.actualArtistNames) ? item.actualArtistNames : []
+        };
+        const cachedLabel = knownLabels.get(Number(item.id)) || item.label || '';
+        if (cachedLabel) labelCacheHits += 1;
+        const aids = Array.isArray(item.artistIds) && item.artistIds.length ? item.artistIds : [item.artistId || 0];
+        for (const aid of aids) {
+          collector.add(album, aid, cachedLabel);
+        }
+      }
+      console.log('    已汇总 ' + path.basename(file) + '（ok=' + (shard.ok || 0) + ', fail=' + (shard.fail || 0) + ', items=' + shardItems.length + '）');
+    }
+    done = mergedShardTargets || targets.length;
+    phase1Ms = Date.now() - p1Start;
+  } else if (RUN_NEW_RELEASES) {
     const p1Start = Date.now();
     let cursor = 0;
     async function worker() {
@@ -401,8 +464,10 @@ async function enrichCompanies(collector) {
           console.log('  进度 ' + done + '/' + targets.length
             + '（成功 ' + okCount + '，失败 ' + failCount + '，命中 ' + collector.hitCount + '）'
             + ' 用时 ' + secs.toFixed(0) + 's，速率 ' + rate.toFixed(1) + '/s，预计剩余 ' + eta + 's');
-          flushProgress('new', done, targets.length,
-            'chore(snapshot): 云端扫描中 ' + done + '/' + targets.length, false);
+          if (!EMIT_SHARD_PATH) {
+            flushProgress('new', done, targets.length,
+              'chore(snapshot): 云端扫描中 ' + done + '/' + targets.length, false);
+          }
         }
       }
     }
@@ -451,9 +516,38 @@ async function enrichCompanies(collector) {
     console.log('\n逐艺人新作扫描完成，用时 ' + (phase1Ms / 1000).toFixed(1) + 's'
       + '（成功 ' + okCount + ' / 失败 ' + failCount + ' / 补扫恢复 ' + recoveredCount + '，抓取专辑 ' + albumSeen + ' 张）');
 
-    if (COMPILATIONS) {
+    if (COMPILATIONS && !EMIT_SHARD_PATH) {
       await flushProgress('new', targets.length, targets.length,
         'chore(snapshot): 云端扫描中 阶段一完成', true);
+    }
+
+    if (EMIT_SHARD_PATH) {
+      const items = [];
+      for (const bucket of collector.byDay.values()) {
+        for (const item of bucket.values()) items.push(item);
+      }
+      fs.mkdirSync(path.dirname(EMIT_SHARD_PATH), { recursive: true });
+      const latency = apiClient.getLatencySummary();
+      const payload = {
+        shardIndex: SHARD_INDEX,
+        shardTotal: SHARD_TOTAL,
+        targetCount: targets.length,
+        ok: okCount,
+        fail: failCount,
+        recovered: recoveredCount,
+        albumSeen,
+        failedIds,
+        elapsedSec: Number((phase1Ms / 1000).toFixed(1)),
+        stats: apiClient.stats,
+        latency,
+        items
+      };
+      fs.writeFileSync(EMIT_SHARD_PATH, JSON.stringify(payload), 'utf8');
+      console.log('  分片已写出 : ' + EMIT_SHARD_PATH + '（' + items.length + ' 条命中，耗时 ' + payload.elapsedSec + 's）');
+      console.log('  API 统计   : ' + JSON.stringify({ ...apiClient.stats, ...latency }));
+      if (okCount === 0) process.exit(2);
+      if (failCount > okCount) process.exit(3);
+      return;
     }
   }
 
@@ -538,7 +632,7 @@ async function enrichCompanies(collector) {
   let compilationArtists = 0;
   let albumDateCache = readAlbumDates(DST_MOBILE_DIR);
   const albumDateCacheLoaded = albumDateCache.size;
-  if (COMPILATIONS) {
+  if (COMPILATIONS && !MERGE_SHARDS_DIR) {
     const shardTargets = targets.filter((_, i) => i % COMPILATION_SHARDS === compilationShard);
     console.log('\n合辑阶段：第 ' + (compilationShard + 1) + '/' + COMPILATION_SHARDS
       + ' 片，共 ' + shardTargets.length + ' 位艺人（已载入专辑日期缓存 ' + albumDateCacheLoaded + ' 条）');

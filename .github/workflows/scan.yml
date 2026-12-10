@@ -1,15 +1,15 @@
 name: 云端扫描新作（每日 00:00 主扫描）
 
 # 每日北京时间 00:00 触发一次全量新作主扫描（覆盖全部 9,608 位艺人），
-# 产出 data/mobile/ 静态快照并提交回 gh-pages。
+# 采用 5 路并行 Matrix 分片架构（每路各扫 ~1,922 位艺人，并行约 6~8 分钟完成），
+# 再由 merge-and-publish 作业汇总去重、复用厂牌缓存补齐缺失项并单次干净提交回 gh-pages。
 #
 # 性能优化：
-#   1. actions/cache 缓存 NeteaseCloudMusicApi@4.32.0，避免每次 npx 重复下载
-#   2. 启动前对 NeteaseCloudMusicApi/util/request.js 注入共享 HTTP/HTTPS Keep-Alive 连接池
-#   3. 复用已有 7 天快照中的厂牌信息，仅对新发现且缺失厂牌的专辑请求 /album
-#   4. 失败艺人执行有界低速补扫，防止瞬时限流导致漏扫
-#   5. 合辑分片轮转已拆分至独立工作流 compilations.yml（共用 cloud-scan 并发锁），
-#      新作主扫描默认 --no-compilations（仍完整保留已有合辑条目与分片游标），优先在 ~10 分钟内完成。
+#   1. 5 路并行 Matrix 分片，突破单 US Runner 到网易云国内节点的跨国 RTT 物理上限，全量新作控制在 ~8 分钟内
+#   2. actions/cache 缓存 NeteaseCloudMusicApi@4.32.0，避免每次 npx 重复下载
+#   3. 启动前对 NeteaseCloudMusicApi/util/request.js 注入共享 HTTP/HTTPS Keep-Alive 连接池
+#   4. 复用已有 7 天快照中的厂牌信息，仅对新发现且缺失厂牌的专辑请求 /album
+#   5. 失败艺人执行有界低速补扫；合辑分片轮转由独立工作流 compilations.yml 负责并共用 cloud-scan 并发锁
 
 on:
   schedule:
@@ -23,7 +23,7 @@ on:
         required: false
         default: '0'
       concurrency:
-        description: '并发数（默认 16）'
+        description: '每路并发数（默认 16）'
         required: false
         default: '16'
       compilation_shards:
@@ -31,7 +31,7 @@ on:
         required: false
         default: '8'
       include_compilations:
-        description: '是否在本次主扫描后顺带执行一片合辑扫描（默认 false，由 compilations.yml 独立轮转）'
+        description: '是否在汇总后顺带执行一片合辑扫描（默认 false，由 compilations.yml 独立轮转）'
         required: false
         default: 'false'
 
@@ -45,11 +45,17 @@ concurrency:
 
 env:
   TZ: Asia/Shanghai
+  SHARD_TOTAL: '5'
 
 jobs:
-  scan:
+  scan-shards:
+    name: 新作扫描分片 (${{ matrix.shard }}/5)
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4]
     steps:
       - name: 记录启动时间
         id: timing
@@ -58,7 +64,7 @@ jobs:
           BJ_DAY=$(TZ=Asia/Shanghai date +"%Y-%m-%d")
           echo "workflow_started_at=$NOW_ISO" >> "$GITHUB_OUTPUT"
           echo "scheduled_at=${BJ_DAY}T00:00:00+08:00" >> "$GITHUB_OUTPUT"
-          echo "计划触发(BJ): ${BJ_DAY} 00:00:00 | 实际启动(UTC): $NOW_ISO | 触发事件: ${{ github.event_name }}"
+          echo "分片 ${{ matrix.shard }}/$SHARD_TOTAL | 计划触发(BJ): ${BJ_DAY} 00:00:00 | 启动(UTC): $NOW_ISO"
 
       - name: 拉取 gh-pages
         uses: actions/checkout@v4
@@ -69,12 +75,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
-
-      - name: 检查公开配置隐私
-        run: node scripts/lib/check-public.js .
-
-      - name: 验证接口与会话隔离
-        run: node --test scripts/test-public.js
 
       - name: 缓存 NeteaseCloudMusicApi 依赖
         id: ncm-cache
@@ -99,9 +99,6 @@ jobs:
           for i in $(seq 1 45); do
             if curl -sf "http://127.0.0.1:3100/album/new?area=ALL&limit=1" > /dev/null; then
               echo "NeteaseCloudMusicApi 已就绪（${i}s 内）"
-              for n in 1 2 3; do
-                echo "  第 $n 次 /artist/album 上游耗时：$(curl -s -o /dev/null -w '%{time_total}s' 'http://127.0.0.1:3100/artist/album?id=13430&limit=100')"
-              done
               exit 0
             fi
             sleep 1
@@ -110,36 +107,110 @@ jobs:
           tail -n 40 /tmp/ncm-api.log
           exit 1
 
-      - name: 配置 Git 身份（扫描过程中的增量发布要用）
-        run: |
-          git config user.name  "naf-scan-bot"
-          git config user.email "naf-scan-bot@users.noreply.github.com"
-
-      - name: 逐艺人扫描新作并生成快照
+      - name: 扫描本分片艺人新作
         env:
           NAF_NCM_COOKIE: ${{ secrets.NETEASE_MUSIC_U }}
           NAF_WORKFLOW_STARTED_AT: ${{ steps.timing.outputs.workflow_started_at }}
           NAF_SCHEDULED_AT: ${{ steps.timing.outputs.scheduled_at }}
-          INCLUDE_COMPILATIONS: ${{ github.event.inputs.include_compilations || 'false' }}
         run: |
-          EXTRA_ARGS=()
-          if [ "$INCLUDE_COMPILATIONS" != "true" ]; then
-            EXTRA_ARGS+=(--no-compilations)
-          else
-            EXTRA_ARGS+=(--compilation-shards "${{ github.event.inputs.compilation_shards || 8 }}" --compilation-budget-sec 1200)
-          fi
           node scripts/cloud-scan.js \
             --out . \
             --api http://127.0.0.1:3100 \
             --days 7 \
             --concurrency "${{ github.event.inputs.concurrency || 16 }}" \
             --slow-retry-rounds 1 \
-            --push-every 180 \
-            --max-artists "${{ github.event.inputs.max_artists || 0 }}" \
-            "${EXTRA_ARGS[@]}"
+            --no-compilations \
+            --no-enrich \
+            --shard-index "${{ matrix.shard }}" \
+            --shard-total "$SHARD_TOTAL" \
+            --emit-shard "/tmp/shard-${{ matrix.shard }}.json" \
+            --max-artists "${{ github.event.inputs.max_artists || 0 }}"
 
-      - name: 提交快照
+      - name: 上传分片结果
+        uses: actions/upload-artifact@v4
+        with:
+          name: scan-shard-${{ matrix.shard }}
+          path: /tmp/shard-${{ matrix.shard }}.json
+          retention-days: 1
+
+  merge-and-publish:
+    name: 汇总快照、补齐厂牌并发布
+    needs: scan-shards
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: 拉取 gh-pages
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+
+      - name: 准备 Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 检查公开配置隐私
+        run: node scripts/lib/check-public.js .
+
+      - name: 验证接口与会话隔离
+        run: node --test scripts/test-public.js
+
+      - name: 下载全部分片结果
+        uses: actions/download-artifact@v4
+        with:
+          pattern: scan-shard-*
+          path: /tmp/shards
+          merge-multiple: true
+
+      - name: 缓存 NeteaseCloudMusicApi 依赖
+        id: ncm-cache
+        uses: actions/cache@v4
+        with:
+          path: /tmp/ncm-api/node_modules
+          key: ${{ runner.os }}-ncm-api-4.32.0
+
+      - name: 安装 NeteaseCloudMusicApi（缓存未命中时）
+        if: steps.ncm-cache.outputs.cache-hit != 'true'
         run: |
+          mkdir -p /tmp/ncm-api
+          npm install --no-save --omit=dev --prefix /tmp/ncm-api NeteaseCloudMusicApi@4.32.0
+
+      - name: 启动网易云 API 服务（补齐缺失厂牌）
+        env:
+          PORT: '3100'
+        run: |
+          node scripts/lib/patch-ncm-keepalive.js /tmp/ncm-api/node_modules/NeteaseCloudMusicApi/util/request.js || true
+          NODE_ENV=production HOST=127.0.0.1 PORT=3100 \
+            node /tmp/ncm-api/node_modules/NeteaseCloudMusicApi/app.js > /tmp/ncm-api.log 2>&1 &
+          for i in $(seq 1 45); do
+            if curl -sf "http://127.0.0.1:3100/album/new?area=ALL&limit=1" > /dev/null; then
+              echo "NeteaseCloudMusicApi 已就绪（${i}s 内）"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "::error::网易云 API 启动超时"
+          tail -n 40 /tmp/ncm-api.log
+          exit 1
+
+      - name: 汇总分片并生成最终快照
+        env:
+          NAF_NCM_COOKIE: ${{ secrets.NETEASE_MUSIC_U }}
+        run: |
+          node scripts/cloud-scan.js \
+            --out . \
+            --api http://127.0.0.1:3100 \
+            --days 7 \
+            --no-compilations \
+            --concurrency "${{ github.event.inputs.concurrency || 16 }}" \
+            --merge-shards /tmp/shards \
+            --max-artists "${{ github.event.inputs.max_artists || 0 }}"
+
+      - name: 提交并推送快照
+        run: |
+          git config user.name  "naf-scan-bot"
+          git config user.email "naf-scan-bot@users.noreply.github.com"
+
           cleanup_rebase_state() {
             git rebase --abort >/dev/null 2>&1 || true
             rm -rf .git/rebase-merge .git/rebase-apply
@@ -149,9 +220,9 @@ jobs:
           git add data/mobile
           if git diff --cached --quiet; then
             echo "快照无变化，跳过提交"
-          else
-            git commit -m "chore(snapshot): 云端扫描 $(TZ=Asia/Shanghai date +'%Y-%m-%d %H:%M')"
+            exit 0
           fi
+          git commit -m "chore(snapshot): 云端扫描 $(TZ=Asia/Shanghai date +'%Y-%m-%d %H:%M')"
           for i in 1 2 3 4 5; do
             if git push origin gh-pages; then
               echo "快照已推送（第 $i 次尝试）"
