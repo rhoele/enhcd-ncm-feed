@@ -9,8 +9,8 @@
   <!-- 界面字体 Allo（SIL OFL 1.1，可商用）。它没有中文字形，中文会自动回退到系统字体。 -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/allo-font@1.1.0/allo.css" />
-  <link rel="stylesheet" href="styles.css?v=20261210-sp2" />
-  <link rel="stylesheet" href="mobile-ui.css?v=20261210-sp2">
+  <link rel="stylesheet" href="styles.css?v=20261210-sp3" />
+  <link rel="stylesheet" href="mobile-ui.css?v=20261210-sp3">
 </head>
 <body>
   <header class="topbar">
@@ -21,6 +21,7 @@
         <button id="tabNewReleases" class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-tab-target="new">扫描新作</button>
         <button id="tabCompilations" class="tab-btn" type="button" role="tab" aria-selected="false" data-tab-target="compilation">扫描合辑</button>
         <button id="tabLabels" class="tab-btn" type="button" role="tab" aria-selected="false" data-tab-target="labels">厂牌汇总</button>
+        <button id="tabSpotify" class="tab-btn" type="button" role="tab" aria-selected="false" data-tab-target="spotify">Spotify 厂牌</button>
       </div>
     </div>
     <div class="actions">
@@ -88,7 +89,7 @@
     </section>
 
     <!-- Spotify 厂牌雷达 & 星期发布热力引擎 -->
-    <section id="spotifyPanel" class="spotify-panel">
+    <section id="spotifyPanel" class="spotify-panel result-panel" data-tab-panel="spotify" role="tabpanel" aria-labelledby="tabSpotify" hidden>
       <div class="sp-header">
         <div class="sp-title-row">
           <h3>Spotify 厂牌自动检索 <span class="sp-title-badge">223 厂牌 · 星期热力智能调度 + 网易云试听关联</span></h3>
@@ -107,6 +108,7 @@
             <button id="btnSpProbe" class="btn sm sp-local-only" onclick="window.probeSpotifyConnection(); return false;">单厂牌探测</button>
             <button id="btnSpBatchStop" class="btn sm sp-local-only" onclick="window.stopSpBatchSearch(); return false;" disabled>停止</button>
             <button id="btnSpBatchExport" class="btn sm" onclick="window.exportSpBatchResults(); return false;" disabled>导出 CSV</button>
+            <button id="btnSpExportSnapshot" class="btn sm sp-local-only" onclick="window.publishSpotifySnapshot(); return false;" disabled>导出到云端快照</button>
             <button id="btnSpHeatmap" class="btn sm" onclick="window.toggleSpHeatmap(); return false;">星期热力规律</button>
             <button id="btnSpClearCache" class="btn sm sp-local-only" onclick="window.clearSpScanCache(); return false;">清空缓存</button>
             <button id="btnSpMock" class="btn sm sp-local-only" onclick="window.showSpMockCard(); return false;">测试卡片</button>
@@ -156,6 +158,7 @@
       <section id="spotifyAutoFeed" class="feed" style="margin-top:18px;">
         <div class="empty">点击上方“开始智能扫描”获取最新厂牌发行（支持星期热力规律排序与网易云关联播放）。</div>
       </section>
+    </section>
   </main>
 
   <dialog id="settingsDialog" class="settings">
@@ -416,7 +419,7 @@
 
   <script>window.__ENHANCED_MODE__ = true;</script>
   <script src="seed-settings.js"></script>
-  <script src="app.js?v=20261210-sp2"></script>
+  <script src="app.js?v=20261210-sp3"></script>
   <script>
   (function(){
     try {
@@ -629,8 +632,8 @@
     } catch(e){}
   })();
   </script>
-<script src="spotify-labels-catalog.js?v=20261210-sp2"></script>
-  <script src="spotify-module.js?v=20261210-sp2"></script>
+<script src="spotify-labels-catalog.js?v=20261210-sp3"></script>
+  <script src="spotify-module.js?v=20261210-sp3"></script>
 </body>
 <style>
 /* 简易进度条样式（仅增强版使用） */

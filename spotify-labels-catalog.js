@@ -315,19 +315,43 @@
       .trim();
   }
 
+  function stripLabelNoise(norm) {
+    return String(norm || '')
+      .replace(/^(?:(?:c|p)\s+)?(?:19|20)\d{2}\s+/g, '')
+      .trim();
+  }
+
+  function stripLabelSuffixes(norm) {
+    return stripLabelNoise(norm)
+      .replace(/\b(records|recordings|recording|music|audio|recs|rec|sound|sounds|entertainment|group|label|edition|digital|publishing|inc|llc|ltd|limited|gmbh|bv|b v|sa|plc|uk|nl|us|de)\b/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
   function matchesLabelEntry(catalogEntry, spotifyLabel, queryKind = 'label') {
     if (queryKind === 'artist') return true;
-    const sp = normalizeLabelName(spotifyLabel);
+    const rawSp = String(spotifyLabel || '').trim();
+    const sp = stripLabelNoise(normalizeLabelName(rawSp));
     if (!sp) return true;
+
+    const spSegments = Array.from(new Set([
+      rawSp,
+      ...rawSp.split(/[\/|,;()]+/)
+    ].map(s => stripLabelNoise(normalizeLabelName(s))).filter(Boolean)));
+
     const candidates = [catalogEntry?.name, ...(catalogEntry?.aliases || []), ...(catalogEntry?.extraLabelQueries || [])]
-      .map(normalizeLabelName)
+      .map(s => stripLabelNoise(normalizeLabelName(s)))
       .filter(Boolean);
+
     for (const cand of candidates) {
-      if (sp === cand || sp.includes(cand) || cand.includes(sp)) return true;
-      const candCore = cand.replace(/\b(records|recordings|music|audio|recs|sound|uk|nl)\b/g, '').trim();
-      const spCore = sp.replace(/\b(records|recordings|music|audio|recs|sound|uk|nl)\b/g, '').trim();
-      if (candCore.length >= 3 && spCore.length >= 3 && (spCore === candCore || spCore.includes(candCore) || candCore.includes(spCore))) {
-        return true;
+      const candCore = stripLabelSuffixes(cand);
+      for (const seg of spSegments) {
+        if (seg === cand) return true;
+        const segCore = stripLabelSuffixes(seg);
+        if (candCore.length >= 2 && segCore === candCore) return true;
+        if (candCore.length >= 4 && (seg.startsWith(cand + ' ') || (segCore && segCore.startsWith(candCore + ' ')))) {
+          return true;
+        }
       }
     }
     return false;
@@ -595,33 +619,62 @@
       titleScore = 0.52 * tokenJaccard(spTitle, ncmTitle);
     }
 
-    const spArtists = extractArtistNames(spItem).map(normalizeMusicText).filter(Boolean);
-    const ncmArtists = [
+    const spArtists = Array.from(new Set(extractArtistNames(spItem).map(normalizeMusicText).filter(Boolean)));
+    const ncmArtists = Array.from(new Set([
       ...extractArtistNames(ncmAlbum),
       ncmAlbum?.artist?.name ? normalizeMusicText(ncmAlbum.artist.name) : ''
-    ].map(normalizeMusicText).filter(Boolean);
+    ].map(normalizeMusicText).filter(Boolean)));
 
-    let artistScore = 0;
+    const isVaArtist = name => name === 'various artists' || name === '群星' || name === 'various';
+    const spIsVA = spArtists.some(isVaArtist);
+    const ncmIsVA = ncmArtists.some(isVaArtist);
+    const spLabelRaw = String(spItem?.label || spItem?.matchedLabel || '').trim();
+    const spLabelEntry = spLabelRaw ? findCatalogEntry(spLabelRaw) : null;
+
+    let matchedArtists = 0;
     if (spArtists.length && ncmArtists.length) {
-      let matched = 0;
       for (const sa of spArtists) {
-        if (ncmArtists.some(na => na === sa || na.includes(sa) || sa.includes(na) || tokenJaccard(sa, na) >= 0.7)) {
-          matched++;
+        if (isVaArtist(sa) && ncmIsVA) {
+          matchedArtists++;
+          continue;
         }
-      }
-      if (matched > 0) {
-        artistScore = 0.18 + 0.08 * Math.min(1, matched / spArtists.length);
-      } else if (ncmArtists.some(na => na === 'various artists' || na === '群星')) {
-        artistScore = 0.08;
+        if (ncmArtists.some(na => {
+          if (na === sa) return true;
+          if (Math.min(na.length, sa.length) >= 3 && (na.includes(sa) || sa.includes(na))) return true;
+          return tokenJaccard(sa, na) >= 0.7;
+        })) {
+          matchedArtists++;
+        }
       }
     }
 
+    const vaMatchesLabelArtist = Boolean(
+      spIsVA && spLabelEntry && ncmArtists.some(na => matchesLabelEntry(spLabelEntry, na, 'label'))
+    );
+    const artistMatched = matchedArtists > 0 || vaMatchesLabelArtist;
+    if (spArtists.length > 0 && ncmArtists.length > 0 && !artistMatched && !ncmIsVA) {
+      return 0;
+    }
+
+    let artistScore = 0;
+    if (matchedArtists > 0) {
+      artistScore = 0.18 + 0.08 * Math.min(1, matchedArtists / spArtists.length);
+    } else if (vaMatchesLabelArtist) {
+      artistScore = 0.22;
+    } else if (ncmIsVA) {
+      artistScore = 0.08;
+    } else if (spIsVA && ncmIsVA) {
+      artistScore = 0.18;
+    }
+
     let dateScore = 0;
+    let diffDays = Infinity;
     const spDateStr = String(spItem?.release_date || spItem?.releaseDate || '').trim();
     const spTs = /^\d{4}-\d{2}-\d{2}$/.test(spDateStr) ? Date.parse(spDateStr + 'T00:00:00Z') : Number(spItem?.publishTime || 0);
     const ncmTs = Number(ncmAlbum?.publishTime || 0);
-    if (spTs > 0 && ncmTs > 0) {
-      const diffDays = Math.abs(spTs - ncmTs) / 86400000;
+    const hasBothDates = spTs > 0 && ncmTs > 0;
+    if (hasBothDates) {
+      diffDays = Math.abs(spTs - ncmTs) / 86400000;
       if (diffDays <= 2.5) dateScore = 0.12;
       else if (diffDays <= 7.5) dateScore = 0.06;
       else if (diffDays <= 21) dateScore = 0.02;
@@ -635,7 +688,22 @@
       labelScore = 0.05;
     }
 
-    return Math.max(0, Math.min(1, Number((titleScore + artistScore + dateScore + labelScore).toFixed(4))));
+    let total = titleScore + artistScore + dateScore + labelScore;
+    if (spArtists.length > 0) {
+      if (ncmArtists.length === 0) {
+        total = Math.min(0.45, total);
+      } else if (!artistMatched && ncmIsVA) {
+        const spTokenCount = spTitle.split(' ').filter(Boolean).length;
+        const strongVaTitle = (spTitle === ncmTitle)
+          || (spTokenCount >= 2 && spTitle.length >= 8 && (ncmTitle.includes(spTitle) || spTitle.includes(ncmTitle)));
+        const validVaDate = hasBothDates && diffDays <= 3.5;
+        if (!(strongVaTitle && validVaDate && labelScore > 0)) {
+          total = Math.min(0.45, total);
+        }
+      }
+    }
+
+    return Math.max(0, Math.min(1, Number(total.toFixed(4))));
   }
 
   return {

@@ -175,7 +175,7 @@ async function matchAlbumToNcm(item, apiBase, cookie) {
     if (bestScore >= 0.85) break;
   }
 
-  if (bestAlbum && bestAlbum.id && bestScore >= 0.65) {
+  if (bestAlbum && bestAlbum.id && bestScore >= 0.78) {
     const detail = await fetchNcmJson(apiBase, '/album', { id: bestAlbum.id }, cookie);
     const albObj = detail?.album || bestAlbum;
     const rawSongs = Array.isArray(detail?.songs) ? detail.songs : [];

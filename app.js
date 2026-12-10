@@ -241,9 +241,11 @@
     tabNewReleases: document.getElementById('tabNewReleases'),
     tabCompilations: document.getElementById('tabCompilations'),
     tabLabels: document.getElementById('tabLabels'),
+    tabSpotify: document.getElementById('tabSpotify'),
     feedPanel: document.getElementById('feedPanel'),
     compilationPanel: document.getElementById('compilationPanel'),
     labelsPanel: document.getElementById('labelsPanel'),
+    spotifyPanel: document.getElementById('spotifyPanel'),
     feed: document.getElementById('feed'),
     compilationFeed: document.getElementById('compilationFeed'),
     labelsFeed: document.getElementById('labelsFeed'),
@@ -451,6 +453,7 @@
   const ENHANCED_TAB_NEW = 'new';
   const ENHANCED_TAB_COMPILATION = 'compilation';
   const ENHANCED_TAB_LABELS = 'labels';
+  const ENHANCED_TAB_SPOTIFY = 'spotify';
   const ENHANCED_NEW_SCAN_CONFIG = {
     startEndpoint: ENHANCED_SCAN_START_ENDPOINT,
     statusEndpoint: ENHANCED_SCAN_STATUS_ENDPOINT,
@@ -529,7 +532,8 @@
       scrollTopByTab: {
         [ENHANCED_TAB_NEW]: 0,
         [ENHANCED_TAB_COMPILATION]: 0,
-        [ENHANCED_TAB_LABELS]: 0
+        [ENHANCED_TAB_LABELS]: 0,
+        [ENHANCED_TAB_SPOTIFY]: 0
       },
       newReleases: [],
       compilations: [],
@@ -576,12 +580,13 @@
   function getEnhancedPanelByTab(tab){
     if(tab === ENHANCED_TAB_COMPILATION) return els.compilationPanel;
     if(tab === ENHANCED_TAB_LABELS) return els.labelsPanel;
+    if(tab === ENHANCED_TAB_SPOTIFY) return els.spotifyPanel;
     return els.feedPanel;
   }
 
   function getEnhancedItemsByTab(tab){
     if(tab === ENHANCED_TAB_COMPILATION) return __enhancedUiState.compilations;
-    if(tab === ENHANCED_TAB_LABELS) return [];
+    if(tab === ENHANCED_TAB_LABELS || tab === ENHANCED_TAB_SPOTIFY) return [];
     return __enhancedUiState.newReleases;
   }
 
@@ -590,7 +595,7 @@
       __enhancedUiState.compilations = items;
       return;
     }
-    if(tab === ENHANCED_TAB_LABELS){
+    if(tab === ENHANCED_TAB_LABELS || tab === ENHANCED_TAB_SPOTIFY){
       return;
     }
     __enhancedUiState.newReleases = items;
@@ -730,6 +735,10 @@
       __enhancedDeferredPanelDirty.delete(ENHANCED_TAB_LABELS);
       return;
     }
+    if(tab === ENHANCED_TAB_SPOTIFY){
+      __enhancedDeferredPanelDirty.delete(ENHANCED_TAB_SPOTIFY);
+      return;
+    }
     renderFeedSection(tab, getEnhancedItemsByTab(tab), getEnhancedEmptyMessage(tab, 'idle'), opts);
     __enhancedDeferredPanelDirty.delete(tab);
   }
@@ -740,7 +749,7 @@
   }
 
   function activateEnhancedTab(tab, options = {}){
-    const nextTab = [ENHANCED_TAB_NEW, ENHANCED_TAB_COMPILATION, ENHANCED_TAB_LABELS].includes(tab)
+    const nextTab = [ENHANCED_TAB_NEW, ENHANCED_TAB_COMPILATION, ENHANCED_TAB_LABELS, ENHANCED_TAB_SPOTIFY].includes(tab)
       ? tab
       : ENHANCED_TAB_NEW;
     const preserveCurrentScroll = options.preserveCurrentScroll !== false;
@@ -765,6 +774,11 @@
       els.tabLabels.classList.toggle('is-active', active);
       els.tabLabels.setAttribute('aria-selected', active ? 'true' : 'false');
     }
+    if(els.tabSpotify){
+      const active = nextTab === ENHANCED_TAB_SPOTIFY;
+      els.tabSpotify.classList.toggle('is-active', active);
+      els.tabSpotify.setAttribute('aria-selected', active ? 'true' : 'false');
+    }
     if(els.feedPanel){
       const active = nextTab === ENHANCED_TAB_NEW;
       els.feedPanel.hidden = !active;
@@ -779,6 +793,11 @@
       const active = nextTab === ENHANCED_TAB_LABELS;
       els.labelsPanel.hidden = !active;
       els.labelsPanel.classList.toggle('is-active', active);
+    }
+    if(els.spotifyPanel){
+      const active = nextTab === ENHANCED_TAB_SPOTIFY;
+      els.spotifyPanel.hidden = !active;
+      els.spotifyPanel.classList.toggle('is-active', active);
     }
     if(__enhancedDeferredPanelDirty.has(nextTab)){
       renderEnhancedPanelFromState(nextTab, { bindPreview: nextTab !== ENHANCED_TAB_COMPILATION || !window.__ENHANCED_SCAN_RUNNING__ });
@@ -804,6 +823,10 @@
     if(els.tabLabels && !els.tabLabels.__enhancedTabBound){
       els.tabLabels.__enhancedTabBound = true;
       els.tabLabels.addEventListener('click', () => activateEnhancedTab(ENHANCED_TAB_LABELS));
+    }
+    if(els.tabSpotify && !els.tabSpotify.__enhancedTabBound){
+      els.tabSpotify.__enhancedTabBound = true;
+      els.tabSpotify.addEventListener('click', () => activateEnhancedTab(ENHANCED_TAB_SPOTIFY));
     }
     if(window.__ENHANCED_MODE__ && !window.__enhancedScrollBound){
       window.__enhancedScrollBound = true;
@@ -857,13 +880,14 @@
         return false;
       }
       __enhancedUiState = createEnhancedUiState();
-      __enhancedUiState.activeTab = [ENHANCED_TAB_NEW, ENHANCED_TAB_COMPILATION, ENHANCED_TAB_LABELS].includes(parsed.activeTab)
+      __enhancedUiState.activeTab = [ENHANCED_TAB_NEW, ENHANCED_TAB_COMPILATION, ENHANCED_TAB_LABELS, ENHANCED_TAB_SPOTIFY].includes(parsed.activeTab)
         ? parsed.activeTab
         : ENHANCED_TAB_NEW;
       __enhancedUiState.scrollTopByTab = {
         [ENHANCED_TAB_NEW]: Math.max(0, Number(parsed?.scrollTopByTab?.[ENHANCED_TAB_NEW] || 0)),
         [ENHANCED_TAB_COMPILATION]: Math.max(0, Number(parsed?.scrollTopByTab?.[ENHANCED_TAB_COMPILATION] || 0)),
-        [ENHANCED_TAB_LABELS]: Math.max(0, Number(parsed?.scrollTopByTab?.[ENHANCED_TAB_LABELS] || 0))
+        [ENHANCED_TAB_LABELS]: Math.max(0, Number(parsed?.scrollTopByTab?.[ENHANCED_TAB_LABELS] || 0)),
+        [ENHANCED_TAB_SPOTIFY]: Math.max(0, Number(parsed?.scrollTopByTab?.[ENHANCED_TAB_SPOTIFY] || 0))
       };
       __enhancedUiState.newReleases = normalizeEnhancedBackendResults(parsed?.newReleases);
       __enhancedUiState.compilations = normalizeEnhancedBackendResults(parsed?.compilations);

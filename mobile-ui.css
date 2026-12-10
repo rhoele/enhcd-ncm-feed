@@ -55,9 +55,9 @@
     border-radius: 0 0 24px 24px; align-items: stretch;
   }
   .header-main { min-width: 0; flex: 0 1 auto; width: 100%; }
-  .topbar h1 { font-size: clamp(17px, 4.6vw, 22px); line-height: 1.4; }
+  .topbar h1 { font-size: clamp(21px, 5.6vw, 26px); line-height: 1.35; }
   .header-status { font-size: 13px; overflow-wrap: anywhere; }
-  .header-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 12px; width: 100%; align-self: stretch; }
+  .header-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 12px; width: 100%; align-self: stretch; }
   .snapshot-nav { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; width: 100%; align-self: stretch; }
   .snapshot-nav .snapshot-field { justify-content: center; }
   .snapshot-nav input[type="date"], .snapshot-nav input[type="number"] { min-height: 44px; width: 100%; }
@@ -99,6 +99,8 @@
   .track-actions, .card .links, .section-header, .section-header > div { flex-wrap: wrap; min-width: 0; }
   .section-header { gap: 12px; align-items: flex-start; }
   .section-header h3 { font-size: 21px; }
+  .spotify-panel { padding: 16px; }
+  .sp-title-row h3 { font-size: 21px; }
   .btn, .pill, .track-mini-btn { min-height: 44px; touch-action: manipulation; white-space: normal; }
   .settings, #playlistPickerDialog.settings {
     width: calc(100% - 16px); max-width: none; max-height: calc(100dvh - 24px);

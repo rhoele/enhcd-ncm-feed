@@ -219,3 +219,52 @@ test('spotify to NetEase album fuzzy matcher scores exact & feat variants accura
   assert.ok(spotifyCatalog.scoreNcmAlbumMatch(sp, hit) >= 0.85);
   assert.ok(spotifyCatalog.scoreNcmAlbumMatch(sp, miss) < 0.35);
 });
+
+test('spotify label boundary matcher rejects false substrings while allowing valid imprints', () => {
+  assert.equal(spotifyCatalog.matchesLabelEntry(spotifyCatalog.findCatalogEntry('Confession'), 'Medieval Confessions'), false);
+  assert.equal(spotifyCatalog.matchesLabelEntry(spotifyCatalog.findCatalogEntry('GLITCH.'), 'GlitchMode Radio'), false);
+  assert.equal(spotifyCatalog.matchesLabelEntry(spotifyCatalog.findCatalogEntry('Dark Machine Recs'), '2026 Dark Machine Records'), true);
+  assert.equal(spotifyCatalog.matchesLabelEntry(spotifyCatalog.findCatalogEntry('Monstercat'), 'Monstercat Silk'), true);
+});
+
+test('spotify to NetEase matcher rejects mismatched artists and artistless hits even on identical title/date', () => {
+  assert.equal(
+    spotifyCatalog.scoreNcmAlbumMatch(
+      { name: 'Demons', artists: [{ name: 'Anas Sameer' }], release_date: '2026-12-10' },
+      { name: 'Demons', artist: { name: 'KAEL VORTEX' }, publishTime: Date.parse('2026-12-10T00:00:00Z') }
+    ),
+    0
+  );
+  assert.equal(
+    spotifyCatalog.scoreNcmAlbumMatch(
+      { name: 'Only You', artists: [{ name: 'PRVAIL' }], release_date: '2026-12-06' },
+      { name: 'Only You', artist: { name: 'EL PVBLITO' }, publishTime: Date.parse('2026-12-06T00:00:00Z') }
+    ),
+    0
+  );
+  assert.ok(
+    spotifyCatalog.scoreNcmAlbumMatch(
+      { name: 'Show Me', artists: [{ name: 'Some Artist' }], release_date: '2026-12-10' },
+      { name: 'Show Me', artists: [], publishTime: Date.parse('2026-12-10T00:00:00Z') }
+    ) <= 0.45
+  );
+});
+
+test('spotify Various Artists compilation matches NetEase album credited to label artist', () => {
+  const score = spotifyCatalog.scoreNcmAlbumMatch(
+    {
+      name: 'Size Up Vol.3',
+      artists: [{ name: 'Various Artists' }],
+      release_date: '2026-12-10',
+      label: 'DnB Allstars Records'
+    },
+    {
+      name: 'Size Up Vol.3',
+      artist: { name: 'DnB Allstars' },
+      artists: [{ name: 'DnB Allstars' }],
+      publishTime: Date.parse('2026-12-09T16:00:00Z'),
+      company: '华纳音乐'
+    }
+  );
+  assert.ok(score >= 0.9, `expected score >= 0.90, got ${score}`);
+});

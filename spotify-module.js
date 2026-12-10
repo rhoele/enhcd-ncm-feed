@@ -220,6 +220,8 @@
     spResults = [];
     spRenderedIds.clear();
     spNcmMatchedCount = 0;
+    if (getEl('btnSpBatchExport')) getEl('btnSpBatchExport').disabled = true;
+    if (getEl('btnSpExportSnapshot')) getEl('btnSpExportSnapshot').disabled = true;
     renderFilteredSpotifyResults();
     updateSpStats();
     logStatus('已清空 Spotify 专辑缓存、当日扫描缓存与实时观察统计。');
@@ -784,7 +786,7 @@
       const emptyMsg = spResults.length
         ? '当前风格或关键词筛选下暂无匹配发行，可切换“全部风格”查看。'
         : (isPublicReadOnly()
-          ? '当前日期暂无云端 Spotify 厂牌快照，可切换日期或等待每日 00:15 云端扫描产出。'
+          ? '当前日期暂无云端 Spotify 厂牌快照。可切换上方日期或等待每日 00:15 定时任务（需配置 SPOTIFY_CLIENT_ID Secrets），也可在本地扫描后点击“导出到云端快照”直接发布；下方已默认展开 223 厂牌星期热力规律。'
           : '点击上方“开始智能扫描”获取最新厂牌发行（支持按星期热力规律自动优先排序并匹配网易云播放）。');
       feed.innerHTML = `<div class="empty">${escapeHtml(emptyMsg)}</div>`;
       return;
@@ -1040,6 +1042,7 @@
     if (getEl('btnSpBatchStart')) getEl('btnSpBatchStart').disabled = true;
     if (getEl('btnSpBatchStop')) getEl('btnSpBatchStop').disabled = false;
     if (getEl('btnSpBatchExport')) getEl('btnSpBatchExport').disabled = true;
+    if (getEl('btnSpExportSnapshot')) getEl('btnSpExportSnapshot').disabled = true;
     if (getEl('spBatchProgress')) getEl('spBatchProgress').style.display = 'block';
     if (getEl('spBatchFill')) getEl('spBatchFill').style.width = '0%';
 
@@ -1158,6 +1161,7 @@
     if (getEl('btnSpBatchStart')) getEl('btnSpBatchStart').disabled = false;
     if (getEl('btnSpBatchStop')) getEl('btnSpBatchStop').disabled = true;
     if (getEl('btnSpBatchExport')) getEl('btnSpBatchExport').disabled = spResults.length === 0;
+    if (getEl('btnSpExportSnapshot')) getEl('btnSpExportSnapshot').disabled = spResults.length === 0;
     updateSpStats();
     renderFilteredSpotifyResults();
 
@@ -1191,10 +1195,51 @@
     const existingIdx = spResults.findIndex(x => x.id === mockItem.id);
     if (existingIdx >= 0) spResults[existingIdx] = mockItem;
     else spResults.unshift(mockItem);
+    if (getEl('btnSpBatchExport')) getEl('btnSpBatchExport').disabled = false;
+    if (getEl('btnSpExportSnapshot')) getEl('btnSpExportSnapshot').disabled = false;
     renderFilteredSpotifyResults();
     updateSpStats();
     queueNeteaseMatch([mockItem], { forceRefresh: true });
     logStatus('已生成验证卡片（Size Up Vol.3 · DnB Allstars Records）并自动尝试匹配网易云试听曲目。');
+  };
+
+  window.publishSpotifySnapshot = async function () {
+    if (isPublicReadOnly()) return;
+    if (!spResults.length) {
+      logStatus('当前没有可导出的 Spotify 结果，请先执行一次扫描。', 'warn');
+      return;
+    }
+    const btn = getEl('btnSpExportSnapshot');
+    const prevText = btn ? btn.textContent : '';
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = '导出中…';
+    }
+    try {
+      const targetDate = getEl('spBatchDate')?.value || new Date().toISOString().slice(0, 10);
+      const res = await fetch(getScanBackendUrl('/api/spotify-snapshot/publish'), {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          date: targetDate,
+          items: spResults,
+          heatmapLabels: spHeatmapData?.labels || {}
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data?.message || `HTTP ${res.status}`);
+      }
+      logStatus(`✅ 已导出到云端快照（${data.latestDate || targetDate} · ${data.writtenItems || spResults.length} 张专辑 / ${data.matchedNcmCount || 0} 条网易云关联），请提交并推送 D:\\netease-artist-feed-ghpages 到 GitHub (gh-pages) 生效。`);
+    } catch (e) {
+      logStatus(`❌ 导出到云端快照失败：${e?.message || e}`, 'err');
+    } finally {
+      if (btn) {
+        btn.textContent = prevText || '导出到云端快照';
+        btn.disabled = spResults.length === 0;
+      }
+    }
   };
 
   window.exportSpBatchResults = function () {
@@ -1221,16 +1266,20 @@
     try {
       const idxRes = await fetch('data/mobile/spotify/index.json', { cache: 'no-store' });
       if (!idxRes.ok) {
+        spHeatmapVisible = true;
+        renderHeatmapDrawer();
         renderFilteredSpotifyResults();
         return;
       }
       const idx = await idxRes.json();
       const dates = Array.isArray(idx?.dates) ? idx.dates.map(d => String(d?.date || '')).filter(Boolean).sort((a, b) => b.localeCompare(a)) : [];
       if (!dates.length) {
+        spHeatmapVisible = true;
+        renderHeatmapDrawer();
         renderFilteredSpotifyResults();
         updateSpStats();
         const updatedText = idx?.updated_at ? ` · 最近检查：${new Date(idx.updated_at).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' })}` : '';
-        logStatus(`云端 Spotify 厂牌快照暂未产出数据${updatedText}。请确认仓库已配置 SPOTIFY_CLIENT_ID 与 SPOTIFY_REFRESH_TOKEN（或 SPOTIFY_CLIENT_SECRET）并等待 00:15 定时任务运行。`);
+        logStatus(`云端 Spotify 厂牌快照暂未产出数据${updatedText}。请配置 GitHub Secrets（SPOTIFY_CLIENT_ID + SPOTIFY_REFRESH_TOKEN/SECRET）运行每日任务，或在本机扫描后点击“导出到云端快照”发布；下方已展开 223 厂牌星期热力规律。`);
         return;
       }
 
@@ -1292,6 +1341,8 @@
     if (restored.length) {
       spResults = restored;
       spRenderedIds = seen;
+      if (getEl('btnSpBatchExport')) getEl('btnSpBatchExport').disabled = false;
+      if (getEl('btnSpExportSnapshot')) getEl('btnSpExportSnapshot').disabled = false;
       renderFilteredSpotifyResults();
       updateSpStats();
       queueNeteaseMatch(restored);
