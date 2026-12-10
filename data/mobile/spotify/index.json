@@ -1,8 +1,14 @@
 {
   "schema_version": 1,
   "timezone": "Asia/Shanghai",
-  "updated_at": null,
-  "latest_date": null,
-  "dates": [],
-  "note": "Awaiting initial GitHub Actions Spotify label scan"
+  "updated_at": "2026-12-10T15:31:58.828Z",
+  "latest_date": "2026-12-10",
+  "label_count": 223,
+  "matched_ncm_count": 16,
+  "dates": [
+    {
+      "date": "2026-12-10",
+      "count": 27
+    }
+  ]
 }

@@ -1,0 +1,1775 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-10",
+  "timezone": "Asia/Shanghai",
+  "updated_at": "2026-12-10T15:31:58.828Z",
+  "count": 27,
+  "items": [
+    {
+      "id": "2vFBFFwJEoIsVxGHBd3IPs",
+      "name": "Formula EP",
+      "artists": [
+        {
+          "id": "7Gg3X2b5ljrhVGXDAwcrq3",
+          "name": "Cesco"
+        }
+      ],
+      "artistName": "Cesco",
+      "release_date": "2026-12-10",
+      "publishTime": 1796832000000,
+      "album_type": "single",
+      "total_tracks": 4,
+      "label": "1985 Music",
+      "matchedLabel": "1985 Music",
+      "category": "dnb",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b2735ebe2e01f0227a1801c0fd91",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/2vFBFFwJEoIsVxGHBd3IPs"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b2735ebe2e01f0227a1801c0fd91",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d00001e025ebe2e01f0227a1801c0fd91",
+          "width": 300,
+          "height": 300
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d000048515ebe2e01f0227a1801c0fd91",
+          "width": 64,
+          "height": 64
+        }
+      ],
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 411980306,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=411980306",
+        "ncmArtistId": 13175523,
+        "ncmArtistName": "Cesco",
+        "ncmName": "Formula EP",
+        "ncmPicUrl": "https://p4.music.126.net/YOBxEJN1JGFeAGRowP1QwA==/109951174345718258.jpg",
+        "ncmCompany": "1985 Music",
+        "publishTime": 1796832000000,
+        "tracks": [
+          {
+            "id": 3465591682,
+            "name": "Formula",
+            "artists": "Cesco",
+            "link": "https://music.163.com/#/song?id=3465591682"
+          },
+          {
+            "id": 3465591683,
+            "name": "R U Stoopid",
+            "artists": "Cesco / HIJINX",
+            "link": "https://music.163.com/#/song?id=3465591683"
+          },
+          {
+            "id": 3465592547,
+            "name": "International Roaming",
+            "artists": "Cesco / HIJINX / Strategy",
+            "link": "https://music.163.com/#/song?id=3465592547"
+          },
+          {
+            "id": 3465592548,
+            "name": "Raymondo",
+            "artists": "Cesco",
+            "link": "https://music.163.com/#/song?id=3465592548"
+          }
+        ],
+        "trackCount": 4,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Formula%20EP%20Cesco&type=10"
+      }
+    },
+    {
+      "id": "5N2CJ3iqT0JVXWBBsSKr4f",
+      "name": "Flow State EP",
+      "artists": [
+        {
+          "id": "4667EG4Z1qKCYySO6fGDRW",
+          "name": "Phenom & Discharge"
+        }
+      ],
+      "artistName": "Phenom & Discharge",
+      "release_date": "2026-12-10",
+      "publishTime": 1796832000000,
+      "album_type": "single",
+      "total_tracks": 4,
+      "label": "Darkshire Sound",
+      "matchedLabel": "Darkshire Sound",
+      "category": "dnb",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b273942c9671be79d0ee96cd494e",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/5N2CJ3iqT0JVXWBBsSKr4f"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b273942c9671be79d0ee96cd494e",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d00001e02942c9671be79d0ee96cd494e",
+          "width": 300,
+          "height": 300
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d00004851942c9671be79d0ee96cd494e",
+          "width": 64,
+          "height": 64
+        }
+      ],
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 412473252,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=412473252",
+        "ncmArtistId": 56749494,
+        "ncmArtistName": "Phenom & Discharge",
+        "ncmName": "Flow State EP",
+        "ncmPicUrl": "https://p4.music.126.net/Didc3XJIytC3Aae95n-kRw==/109951174360366824.jpg",
+        "ncmCompany": "Darkshire Sound",
+        "publishTime": 1796832000000,
+        "tracks": [
+          {
+            "id": 3466565109,
+            "name": "Flow State",
+            "artists": "Phenom & Discharge",
+            "link": "https://music.163.com/#/song?id=3466565109"
+          },
+          {
+            "id": 3466565110,
+            "name": "Vigilante",
+            "artists": "Phenom & Discharge",
+            "link": "https://music.163.com/#/song?id=3466565110"
+          },
+          {
+            "id": 3466565111,
+            "name": "Mercury Shadow",
+            "artists": "Phenom & Discharge",
+            "link": "https://music.163.com/#/song?id=3466565111"
+          },
+          {
+            "id": 3466565112,
+            "name": "Fuel Pressure",
+            "artists": "Phenom & Discharge",
+            "link": "https://music.163.com/#/song?id=3466565112"
+          }
+        ],
+        "trackCount": 4,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Flow%20State%20EP%20Phenom%20%26%20Discharge&type=10"
+      }
+    },
+    {
+      "id": "06xXLISimuCpfja3Otwqk9",
+      "name": "Show Me",
+      "artists": [
+        {
+          "id": "2UYYPOgui2YSVHAYjmkUpR",
+          "name": "RAYCO KNOXX"
+        }
+      ],
+      "artistName": "RAYCO KNOXX",
+      "release_date": "2026-12-10",
+      "publishTime": 1796832000000,
+      "album_type": "single",
+      "total_tracks": 1,
+      "label": "DnB Allstars",
+      "matchedLabel": "DnB Allstars Records",
+      "category": "dnb",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b273d00d1bee32bff580750790d3",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/06xXLISimuCpfja3Otwqk9"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b273d00d1bee32bff580750790d3",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d00001e02d00d1bee32bff580750790d3",
+          "width": 300,
+          "height": 300
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d00004851d00d1bee32bff580750790d3",
+          "width": 64,
+          "height": 64
+        }
+      ],
+      "ncmMatch": {
+        "matched": false,
+        "score": 0,
+        "ncmAlbumId": 0,
+        "ncmAlbumLink": "",
+        "ncmArtistId": 0,
+        "ncmArtistName": "",
+        "ncmName": "",
+        "ncmPicUrl": "",
+        "ncmCompany": "",
+        "publishTime": 0,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Show%20Me%20RAYCO%20KNOXX&type=10"
+      }
+    },
+    {
+      "id": "2R06RA1JXxSZEkRXbqQpDh",
+      "name": "Demons",
+      "artists": [
+        {
+          "id": "34ryp4PtgeuZ4q0PDJQSV0",
+          "name": "Anas Sameer"
+        },
+        {
+          "id": "7nuyPFoIDmH0qHlZGJPtTM",
+          "name": "USTRX"
+        },
+        {
+          "id": "5SoTfJZxWxfm9TkVEkvcLM",
+          "name": "Barmuda"
+        }
+      ],
+      "artistName": "Anas Sameer, USTRX, Barmuda",
+      "release_date": "2026-12-10",
+      "publishTime": 1796832000000,
+      "album_type": "single",
+      "total_tracks": 1,
+      "label": "DnB Allstars",
+      "matchedLabel": "DnB Allstars Records",
+      "category": "dnb",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b273be62ad7c65ca5fa0904bb651",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/2R06RA1JXxSZEkRXbqQpDh"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b273be62ad7c65ca5fa0904bb651",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d00001e02be62ad7c65ca5fa0904bb651",
+          "width": 300,
+          "height": 300
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d00004851be62ad7c65ca5fa0904bb651",
+          "width": 64,
+          "height": 64
+        }
+      ],
+      "ncmMatch": {
+        "matched": false,
+        "score": 0,
+        "ncmAlbumId": 0,
+        "ncmAlbumLink": "",
+        "ncmArtistId": 0,
+        "ncmArtistName": "",
+        "ncmName": "",
+        "ncmPicUrl": "",
+        "ncmCompany": "",
+        "publishTime": 0,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Demons%20Anas%20Sameer&type=10"
+      }
+    },
+    {
+      "id": "7tVYAORvaHAASqma0m5HY1",
+      "name": "Size Up Vol.3",
+      "artists": [
+        {
+          "id": "6BZteNwG1mxgEFJvBaAGLx",
+          "name": "DnB Allstars"
+        }
+      ],
+      "artistName": "DnB Allstars",
+      "release_date": "2026-12-10",
+      "publishTime": 1796832000000,
+      "album_type": "album",
+      "total_tracks": 11,
+      "label": "DnB Allstars",
+      "matchedLabel": "DnB Allstars Records",
+      "category": "dnb",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b273314da3eba97529225b6c468d",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/7tVYAORvaHAASqma0m5HY1"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b273314da3eba97529225b6c468d",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d00001e02314da3eba97529225b6c468d",
+          "width": 300,
+          "height": 300
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d00004851314da3eba97529225b6c468d",
+          "width": 64,
+          "height": 64
+        }
+      ],
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 414236605,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=414236605",
+        "ncmArtistId": 46654431,
+        "ncmArtistName": "DnB Allstars",
+        "ncmName": "Size Up Vol.3",
+        "ncmPicUrl": "https://p3.music.126.net/uYNomJ9lYoY5fFr4-74LKQ==/109951174418702737.jpg",
+        "ncmCompany": "华纳音乐",
+        "publishTime": 1796832000000,
+        "tracks": [
+          {
+            "id": 3470395015,
+            "name": "Love 4 Me",
+            "artists": "JAMEEL",
+            "link": "https://music.163.com/#/song?id=3470395015"
+          },
+          {
+            "id": 3470393762,
+            "name": "Top Floor",
+            "artists": "Ticky",
+            "link": "https://music.163.com/#/song?id=3470393762"
+          },
+          {
+            "id": 3470395016,
+            "name": "See You Again",
+            "artists": "CRUELT",
+            "link": "https://music.163.com/#/song?id=3470395016"
+          },
+          {
+            "id": 3470395017,
+            "name": "No Face",
+            "artists": "SYLR",
+            "link": "https://music.163.com/#/song?id=3470395017"
+          },
+          {
+            "id": 3470393763,
+            "name": "Demons",
+            "artists": "Anas Sameer / USTRX / Barmuda",
+            "link": "https://music.163.com/#/song?id=3470393763"
+          },
+          {
+            "id": 3470393764,
+            "name": "Afraid To Feel",
+            "artists": "Decibel",
+            "link": "https://music.163.com/#/song?id=3470393764"
+          },
+          {
+            "id": 3470393765,
+            "name": "Bricks",
+            "artists": "Lundy / Wigman / B-Line",
+            "link": "https://music.163.com/#/song?id=3470393765"
+          },
+          {
+            "id": 3470395018,
+            "name": "Show Me",
+            "artists": "RAYCO KNOXX",
+            "link": "https://music.163.com/#/song?id=3470395018"
+          },
+          {
+            "id": 3470395019,
+            "name": "Only You",
+            "artists": "PRVAIL",
+            "link": "https://music.163.com/#/song?id=3470395019"
+          },
+          {
+            "id": 3470393766,
+            "name": "In The Sky",
+            "artists": "Marianna Ray / Tall Order (UK)",
+            "link": "https://music.163.com/#/song?id=3470393766"
+          },
+          {
+            "id": 3470395020,
+            "name": "Algoritmo",
+            "artists": "DEMIAN ANENKU",
+            "link": "https://music.163.com/#/song?id=3470395020"
+          }
+        ],
+        "trackCount": 11,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Size%20Up%20Vol.3%20DnB%20Allstars&type=10"
+      }
+    },
+    {
+      "id": "1siyUotEO2ArvArhtmmyph",
+      "name": "Only You",
+      "artists": [
+        {
+          "id": "1qQ6ci7AwZNq316qXVDZve",
+          "name": "PRVAIL"
+        }
+      ],
+      "artistName": "PRVAIL",
+      "release_date": "2026-12-10",
+      "publishTime": 1796832000000,
+      "album_type": "single",
+      "total_tracks": 1,
+      "label": "DnB Allstars",
+      "matchedLabel": "DnB Allstars Records",
+      "category": "dnb",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b2735ce6ca0506f471573b840afc",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/1siyUotEO2ArvArhtmmyph"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b2735ce6ca0506f471573b840afc",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d00001e025ce6ca0506f471573b840afc",
+          "width": 300,
+          "height": 300
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d000048515ce6ca0506f471573b840afc",
+          "width": 64,
+          "height": 64
+        }
+      ],
+      "ncmMatch": {
+        "matched": false,
+        "score": 0,
+        "ncmAlbumId": 0,
+        "ncmAlbumLink": "",
+        "ncmArtistId": 0,
+        "ncmArtistName": "",
+        "ncmName": "",
+        "ncmPicUrl": "",
+        "ncmCompany": "",
+        "publishTime": 0,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Only%20You%20PRVAIL&type=10"
+      }
+    },
+    {
+      "id": "5Is8ZktkFbv3DrVb4cAXO1",
+      "name": "Afraid To Feel",
+      "artists": [
+        {
+          "id": "5J8eh6wghynrYMuy7K45HZ",
+          "name": "Decibel"
+        }
+      ],
+      "artistName": "Decibel",
+      "release_date": "2026-12-10",
+      "publishTime": 1796832000000,
+      "album_type": "single",
+      "total_tracks": 1,
+      "label": "DnB Allstars",
+      "matchedLabel": "DnB Allstars Records",
+      "category": "dnb",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b273b90037904960cef869cd4815",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/5Is8ZktkFbv3DrVb4cAXO1"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b273b90037904960cef869cd4815",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d00001e02b90037904960cef869cd4815",
+          "width": 300,
+          "height": 300
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d00004851b90037904960cef869cd4815",
+          "width": 64,
+          "height": 64
+        }
+      ],
+      "ncmMatch": {
+        "matched": false,
+        "score": 0,
+        "ncmAlbumId": 0,
+        "ncmAlbumLink": "",
+        "ncmArtistId": 0,
+        "ncmArtistName": "",
+        "ncmName": "",
+        "ncmPicUrl": "",
+        "ncmCompany": "",
+        "publishTime": 0,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Afraid%20To%20Feel%20Decibel&type=10"
+      }
+    },
+    {
+      "id": "4CpsvIcy76p1aIcMvkTiEN",
+      "name": "Top Floor",
+      "artists": [
+        {
+          "id": "0pqPKPcrmXimQGh8FEb18m",
+          "name": "Ticky"
+        }
+      ],
+      "artistName": "Ticky",
+      "release_date": "2026-12-10",
+      "publishTime": 1796832000000,
+      "album_type": "single",
+      "total_tracks": 1,
+      "label": "DnB Allstars",
+      "matchedLabel": "DnB Allstars Records",
+      "category": "dnb",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b27306d27765cf10dd241ba9d121",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/4CpsvIcy76p1aIcMvkTiEN"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b27306d27765cf10dd241ba9d121",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d00001e0206d27765cf10dd241ba9d121",
+          "width": 300,
+          "height": 300
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000485106d27765cf10dd241ba9d121",
+          "width": 64,
+          "height": 64
+        }
+      ],
+      "ncmMatch": {
+        "matched": false,
+        "score": 0,
+        "ncmAlbumId": 0,
+        "ncmAlbumLink": "",
+        "ncmArtistId": 0,
+        "ncmArtistName": "",
+        "ncmName": "",
+        "ncmPicUrl": "",
+        "ncmCompany": "",
+        "publishTime": 0,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Top%20Floor%20Ticky&type=10"
+      }
+    },
+    {
+      "id": "62OfFPWpZBIeF7DBLvLdxY",
+      "name": "Algoritmo",
+      "artists": [
+        {
+          "id": "1hFBI3syQW2hUjsH4ylisF",
+          "name": "DEMIAN ANENKU"
+        }
+      ],
+      "artistName": "DEMIAN ANENKU",
+      "release_date": "2026-12-10",
+      "publishTime": 1796832000000,
+      "album_type": "single",
+      "total_tracks": 1,
+      "label": "DnB Allstars",
+      "matchedLabel": "DnB Allstars Records",
+      "category": "dnb",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b27368285221a1bb8dc21eae55e6",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/62OfFPWpZBIeF7DBLvLdxY"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b27368285221a1bb8dc21eae55e6",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d00001e0268285221a1bb8dc21eae55e6",
+          "width": 300,
+          "height": 300
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000485168285221a1bb8dc21eae55e6",
+          "width": 64,
+          "height": 64
+        }
+      ],
+      "ncmMatch": {
+        "matched": false,
+        "score": 0,
+        "ncmAlbumId": 0,
+        "ncmAlbumLink": "",
+        "ncmArtistId": 0,
+        "ncmArtistName": "",
+        "ncmName": "",
+        "ncmPicUrl": "",
+        "ncmCompany": "",
+        "publishTime": 0,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Algoritmo%20DEMIAN%20ANENKU&type=10"
+      }
+    },
+    {
+      "id": "2oG9ahmmybbTCOMziMGzXO",
+      "name": "Bricks",
+      "artists": [
+        {
+          "id": "7GbtmBvdlVUadWvaqL4fU8",
+          "name": "Lundy"
+        },
+        {
+          "id": "70ex6gh4pzBA4SIkUAy7NZ",
+          "name": "Wigman"
+        },
+        {
+          "id": "5w8CwLahrRAQxsLfFparQs",
+          "name": "B-Line"
+        }
+      ],
+      "artistName": "Lundy, Wigman, B-Line",
+      "release_date": "2026-12-10",
+      "publishTime": 1796832000000,
+      "album_type": "single",
+      "total_tracks": 1,
+      "label": "DnB Allstars",
+      "matchedLabel": "DnB Allstars Records",
+      "category": "dnb",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b2735c7f0c1a73b6b4654ce8ee70",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/2oG9ahmmybbTCOMziMGzXO"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b2735c7f0c1a73b6b4654ce8ee70",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d00001e025c7f0c1a73b6b4654ce8ee70",
+          "width": 300,
+          "height": 300
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d000048515c7f0c1a73b6b4654ce8ee70",
+          "width": 64,
+          "height": 64
+        }
+      ],
+      "ncmMatch": {
+        "matched": false,
+        "score": 0,
+        "ncmAlbumId": 0,
+        "ncmAlbumLink": "",
+        "ncmArtistId": 0,
+        "ncmArtistName": "",
+        "ncmName": "",
+        "ncmPicUrl": "",
+        "ncmCompany": "",
+        "publishTime": 0,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Bricks%20Lundy&type=10"
+      }
+    },
+    {
+      "id": "4NEFq9j2cJk1OredsVihVA",
+      "name": "Love 4 Me",
+      "artists": [
+        {
+          "id": "5V576CzAwtcsGC4V6LDOei",
+          "name": "JAMEEL"
+        }
+      ],
+      "artistName": "JAMEEL",
+      "release_date": "2026-12-10",
+      "publishTime": 1796832000000,
+      "album_type": "single",
+      "total_tracks": 1,
+      "label": "DnB Allstars",
+      "matchedLabel": "DnB Allstars Records",
+      "category": "dnb",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b2733ca59c111f60e6cd8cf3bac6",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/4NEFq9j2cJk1OredsVihVA"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b2733ca59c111f60e6cd8cf3bac6",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d00001e023ca59c111f60e6cd8cf3bac6",
+          "width": 300,
+          "height": 300
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d000048513ca59c111f60e6cd8cf3bac6",
+          "width": 64,
+          "height": 64
+        }
+      ],
+      "ncmMatch": {
+        "matched": false,
+        "score": 0,
+        "ncmAlbumId": 0,
+        "ncmAlbumLink": "",
+        "ncmArtistId": 0,
+        "ncmArtistName": "",
+        "ncmName": "",
+        "ncmPicUrl": "",
+        "ncmCompany": "",
+        "publishTime": 0,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Love%204%20Me%20JAMEEL&type=10"
+      }
+    },
+    {
+      "id": "45IBLgGSaj958lsbZh7N43",
+      "name": "Rain 'N' Shower",
+      "artists": [
+        {
+          "id": "6o96xU0mXSSthZ01IGtn6k",
+          "name": "Anaïs"
+        }
+      ],
+      "artistName": "Anaïs",
+      "release_date": "2026-12-10",
+      "publishTime": 1796832000000,
+      "album_type": "single",
+      "total_tracks": 1,
+      "label": "UKF",
+      "matchedLabel": "UKF",
+      "category": "dnb",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b273a5c1b45aac228527c256e043",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/45IBLgGSaj958lsbZh7N43"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b273a5c1b45aac228527c256e043",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d00001e02a5c1b45aac228527c256e043",
+          "width": 300,
+          "height": 300
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d00004851a5c1b45aac228527c256e043",
+          "width": 64,
+          "height": 64
+        }
+      ],
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 409548494,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=409548494",
+        "ncmArtistId": 55378613,
+        "ncmArtistName": "Anaïs",
+        "ncmName": "Rain 'N' Shower",
+        "ncmPicUrl": "https://p3.music.126.net/vGGAIXnwoNvQ4F_XEoSUiA==/109951174274236497.jpg",
+        "ncmCompany": "UKF",
+        "publishTime": 1796832000000,
+        "tracks": [
+          {
+            "id": 3460771893,
+            "name": "Rain 'N' Shower",
+            "artists": "Anaïs",
+            "link": "https://music.163.com/#/song?id=3460771893"
+          }
+        ],
+        "trackCount": 1,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Rain%20'N'%20Shower%20Ana%C3%AFs&type=10"
+      }
+    },
+    {
+      "id": "7vqY6i6Ko00LK2JRmfRrb9",
+      "name": "Blow The Roof Off EP",
+      "artists": [
+        {
+          "id": "5bdp2qyumzpzh4mJoLNilw",
+          "name": "Ego Trippin"
+        }
+      ],
+      "artistName": "Ego Trippin",
+      "release_date": "2026-12-10",
+      "publishTime": 1796832000000,
+      "album_type": "single",
+      "total_tracks": 6,
+      "label": "Low Down Deep Recordings",
+      "matchedLabel": "Low Down Deep",
+      "category": "dnb",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b2738658d1a7e29ecf234f050386",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/7vqY6i6Ko00LK2JRmfRrb9"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b2738658d1a7e29ecf234f050386",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d00001e028658d1a7e29ecf234f050386",
+          "width": 300,
+          "height": 300
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d000048518658d1a7e29ecf234f050386",
+          "width": 64,
+          "height": 64
+        }
+      ],
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 412472075,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=412472075",
+        "ncmArtistId": 652217,
+        "ncmArtistName": "Ego Trippin",
+        "ncmName": "Blow The Roof Off EP",
+        "ncmPicUrl": "https://p3.music.126.net/YUZrtsaWInFZFNZv36MF0A==/109951174360365516.jpg",
+        "ncmCompany": "Low Down Deep Recordings",
+        "publishTime": 1796832000000,
+        "tracks": [
+          {
+            "id": 3466564888,
+            "name": "Blow The Roof Off",
+            "artists": "Ego Trippin",
+            "link": "https://music.163.com/#/song?id=3466564888"
+          },
+          {
+            "id": 3466564484,
+            "name": "Push The Limits",
+            "artists": "Ego Trippin",
+            "link": "https://music.163.com/#/song?id=3466564484"
+          },
+          {
+            "id": 3466564889,
+            "name": "Dangerous",
+            "artists": "Ego Trippin",
+            "link": "https://music.163.com/#/song?id=3466564889"
+          },
+          {
+            "id": 3466564890,
+            "name": "Shaolin Temple",
+            "artists": "Ego Trippin",
+            "link": "https://music.163.com/#/song?id=3466564890"
+          },
+          {
+            "id": 3466564891,
+            "name": "Be Free",
+            "artists": "Ego Trippin",
+            "link": "https://music.163.com/#/song?id=3466564891"
+          },
+          {
+            "id": 3466564485,
+            "name": "The Drums",
+            "artists": "Ego Trippin",
+            "link": "https://music.163.com/#/song?id=3466564485"
+          }
+        ],
+        "trackCount": 6,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Blow%20The%20Roof%20Off%20EP%20Ego%20Trippin&type=10"
+      }
+    },
+    {
+      "id": "5EltOC9OiChpZGF9VOcJQm",
+      "name": "Sagittarius",
+      "artists": [
+        {
+          "id": "01iBGqeIP82ClBsWKXEW1O",
+          "name": "Natty Lou"
+        }
+      ],
+      "artistName": "Natty Lou",
+      "release_date": "2026-12-10",
+      "publishTime": 1796832000000,
+      "album_type": "single",
+      "total_tracks": 5,
+      "label": "Liquicity Records",
+      "matchedLabel": "Liquicity",
+      "category": "dnb",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b2738cb374baa1dab6dfe0970dcc",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/5EltOC9OiChpZGF9VOcJQm"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b2738cb374baa1dab6dfe0970dcc",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d00001e028cb374baa1dab6dfe0970dcc",
+          "width": 300,
+          "height": 300
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d000048518cb374baa1dab6dfe0970dcc",
+          "width": 64,
+          "height": 64
+        }
+      ],
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 410268323,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=410268323",
+        "ncmArtistId": 55363418,
+        "ncmArtistName": "Natty Lou",
+        "ncmName": "Sagittarius",
+        "ncmPicUrl": "https://p3.music.126.net/TDBf1sxFIok_j0lD-gblVQ==/109951174297527010.jpg",
+        "ncmCompany": "Liquicity Records",
+        "publishTime": 1796832000000,
+        "tracks": [
+          {
+            "id": 3462233871,
+            "name": "Back For More",
+            "artists": "Natty Lou / Paul Dowling",
+            "link": "https://music.163.com/#/song?id=3462233871"
+          },
+          {
+            "id": 3462233154,
+            "name": "The Rush",
+            "artists": "Natty Lou / Lateral / Max Cardona",
+            "link": "https://music.163.com/#/song?id=3462233154"
+          },
+          {
+            "id": 3462233155,
+            "name": "Drive By",
+            "artists": "Natty Lou / Megan Linnell",
+            "link": "https://music.163.com/#/song?id=3462233155"
+          },
+          {
+            "id": 3462233872,
+            "name": "White Lies",
+            "artists": "MXTR / Natty Lou / Lauren L'aimant",
+            "link": "https://music.163.com/#/song?id=3462233872"
+          },
+          {
+            "id": 3462233156,
+            "name": "Echo On My Heart",
+            "artists": "Natty Lou / XLVR / Josh Rubin",
+            "link": "https://music.163.com/#/song?id=3462233156"
+          }
+        ],
+        "trackCount": 5,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Sagittarius%20Natty%20Lou&type=10"
+      }
+    },
+    {
+      "id": "7HtsTshiBconrhTZi4vt0I",
+      "name": "Euphoria",
+      "artists": [
+        {
+          "id": "5R3Hr2cnCCjt220Jmt2xLf",
+          "name": "Dillon Francis"
+        }
+      ],
+      "artistName": "Dillon Francis",
+      "release_date": "2026-12-10",
+      "publishTime": 1796832000000,
+      "album_type": "single",
+      "total_tracks": 4,
+      "label": "broke",
+      "matchedLabel": "broke",
+      "category": "dubstep-bass",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b2738a9d577706765db9ef4c81d0",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/7HtsTshiBconrhTZi4vt0I"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b2738a9d577706765db9ef4c81d0",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d00001e028a9d577706765db9ef4c81d0",
+          "width": 300,
+          "height": 300
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d000048518a9d577706765db9ef4c81d0",
+          "width": 64,
+          "height": 64
+        }
+      ],
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 406393051,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=406393051",
+        "ncmArtistId": 32514,
+        "ncmArtistName": "Dillon Francis",
+        "ncmName": "Euphoria",
+        "ncmPicUrl": "https://p3.music.126.net/OT7T03GDqiEo14JDbcskNQ==/109951174183566443.jpg",
+        "ncmCompany": "broke",
+        "publishTime": 1796832000000,
+        "tracks": [
+          {
+            "id": 3454519020,
+            "name": "Breaking My Heart",
+            "artists": "Dillon Francis",
+            "link": "https://music.163.com/#/song?id=3454519020"
+          },
+          {
+            "id": 3454518183,
+            "name": "Fall (feat. Oaks)",
+            "artists": "Dillon Francis / Oaks",
+            "link": "https://music.163.com/#/song?id=3454518183"
+          },
+          {
+            "id": 3454518185,
+            "name": "Euphoria",
+            "artists": "Dillon Francis / Bipolar Sunshine",
+            "link": "https://music.163.com/#/song?id=3454518185"
+          },
+          {
+            "id": 3454519022,
+            "name": "Cry Myself To Sleep",
+            "artists": "Dillon Francis / Lizzy Land",
+            "link": "https://music.163.com/#/song?id=3454519022"
+          }
+        ],
+        "trackCount": 4,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Euphoria%20Dillon%20Francis&type=10"
+      }
+    },
+    {
+      "id": "73kCEVjgSz2pfPxvKE28EX",
+      "name": "Dance With Me EP",
+      "artists": [
+        {
+          "id": "11CN1SJEtpbtBo7Hv0vXQW",
+          "name": "Anvo"
+        },
+        {
+          "id": "2IJBsF0PlXGMWLUokGAvRN",
+          "name": "Sinis"
+        }
+      ],
+      "artistName": "Anvo, Sinis",
+      "release_date": "2026-12-10",
+      "publishTime": 1796832000000,
+      "album_type": "single",
+      "total_tracks": 3,
+      "label": "Flexout Audio",
+      "matchedLabel": "Flexout Audio",
+      "category": "dnb",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b273b25575ab44366ce35c2de725",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/73kCEVjgSz2pfPxvKE28EX"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b273b25575ab44366ce35c2de725",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d00001e02b25575ab44366ce35c2de725",
+          "width": 300,
+          "height": 300
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d00004851b25575ab44366ce35c2de725",
+          "width": 64,
+          "height": 64
+        }
+      ],
+      "ncmMatch": {
+        "matched": false,
+        "score": 0,
+        "ncmAlbumId": 0,
+        "ncmAlbumLink": "",
+        "ncmArtistId": 0,
+        "ncmArtistName": "",
+        "ncmName": "",
+        "ncmPicUrl": "",
+        "ncmCompany": "",
+        "publishTime": 0,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Dance%20With%20Me%20EP%20Anvo&type=10"
+      }
+    },
+    {
+      "id": "0gUZ7EnIUOX5LmAxSF1fsD",
+      "name": "Six Stars",
+      "artists": [
+        {
+          "id": "1cMBpidEskz6waBghKPWUZ",
+          "name": "Amilo"
+        }
+      ],
+      "artistName": "Amilo",
+      "release_date": "2026-12-10",
+      "publishTime": 1796832000000,
+      "album_type": "single",
+      "total_tracks": 1,
+      "label": "NCS",
+      "matchedLabel": "NCS",
+      "category": "house-trance",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b273b9b2e9344b265a47f38d158e",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/0gUZ7EnIUOX5LmAxSF1fsD"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b273b9b2e9344b265a47f38d158e",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d00001e02b9b2e9344b265a47f38d158e",
+          "width": 300,
+          "height": 300
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d00004851b9b2e9344b265a47f38d158e",
+          "width": 64,
+          "height": 64
+        }
+      ],
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 414339346,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=414339346",
+        "ncmArtistId": 30446754,
+        "ncmArtistName": "Amilo",
+        "ncmName": "Six Stars",
+        "ncmPicUrl": "https://p3.music.126.net/_LIfqEm_zEitLJJO5xEIoQ==/109951174421939997.jpg",
+        "ncmCompany": "NCS",
+        "publishTime": 1796832000000,
+        "tracks": [
+          {
+            "id": 3470624294,
+            "name": "Six Stars",
+            "artists": "Amilo",
+            "link": "https://music.163.com/#/song?id=3470624294"
+          }
+        ],
+        "trackCount": 1,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Six%20Stars%20Amilo&type=10"
+      }
+    },
+    {
+      "id": "7Bk2RZrhY32IkWheXWwxsR",
+      "name": "Burn",
+      "artists": [
+        {
+          "id": "7u7MDzwo7VtVe7FhS3cq8Y",
+          "name": "Diamond Eyes"
+        }
+      ],
+      "artistName": "Diamond Eyes",
+      "release_date": "2026-12-10",
+      "publishTime": 1796832000000,
+      "album_type": "single",
+      "total_tracks": 1,
+      "label": "NCS",
+      "matchedLabel": "NCS",
+      "category": "house-trance",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b2736fb275c0fdb7b83099c13a03",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/7Bk2RZrhY32IkWheXWwxsR"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b2736fb275c0fdb7b83099c13a03",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d00001e026fb275c0fdb7b83099c13a03",
+          "width": 300,
+          "height": 300
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d000048516fb275c0fdb7b83099c13a03",
+          "width": 64,
+          "height": 64
+        }
+      ],
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 410268863,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=410268863",
+        "ncmArtistId": 292469,
+        "ncmArtistName": "Diamond Eyes",
+        "ncmName": "Burn",
+        "ncmPicUrl": "https://p3.music.126.net/qaInSTjJ1TRTx3F-N5OlIQ==/109951174297591639.jpg",
+        "ncmCompany": "NCS",
+        "publishTime": 1796832000000,
+        "tracks": [
+          {
+            "id": 3462237787,
+            "name": "Burn",
+            "artists": "Diamond Eyes",
+            "link": "https://music.163.com/#/song?id=3462237787"
+          }
+        ],
+        "trackCount": 1,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Burn%20Diamond%20Eyes&type=10"
+      }
+    },
+    {
+      "id": "3MdTdJQGcVqaPEgdawn8uA",
+      "name": "Liminal",
+      "artists": [
+        {
+          "id": "0FitlKspRFGbXpCCTsGhcB",
+          "name": "Me2Yu"
+        }
+      ],
+      "artistName": "Me2Yu",
+      "release_date": "2026-12-10",
+      "publishTime": 1796832000000,
+      "album_type": "single",
+      "total_tracks": 1,
+      "label": "LVLD MUSIC",
+      "matchedLabel": "LVLD Music",
+      "category": "indie-electronic",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b2737a96b512235bbe516193c4dc",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/3MdTdJQGcVqaPEgdawn8uA"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b2737a96b512235bbe516193c4dc",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d00001e027a96b512235bbe516193c4dc",
+          "width": 300,
+          "height": 300
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d000048517a96b512235bbe516193c4dc",
+          "width": 64,
+          "height": 64
+        }
+      ],
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 406340083,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=406340083",
+        "ncmArtistId": 99068158,
+        "ncmArtistName": "Me2Yu",
+        "ncmName": "Liminal",
+        "ncmPicUrl": "https://p3.music.126.net/wMSF8rLnYiafCLzrLEx8Aw==/109951174180631072.jpg",
+        "ncmCompany": "LVLD MUSIC",
+        "publishTime": 1796832000000,
+        "tracks": [
+          {
+            "id": 3454409277,
+            "name": "Liminal",
+            "artists": "Me2Yu",
+            "link": "https://music.163.com/#/song?id=3454409277"
+          }
+        ],
+        "trackCount": 1,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Liminal%20Me2Yu&type=10"
+      }
+    },
+    {
+      "id": "25fqyNB133bzkBvsZiEMCu",
+      "name": "Сделай мне",
+      "artists": [
+        {
+          "id": "68A5Ogv03X2PjKUBc96cEA",
+          "name": "MOONSEVENTEEN"
+        }
+      ],
+      "artistName": "MOONSEVENTEEN",
+      "release_date": "2026-12-10",
+      "publishTime": 1796832000000,
+      "album_type": "single",
+      "total_tracks": 1,
+      "label": "High Resistance",
+      "matchedLabel": "High Resistance",
+      "category": "indie-electronic",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b2733fbdc859468daee8f33bf0cb",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/25fqyNB133bzkBvsZiEMCu"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b2733fbdc859468daee8f33bf0cb",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d00001e023fbdc859468daee8f33bf0cb",
+          "width": 300,
+          "height": 300
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d000048513fbdc859468daee8f33bf0cb",
+          "width": 64,
+          "height": 64
+        }
+      ],
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 412285100,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=412285100",
+        "ncmArtistId": 94293035,
+        "ncmArtistName": "MOONSEVENTEEN",
+        "ncmName": "Сделай мне",
+        "ncmPicUrl": "https://p3.music.126.net/bUWMe4kLMKYTrcmdduAjqg==/109951174353629545.jpg",
+        "ncmCompany": "High Resistance",
+        "publishTime": 1796832000000,
+        "tracks": [
+          {
+            "id": 3466181088,
+            "name": "Сделай мне",
+            "artists": "MOONSEVENTEEN",
+            "link": "https://music.163.com/#/song?id=3466181088"
+          }
+        ],
+        "trackCount": 1,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=%D0%A1%D0%B4%D0%B5%D0%BB%D0%B0%D0%B9%20%D0%BC%D0%BD%D0%B5%20MOONSEVENTEEN&type=10"
+      }
+    },
+    {
+      "id": "6L7nAk69CuRosVDHmqOcdb",
+      "name": "Dale Huevo",
+      "artists": [
+        {
+          "id": "0QBSIi4TgY3kuPt9VVcRrp",
+          "name": "GipsyFunk"
+        }
+      ],
+      "artistName": "GipsyFunk",
+      "release_date": "2026-12-10",
+      "publishTime": 1796832000000,
+      "album_type": "single",
+      "total_tracks": 1,
+      "label": "Play Da Music",
+      "matchedLabel": "play:music",
+      "category": "dnb",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b27353c957c7aa26c03b338c9848",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/6L7nAk69CuRosVDHmqOcdb"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b27353c957c7aa26c03b338c9848",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d00001e0253c957c7aa26c03b338c9848",
+          "width": 300,
+          "height": 300
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000485153c957c7aa26c03b338c9848",
+          "width": 64,
+          "height": 64
+        }
+      ],
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 411980280,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=411980280",
+        "ncmArtistId": 99908291,
+        "ncmArtistName": "GipsyFunk",
+        "ncmName": "Dale Huevo",
+        "ncmPicUrl": "https://p3.music.126.net/Fl6GSenBkWglLT3053yqHw==/109951174345710989.jpg",
+        "ncmCompany": "Play Da Music",
+        "publishTime": 1796832000000,
+        "tracks": [
+          {
+            "id": 3465591656,
+            "name": "Dale Huevo (Extended Mix)",
+            "artists": "GipsyFunk",
+            "link": "https://music.163.com/#/song?id=3465591656"
+          }
+        ],
+        "trackCount": 1,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Dale%20Huevo%20GipsyFunk&type=10"
+      }
+    },
+    {
+      "id": "5l3VX447AA7c2vKNOOHgsn",
+      "name": "Miracle",
+      "artists": [
+        {
+          "id": "1G47f6fSoOg8JIpAiMr2WE",
+          "name": "Gabilson Beat"
+        }
+      ],
+      "artistName": "Gabilson Beat",
+      "release_date": "2026-12-10",
+      "publishTime": 1796832000000,
+      "album_type": "single",
+      "total_tracks": 1,
+      "label": "Play Music Distribution LLC",
+      "matchedLabel": "play:music",
+      "category": "dnb",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b2732dc638807ab00956e0a8174c",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/5l3VX447AA7c2vKNOOHgsn"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b2732dc638807ab00956e0a8174c",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d00001e022dc638807ab00956e0a8174c",
+          "width": 300,
+          "height": 300
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d000048512dc638807ab00956e0a8174c",
+          "width": 64,
+          "height": 64
+        }
+      ],
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 414592548,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=414592548",
+        "ncmArtistId": 62213833,
+        "ncmArtistName": "Gabilson Beat",
+        "ncmName": "Miracle",
+        "ncmPicUrl": "https://p4.music.126.net/heRgSmvVaekpeOwSqy7F3w==/109951174428362061.jpg",
+        "ncmCompany": "Play Music Distribution LLC",
+        "publishTime": 1796832000000,
+        "tracks": [
+          {
+            "id": 3471134286,
+            "name": "Miracle",
+            "artists": "Gabilson Beat",
+            "link": "https://music.163.com/#/song?id=3471134286"
+          }
+        ],
+        "trackCount": 1,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Miracle%20Gabilson%20Beat&type=10"
+      }
+    },
+    {
+      "id": "1xsrezEWeSphXIgeb4a0PM",
+      "name": "Peace and Love",
+      "artists": [
+        {
+          "id": "1G47f6fSoOg8JIpAiMr2WE",
+          "name": "Gabilson Beat"
+        }
+      ],
+      "artistName": "Gabilson Beat",
+      "release_date": "2026-12-10",
+      "publishTime": 1796832000000,
+      "album_type": "single",
+      "total_tracks": 1,
+      "label": "Play Music Distribution LLC",
+      "matchedLabel": "play:music",
+      "category": "dnb",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b273a4125a655fc371e3c0c077d3",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/1xsrezEWeSphXIgeb4a0PM"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b273a4125a655fc371e3c0c077d3",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d00001e02a4125a655fc371e3c0c077d3",
+          "width": 300,
+          "height": 300
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d00004851a4125a655fc371e3c0c077d3",
+          "width": 64,
+          "height": 64
+        }
+      ],
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 414749047,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=414749047",
+        "ncmArtistId": 62213833,
+        "ncmArtistName": "Gabilson Beat",
+        "ncmName": "Peace and Love",
+        "ncmPicUrl": "https://p4.music.126.net/elkUPOihbTqgS-rrbkYyhw==/109951174432048320.jpg",
+        "ncmCompany": "Play Music Distribution LLC",
+        "publishTime": 1796832000000,
+        "tracks": [
+          {
+            "id": 3471493465,
+            "name": "Peace and Love",
+            "artists": "Gabilson Beat",
+            "link": "https://music.163.com/#/song?id=3471493465"
+          }
+        ],
+        "trackCount": 1,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Peace%20and%20Love%20Gabilson%20Beat&type=10"
+      }
+    },
+    {
+      "id": "1SAHwvzpWztXEofyghhIyD",
+      "name": "Govind Jai Jai Gopal Jai Jai",
+      "artists": [
+        {
+          "id": "1IlujbcWuUJGx86NIfLYUB",
+          "name": "Pramod Tripathi"
+        }
+      ],
+      "artistName": "Pramod Tripathi",
+      "release_date": "2026-12-10",
+      "publishTime": 1796832000000,
+      "album_type": "single",
+      "total_tracks": 1,
+      "label": "Play N Vibe Music",
+      "matchedLabel": "play:music",
+      "category": "dnb",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b273492b130a25ebf6676ccf4c92",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/1SAHwvzpWztXEofyghhIyD"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b273492b130a25ebf6676ccf4c92",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d00001e02492b130a25ebf6676ccf4c92",
+          "width": 300,
+          "height": 300
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d00004851492b130a25ebf6676ccf4c92",
+          "width": 64,
+          "height": 64
+        }
+      ],
+      "ncmMatch": {
+        "matched": false,
+        "score": 0,
+        "ncmAlbumId": 0,
+        "ncmAlbumLink": "",
+        "ncmArtistId": 0,
+        "ncmArtistName": "",
+        "ncmName": "",
+        "ncmPicUrl": "",
+        "ncmCompany": "",
+        "publishTime": 0,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Govind%20Jai%20Jai%20Gopal%20Jai%20Jai%20Pramod%20Tripathi&type=10"
+      }
+    },
+    {
+      "id": "4Oq4PSUoYgGsp4yNv1Cwb3",
+      "name": "Ram Ki Gali Me Aana",
+      "artists": [
+        {
+          "id": "1IlujbcWuUJGx86NIfLYUB",
+          "name": "Pramod Tripathi"
+        }
+      ],
+      "artistName": "Pramod Tripathi",
+      "release_date": "2026-12-10",
+      "publishTime": 1796832000000,
+      "album_type": "single",
+      "total_tracks": 1,
+      "label": "Play N Vibe Music",
+      "matchedLabel": "play:music",
+      "category": "dnb",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b273407ea23c6edd36e3211b0dd1",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/4Oq4PSUoYgGsp4yNv1Cwb3"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b273407ea23c6edd36e3211b0dd1",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d00001e02407ea23c6edd36e3211b0dd1",
+          "width": 300,
+          "height": 300
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d00004851407ea23c6edd36e3211b0dd1",
+          "width": 64,
+          "height": 64
+        }
+      ],
+      "ncmMatch": {
+        "matched": false,
+        "score": 0,
+        "ncmAlbumId": 0,
+        "ncmAlbumLink": "",
+        "ncmArtistId": 0,
+        "ncmArtistName": "",
+        "ncmName": "",
+        "ncmPicUrl": "",
+        "ncmCompany": "",
+        "publishTime": 0,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Ram%20Ki%20Gali%20Me%20Aana%20Pramod%20Tripathi&type=10"
+      }
+    },
+    {
+      "id": "1iVPXRhllbcqTyhE0b4KmZ",
+      "name": "TAKING OVER THE BLOCK",
+      "artists": [
+        {
+          "id": "5oAjLXTvB7VDWn3Up9LYcQ",
+          "name": "Luca Lush"
+        },
+        {
+          "id": "3h24pYEcilZ1kG8Ezr7ZV3",
+          "name": "MUGLI PROJECT"
+        }
+      ],
+      "artistName": "Luca Lush, MUGLI PROJECT",
+      "release_date": "2026-12-10",
+      "publishTime": 1796832000000,
+      "album_type": "single",
+      "total_tracks": 1,
+      "label": "Kannibalen Records",
+      "matchedLabel": "Kannibalen Records",
+      "category": "dubstep-bass",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b2739635fd13367a2455e6f60be5",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/1iVPXRhllbcqTyhE0b4KmZ"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b2739635fd13367a2455e6f60be5",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d00001e029635fd13367a2455e6f60be5",
+          "width": 300,
+          "height": 300
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d000048519635fd13367a2455e6f60be5",
+          "width": 64,
+          "height": 64
+        }
+      ],
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 410776098,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=410776098",
+        "ncmArtistId": 124987484,
+        "ncmArtistName": "Luca Lush",
+        "ncmName": "TAKING OVER THE BLOCK",
+        "ncmPicUrl": "https://p4.music.126.net/BamZ_mFlqx5eLAX192Xz2Q==/109951174434101491.jpg",
+        "ncmCompany": "Kannibalen Records",
+        "publishTime": 1796832000000,
+        "tracks": [
+          {
+            "id": 3463200404,
+            "name": "TAKING OVER THE BLOCK",
+            "artists": "Luca Lush / MUGLI PROJECT",
+            "link": "https://music.163.com/#/song?id=3463200404"
+          }
+        ],
+        "trackCount": 1,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=TAKING%20OVER%20THE%20BLOCK%20Luca%20Lush&type=10"
+      }
+    },
+    {
+      "id": "2XY11WNX15Yrob0jOdl916",
+      "name": "SYSTEM CURSE",
+      "artists": [
+        {
+          "id": "0tY3mfLpjPW8VPRm43leWR",
+          "name": "KATTANA"
+        },
+        {
+          "id": "7doR2PDFBW459r3GRFA2Yt",
+          "name": "GNARLEY"
+        }
+      ],
+      "artistName": "KATTANA, GNARLEY",
+      "release_date": "2026-12-10",
+      "publishTime": 1796832000000,
+      "album_type": "single",
+      "total_tracks": 1,
+      "label": "Kannibalen Records",
+      "matchedLabel": "Kannibalen Records",
+      "category": "dubstep-bass",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b273bd5e1137dfac4dae01aa0926",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/2XY11WNX15Yrob0jOdl916"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b273bd5e1137dfac4dae01aa0926",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d00001e02bd5e1137dfac4dae01aa0926",
+          "width": 300,
+          "height": 300
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d00004851bd5e1137dfac4dae01aa0926",
+          "width": 64,
+          "height": 64
+        }
+      ],
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 411723564,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=411723564",
+        "ncmArtistId": 126325940,
+        "ncmArtistName": "KATTANA",
+        "ncmName": "SYSTEM CURSE",
+        "ncmPicUrl": "https://p4.music.126.net/v76V2N7o7U-B8FjStPu9AQ==/109951174427704954.jpg",
+        "ncmCompany": "Kannibalen Records",
+        "publishTime": 1796832000000,
+        "tracks": [
+          {
+            "id": 3465067124,
+            "name": "SYSTEM CURSE",
+            "artists": "KATTANA / GNARLEY",
+            "link": "https://music.163.com/#/song?id=3465067124"
+          }
+        ],
+        "trackCount": 1,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=SYSTEM%20CURSE%20KATTANA&type=10"
+      }
+    }
+  ]
+}
