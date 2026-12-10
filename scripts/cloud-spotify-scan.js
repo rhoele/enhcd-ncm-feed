@@ -218,6 +218,82 @@ async function matchAlbumToNcm(item, apiBase, cookie) {
   };
 }
 
+async function collectNeteaseLabelFallback(outRoot, dayKeys, heatmapStore) {
+  const ncmDir = path.join(outRoot, 'data', 'mobile');
+  const results = [];
+  for (const d of dayKeys) {
+    const dayDoc = readJsonSafe(path.join(ncmDir, `${d}.json`), null);
+    const rawItems = Array.isArray(dayDoc?.items) ? dayDoc.items : [];
+    for (const raw of rawItems) {
+      const comp = String(raw?.company || raw?.label || '').trim();
+      const albId = Number(raw?.id || 0);
+      const name = String(raw?.name || '').trim();
+      if (!comp || !albId || !name) continue;
+      let matchedEntry = null;
+      for (const entry of catalog.LABEL_CATALOG) {
+        if (catalog.matchesLabelEntry(entry, comp, 'label')) {
+          matchedEntry = entry;
+          break;
+        }
+      }
+      if (!matchedEntry) continue;
+      const artistNames = Array.isArray(raw?.actualArtistNames) && raw.actualArtistNames.length
+        ? raw.actualArtistNames.map(s => String(s || '').trim()).filter(Boolean)
+        : String(raw?.artistName || '').split(/\s*\/\s*/).map(s => s.trim()).filter(Boolean);
+      const artists = artistNames.map(n => ({ name: n }));
+      const artistStr = artistNames.join(' / ') || String(raw?.artistName || '未知艺人');
+      const tracks = Array.isArray(raw?.tracks)
+        ? raw.tracks.map(t => ({
+            id: Number(t?.id || 0),
+            name: String(t?.name || '').trim(),
+            artists: String(t?.artists || artistStr).trim(),
+            link: String(t?.link || (t?.id ? `https://music.163.com/#/song?id=${t.id}` : ''))
+          })).filter(t => t.id > 0)
+        : [];
+      const pubTs = Number(raw?.publishTime || 0) || Date.parse(`${d}T00:00:00+08:00`) || Date.now();
+      const itemObj = {
+        id: `ncm_${albId}`,
+        name,
+        artists,
+        artistName: artistStr,
+        release_date: d,
+        publishTime: pubTs,
+        album_type: String(raw?.type || 'single').toLowerCase(),
+        total_tracks: Number(raw?.trackCount || tracks.length || 1),
+        label: comp,
+        matchedLabel: matchedEntry.name,
+        category: matchedEntry.category || 'indie-electronic',
+        picUrl: String(raw?.picUrl || ''),
+        external_urls: {
+          spotify: `https://open.spotify.com/search/${encodeURIComponent(`${name} ${artistNames[0] || ''}`.trim())}`
+        },
+        images: raw?.picUrl ? [{ url: String(raw.picUrl), width: 640, height: 640 }] : [],
+        source: 'ncm-label-radar',
+        ncmMatch: {
+          matched: true,
+          score: 1,
+          ncmAlbumId: albId,
+          ncmAlbumLink: String(raw?.link || `https://music.163.com/#/album?id=${albId}`),
+          ncmArtistId: Number(raw?.artistId || 0),
+          ncmArtistName: artistStr,
+          ncmName: name,
+          ncmPicUrl: String(raw?.picUrl || ''),
+          ncmCompany: comp,
+          publishTime: pubTs,
+          tracks,
+          trackCount: tracks.length,
+          searchFallbackLink: `https://music.163.com/#/album?id=${albId}`
+        }
+      };
+      results.push(itemObj);
+      if (heatmapStore) {
+        catalog.recordObservedReleaseDates(heatmapStore, matchedEntry.name, [itemObj], 'ncm');
+      }
+    }
+  }
+  return results;
+}
+
 async function main() {
   const opts = parseArgs(process.argv);
   const outRoot = path.resolve(opts.out);
@@ -230,15 +306,7 @@ async function main() {
   const clientSecret = String(process.env.SPOTIFY_CLIENT_SECRET || '').trim();
   const ncmCookie = String(process.env.NAF_NCM_COOKIE || '').trim();
 
-  if (!clientId || (!refreshToken && !clientSecret)) {
-    console.log('[Spotify-Cloud] 尚未配置 SPOTIFY_CLIENT_ID + (SPOTIFY_REFRESH_TOKEN 或 SPOTIFY_CLIENT_SECRET) Secrets，跳过本次云端扫描（保留现有热力图与索引）。');
-    return;
-  }
-
   const startedAt = Date.now();
-  const { token, authType } = await getSpotifyAccessToken({ clientId, refreshToken, clientSecret });
-  console.log(`[Spotify-Cloud] Authenticated via ${authType}, mode=${opts.mode}, days=${opts.days}`);
-
   const validDates = new Set();
   const dayKeys = [];
   for (let i = 0; i < opts.days; i++) {
@@ -252,6 +320,20 @@ async function main() {
 
   const heatmapStore = readJsonSafe(heatmapPath, { version: 1, updatedAt: 0, labels: {} });
   if (!heatmapStore.seen) heatmapStore.seen = {};
+
+  let allItems = [];
+  let okLabels = 0;
+  let failLabels = 0;
+  let matchedNcm = 0;
+
+  if (!clientId || (!refreshToken && !clientSecret)) {
+    console.log('[Spotify-Cloud] 未配置 Spotify Secrets，启用云端 223 厂牌网易云雷达零门槛自动聚合模式。');
+    allItems = await collectNeteaseLabelFallback(outRoot, dayKeys, heatmapStore);
+    matchedNcm = allItems.length;
+    console.log(`[Spotify-Cloud] NetEase label fallback collected ${allItems.length} releases across ${dayKeys.length} days.`);
+  } else {
+    const { token, authType } = await getSpotifyAccessToken({ clientId, refreshToken, clientSecret });
+    console.log(`[Spotify-Cloud] Authenticated via ${authType}, mode=${opts.mode}, days=${opts.days}`);
 
   const todayDow = catalog.beijingWeekday(Date.now());
   let planList = catalog.planLabelScanOrder(catalog.LABEL_CATALOG, todayDow, heatmapStore, 'all');
@@ -349,46 +431,74 @@ async function main() {
     }
   }
 
-  await Promise.all(Array.from({ length: opts.concurrency }, scanWorker));
-  if (fatalError && discoveredById.size === 0) {
-    throw fatalError;
+    await Promise.all(Array.from({ length: opts.concurrency }, scanWorker));
+    if (fatalError && discoveredById.size === 0) {
+      throw fatalError;
+    }
+
+    const spoItems = Array.from(discoveredById.values());
+    console.log(`[Spotify-Cloud] Found ${spoItems.length} releases across ${okLabels} labels (failed=${failLabels}). Matching NetEase...`);
+
+    // Match discovered albums against Actions NetEase sidecar
+    let mIdx = 0;
+    await Promise.all(Array.from({ length: Math.min(4, Math.max(1, spoItems.length)) }, async () => {
+      while (mIdx < spoItems.length) {
+        const it = spoItems[mIdx++];
+        try {
+          it.ncmMatch = await matchAlbumToNcm(it, opts.api, ncmCookie);
+          if (it.ncmMatch?.matched) matchedNcm++;
+        } catch {
+          it.ncmMatch = { matched: false, tracks: [], trackCount: 0 };
+        }
+      }
+    }));
+
+    const fallbackItems = await collectNeteaseLabelFallback(outRoot, dayKeys, heatmapStore);
+    allItems = [...spoItems, ...fallbackItems];
   }
 
-  const allItems = Array.from(discoveredById.values());
-  console.log(`[Spotify-Cloud] Found ${allItems.length} releases across ${okLabels} labels (failed=${failLabels}). Matching NetEase...`);
-
-  // Match discovered albums against Actions NetEase sidecar
-  let mIdx = 0;
-  let matchedNcm = 0;
-  await Promise.all(Array.from({ length: Math.min(4, Math.max(1, allItems.length)) }, async () => {
-    while (mIdx < allItems.length) {
-      const it = allItems[mIdx++];
-      try {
-        it.ncmMatch = await matchAlbumToNcm(it, opts.api, ncmCookie);
-        if (it.ncmMatch?.matched) matchedNcm++;
-      } catch {
-        it.ncmMatch = { matched: false, tracks: [], trackCount: 0 };
-      }
-    }
-  }));
-
-  // Group by release_date within rolling window & merge with existing snapshots
+  // Group by release_date within rolling window & merge cleanly with existing snapshots
   const byDay = new Map();
   for (const d of dayKeys) byDay.set(d, new Map());
   for (const d of dayKeys) {
     const existing = readJsonSafe(path.join(spDir, `${d}.json`), null);
     const arr = Array.isArray(existing) ? existing : (Array.isArray(existing?.items) ? existing.items : []);
     for (const oldItem of arr) {
-      if (oldItem?.id) byDay.get(d).set(oldItem.id, oldItem);
+      if (oldItem?.id) byDay.get(d).set(String(oldItem.id), oldItem);
     }
   }
+
+  const seenNcmByDay = new Map();
+  const seenTitleArtistByDay = new Map();
+  for (const d of dayKeys) {
+    const ncmSet = new Set();
+    const taSet = new Set();
+    for (const existingItem of byDay.get(d).values()) {
+      const aid = Number(existingItem?.ncmMatch?.ncmAlbumId || 0);
+      if (aid > 0) ncmSet.add(aid);
+      const tKey = `${catalog.normalizeMusicText(existingItem?.name || '')}::${catalog.normalizeMusicText(existingItem?.artists?.[0]?.name || existingItem?.artistName || '')}`;
+      if (tKey !== '::') taSet.add(tKey);
+    }
+    seenNcmByDay.set(d, ncmSet);
+    seenTitleArtistByDay.set(d, taSet);
+  }
+
   for (const it of allItems) {
     const bucket = byDay.get(it.release_date);
     if (!bucket) continue;
-    bucket.set(it.id, it);
+    const isFallback = it.source === 'ncm-label-radar';
+    const aid = Number(it?.ncmMatch?.ncmAlbumId || 0);
+    const tKey = `${catalog.normalizeMusicText(it?.name || '')}::${catalog.normalizeMusicText(it?.artists?.[0]?.name || it?.artistName || '')}`;
+    if (isFallback) {
+      if (bucket.has(String(it.id))) continue;
+      if (aid > 0 && seenNcmByDay.get(it.release_date).has(aid)) continue;
+      if (tKey !== '::' && seenTitleArtistByDay.get(it.release_date).has(tKey)) continue;
+    }
+    bucket.set(String(it.id), it);
+    if (aid > 0) seenNcmByDay.get(it.release_date).add(aid);
+    if (tKey !== '::') seenTitleArtistByDay.get(it.release_date).add(tKey);
   }
 
-  const indexDates = [];
   for (const d of dayKeys) {
     const list = Array.from(byDay.get(d).values()).sort((a, b) => Number(b.publishTime || 0) - Number(a.publishTime || 0));
     writeJsonAtomic(path.join(spDir, `${d}.json`), {
@@ -399,18 +509,27 @@ async function main() {
       count: list.length,
       items: list
     });
-    indexDates.push({ date: d, count: list.length });
   }
 
-  // Prune day files outside rolling window
-  if (fs.existsSync(spDir)) {
-    for (const file of fs.readdirSync(spDir)) {
-      if (!/^\d{4}-\d{2}-\d{2}\.json$/.test(file)) continue;
-      const d = file.replace('.json', '');
-      if (!validDates.has(d)) {
-        fs.unlinkSync(path.join(spDir, file));
-      }
+  // Keep up to 14 newest rolling days in index.json
+  const allDayFiles = fs.existsSync(spDir)
+    ? fs.readdirSync(spDir).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).map(f => f.replace('.json', '')).sort().reverse()
+    : [];
+  const keepDays = allDayFiles.slice(0, 14);
+  const keepSet = new Set(keepDays);
+  for (const d of allDayFiles) {
+    if (!keepSet.has(d)) {
+      try { fs.unlinkSync(path.join(spDir, `${d}.json`)); } catch {}
     }
+  }
+
+  const indexDates = [];
+  let totalMatchedNcm = 0;
+  for (const d of keepDays) {
+    const doc = readJsonSafe(path.join(spDir, `${d}.json`), null);
+    const arr = Array.isArray(doc?.items) ? doc.items : [];
+    totalMatchedNcm += arr.filter(x => x?.ncmMatch?.matched).length;
+    indexDates.push({ date: d, count: arr.length });
   }
 
   // Persist sanitized heatmap (strip in-memory seen keys)
@@ -424,11 +543,11 @@ async function main() {
     latest_date: indexDates[0]?.date || null,
     label_count: catalog.LABEL_CATALOG.length,
     elapsed_ms: Date.now() - startedAt,
-    matched_ncm_count: matchedNcm,
+    matched_ncm_count: totalMatchedNcm,
     dates: indexDates
   });
 
-  console.log(`[Spotify-Cloud] Snapshot saved: ${allItems.length} releases, ${matchedNcm} NCM matches, elapsed=${Math.round((Date.now() - startedAt) / 1000)}s`);
+  console.log(`[Spotify-Cloud] Snapshot saved: ${allItems.length} candidate releases across ${keepDays.length} days (${totalMatchedNcm} NCM matches total), elapsed=${Math.round((Date.now() - startedAt) / 1000)}s`);
 }
 
 main().catch(err => {

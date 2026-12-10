@@ -1,0 +1,2726 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-04",
+  "timezone": "Asia/Shanghai",
+  "updated_at": "2026-12-10T15:44:42.556Z",
+  "count": 56,
+  "items": [
+    {
+      "id": "ncm_363005239",
+      "name": "Be My Dream Tonight",
+      "artists": [
+        {
+          "name": "Drowning Soul"
+        }
+      ],
+      "artistName": "Drowning Soul",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Melodic Bassment Records",
+      "matchedLabel": "Melodic Bassment Records",
+      "category": "melodic-bass",
+      "picUrl": "https://p3.music.126.net/KutXElnILmZNq33xYo6z-A==/109951172775584942.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Be%20My%20Dream%20Tonight%20Drowning%20Soul"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/KutXElnILmZNq33xYo6z-A==/109951172775584942.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 363005239,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=363005239",
+        "ncmArtistId": 60040043,
+        "ncmArtistName": "Drowning Soul",
+        "ncmName": "Be My Dream Tonight",
+        "ncmPicUrl": "https://p3.music.126.net/KutXElnILmZNq33xYo6z-A==/109951172775584942.jpg",
+        "ncmCompany": "Melodic Bassment Records",
+        "publishTime": 1796313600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=363005239"
+      }
+    },
+    {
+      "id": "ncm_390760172",
+      "name": "We Lost It",
+      "artists": [
+        {
+          "name": "Mxnh"
+        },
+        {
+          "name": "Reyhauz"
+        }
+      ],
+      "artistName": "Mxnh / Reyhauz",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "SIZELAND",
+      "matchedLabel": "Sizeland",
+      "category": "melodic-bass",
+      "picUrl": "https://p4.music.126.net/BLmPGWFXIF3oMD0vA7h5gw==/109951173694472269.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/We%20Lost%20It%20Mxnh"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/BLmPGWFXIF3oMD0vA7h5gw==/109951173694472269.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 390760172,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=390760172",
+        "ncmArtistId": 61781058,
+        "ncmArtistName": "Mxnh / Reyhauz",
+        "ncmName": "We Lost It",
+        "ncmPicUrl": "https://p4.music.126.net/BLmPGWFXIF3oMD0vA7h5gw==/109951173694472269.jpg",
+        "ncmCompany": "SIZELAND",
+        "publishTime": 1796313600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=390760172"
+      }
+    },
+    {
+      "id": "ncm_396459228",
+      "name": "In Need Of Urgent Care",
+      "artists": [
+        {
+          "name": "Boxplot"
+        }
+      ],
+      "artistName": "Boxplot",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Pilot.",
+      "matchedLabel": "Pilot.",
+      "category": "dnb",
+      "picUrl": "https://p4.music.126.net/1p-c9NulEfv9LMoWnDJMOg==/109951173882309948.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/In%20Need%20Of%20Urgent%20Care%20Boxplot"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/1p-c9NulEfv9LMoWnDJMOg==/109951173882309948.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 396459228,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=396459228",
+        "ncmArtistId": 826145,
+        "ncmArtistName": "Boxplot",
+        "ncmName": "In Need Of Urgent Care",
+        "ncmPicUrl": "https://p4.music.126.net/1p-c9NulEfv9LMoWnDJMOg==/109951173882309948.jpg",
+        "ncmCompany": "Pilot.",
+        "publishTime": 1796313600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=396459228"
+      }
+    },
+    {
+      "id": "ncm_398415869",
+      "name": "Light I Follow",
+      "artists": [
+        {
+          "name": "Luke van Behrends"
+        },
+        {
+          "name": "HEINEM"
+        }
+      ],
+      "artistName": "Luke van Behrends / HEINEM",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Stardust",
+      "matchedLabel": "Stardust",
+      "category": "melodic-bass",
+      "picUrl": "https://p3.music.126.net/HAEsambr2yLqW6Xs-bYhAw==/109951173952184272.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Light%20I%20Follow%20Luke%20van%20Behrends"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/HAEsambr2yLqW6Xs-bYhAw==/109951173952184272.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 398415869,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=398415869",
+        "ncmArtistId": 61018350,
+        "ncmArtistName": "Luke van Behrends / HEINEM",
+        "ncmName": "Light I Follow",
+        "ncmPicUrl": "https://p3.music.126.net/HAEsambr2yLqW6Xs-bYhAw==/109951173952184272.jpg",
+        "ncmCompany": "Stardust",
+        "publishTime": 1796313600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=398415869"
+      }
+    },
+    {
+      "id": "ncm_403032386",
+      "name": "Change",
+      "artists": [
+        {
+          "name": "Lost Soul"
+        },
+        {
+          "name": "Jayanth Ak"
+        },
+        {
+          "name": "SILVIC"
+        }
+      ],
+      "artistName": "Lost Soul / Jayanth Ak / SILVIC",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Future Bass Records",
+      "matchedLabel": "Future Bass Records",
+      "category": "melodic-bass",
+      "picUrl": "https://p4.music.126.net/RxyToalYnH0iLsaURgJ_IQ==/109951174083980765.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Change%20Lost%20Soul"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/RxyToalYnH0iLsaURgJ_IQ==/109951174083980765.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 403032386,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=403032386",
+        "ncmArtistId": 35397069,
+        "ncmArtistName": "Lost Soul / Jayanth Ak / SILVIC",
+        "ncmName": "Change",
+        "ncmPicUrl": "https://p4.music.126.net/RxyToalYnH0iLsaURgJ_IQ==/109951174083980765.jpg",
+        "ncmCompany": "Future Bass Records",
+        "publishTime": 1796313600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=403032386"
+      }
+    },
+    {
+      "id": "ncm_403033345",
+      "name": "Electric Dawn",
+      "artists": [
+        {
+          "name": "Aaron Kruk"
+        }
+      ],
+      "artistName": "Aaron Kruk",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Future Bass Records",
+      "matchedLabel": "Future Bass Records",
+      "category": "melodic-bass",
+      "picUrl": "https://p3.music.126.net/Xbv9240jQ83RhCZnJF4sDw==/109951174083989014.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Electric%20Dawn%20Aaron%20Kruk"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/Xbv9240jQ83RhCZnJF4sDw==/109951174083989014.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 403033345,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=403033345",
+        "ncmArtistId": 36162119,
+        "ncmArtistName": "Aaron Kruk",
+        "ncmName": "Electric Dawn",
+        "ncmPicUrl": "https://p3.music.126.net/Xbv9240jQ83RhCZnJF4sDw==/109951174083989014.jpg",
+        "ncmCompany": "Future Bass Records",
+        "publishTime": 1796313600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=403033345"
+      }
+    },
+    {
+      "id": "ncm_404441369",
+      "name": "BACK2U",
+      "artists": [
+        {
+          "name": "Pauline Herr"
+        }
+      ],
+      "artistName": "Pauline Herr",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Heaven Sent",
+      "matchedLabel": "Heaven Sent",
+      "category": "melodic-bass",
+      "picUrl": "https://p4.music.126.net/O5UpBLJ36C0N_uUl8FB2NA==/109951174390991348.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/BACK2U%20Pauline%20Herr"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/O5UpBLJ36C0N_uUl8FB2NA==/109951174390991348.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 404441369,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=404441369",
+        "ncmArtistId": 13080654,
+        "ncmArtistName": "Pauline Herr",
+        "ncmName": "BACK2U",
+        "ncmPicUrl": "https://p4.music.126.net/O5UpBLJ36C0N_uUl8FB2NA==/109951174390991348.jpg",
+        "ncmCompany": "Heaven Sent",
+        "publishTime": 1796313600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=404441369"
+      }
+    },
+    {
+      "id": "ncm_404929908",
+      "name": "remain",
+      "artists": [
+        {
+          "name": "Bumpÿ"
+        },
+        {
+          "name": "unspoken"
+        },
+        {
+          "name": "glasscat"
+        }
+      ],
+      "artistName": "Bumpÿ / unspoken / glasscat",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Paradise Music",
+      "matchedLabel": "Paradise Music",
+      "category": "melodic-bass",
+      "picUrl": "https://p3.music.126.net/O0JCk7Lh1jgfaWWB2XT5Fw==/109951174138983892.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/remain%20Bump%C3%BF"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/O0JCk7Lh1jgfaWWB2XT5Fw==/109951174138983892.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 404929908,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=404929908",
+        "ncmArtistId": 30729379,
+        "ncmArtistName": "Bumpÿ / unspoken / glasscat",
+        "ncmName": "remain",
+        "ncmPicUrl": "https://p3.music.126.net/O0JCk7Lh1jgfaWWB2XT5Fw==/109951174138983892.jpg",
+        "ncmCompany": "Paradise Music",
+        "publishTime": 1796313600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=404929908"
+      }
+    },
+    {
+      "id": "ncm_405247873",
+      "name": "Thunder",
+      "artists": [
+        {
+          "name": "Georgie Riot"
+        },
+        {
+          "name": "Amber Jay"
+        }
+      ],
+      "artistName": "Georgie Riot / Amber Jay",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Riot Records",
+      "matchedLabel": "RIOT RECORDS",
+      "category": "dnb",
+      "picUrl": "https://p4.music.126.net/9xm9QQaruFV06EiYQN_5Kg==/109951174146657371.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Thunder%20Georgie%20Riot"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/9xm9QQaruFV06EiYQN_5Kg==/109951174146657371.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 405247873,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=405247873",
+        "ncmArtistId": 48482714,
+        "ncmArtistName": "Georgie Riot / Amber Jay",
+        "ncmName": "Thunder",
+        "ncmPicUrl": "https://p4.music.126.net/9xm9QQaruFV06EiYQN_5Kg==/109951174146657371.jpg",
+        "ncmCompany": "Riot Records",
+        "publishTime": 1796313600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=405247873"
+      }
+    },
+    {
+      "id": "ncm_406428108",
+      "name": "KRISALIDE",
+      "artists": [
+        {
+          "name": "AMNES"
+        }
+      ],
+      "artistName": "AMNES",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描合辑",
+      "total_tracks": 1,
+      "label": "MONTA",
+      "matchedLabel": "MONTA",
+      "category": "dubstep-bass",
+      "picUrl": "https://p3.music.126.net/-ZlVtOzUnzaJug07LVQ9SQ==/109951174218386097.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/KRISALIDE%20AMNES"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/-ZlVtOzUnzaJug07LVQ9SQ==/109951174218386097.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 406428108,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=406428108",
+        "ncmArtistId": 29624730,
+        "ncmArtistName": "AMNES",
+        "ncmName": "KRISALIDE",
+        "ncmPicUrl": "https://p3.music.126.net/-ZlVtOzUnzaJug07LVQ9SQ==/109951174218386097.jpg",
+        "ncmCompany": "MONTA",
+        "publishTime": 1796313600000,
+        "tracks": [
+          {
+            "id": 3454582092,
+            "name": "Purest Omen",
+            "artists": "AMNES / Cherry Lena",
+            "link": "https://music.163.com/#/song?id=3454582092"
+          }
+        ],
+        "trackCount": 1,
+        "searchFallbackLink": "https://music.163.com/#/album?id=406428108"
+      }
+    },
+    {
+      "id": "ncm_406452778",
+      "name": "Acid Pogo",
+      "artists": [
+        {
+          "name": "Steve Aoki"
+        },
+        {
+          "name": "Reinier Zonneveld"
+        },
+        {
+          "name": "Sofiloud"
+        }
+      ],
+      "artistName": "Steve Aoki / Reinier Zonneveld / Sofiloud",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Dim Mak Records/DJ Kid Millionaire Ltd. 2024",
+      "matchedLabel": "Dim Mak",
+      "category": "house-trance",
+      "picUrl": "https://p3.music.126.net/sabxGnsEeTdw5ILPhUnnEg==/109951174183562575.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Acid%20Pogo%20Steve%20Aoki"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/sabxGnsEeTdw5ILPhUnnEg==/109951174183562575.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 406452778,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=406452778",
+        "ncmArtistId": 43608,
+        "ncmArtistName": "Steve Aoki / Reinier Zonneveld / Sofiloud",
+        "ncmName": "Acid Pogo",
+        "ncmPicUrl": "https://p3.music.126.net/sabxGnsEeTdw5ILPhUnnEg==/109951174183562575.jpg",
+        "ncmCompany": "Dim Mak Records/DJ Kid Millionaire Ltd. 2024",
+        "publishTime": 1796313600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=406452778"
+      }
+    },
+    {
+      "id": "ncm_406743301",
+      "name": "SCHEME",
+      "artists": [
+        {
+          "name": "Ivory"
+        },
+        {
+          "name": "VRG"
+        }
+      ],
+      "artistName": "Ivory / VRG",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Sounds Of Mayhem",
+      "matchedLabel": "Sounds Of Mayhem",
+      "category": "dubstep-bass",
+      "picUrl": "https://p4.music.126.net/TN7vgm59YqYk_wRGpQ-slQ==/109951174393007013.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/SCHEME%20Ivory"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/TN7vgm59YqYk_wRGpQ-slQ==/109951174393007013.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 406743301,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=406743301",
+        "ncmArtistId": 29187847,
+        "ncmArtistName": "Ivory / VRG",
+        "ncmName": "SCHEME",
+        "ncmPicUrl": "https://p4.music.126.net/TN7vgm59YqYk_wRGpQ-slQ==/109951174393007013.jpg",
+        "ncmCompany": "Sounds Of Mayhem",
+        "publishTime": 1796313600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=406743301"
+      }
+    },
+    {
+      "id": "ncm_406977947",
+      "name": "In The Dance",
+      "artists": [
+        {
+          "name": "Ctrl Alt"
+        },
+        {
+          "name": "3000 Bass"
+        }
+      ],
+      "artistName": "Ctrl Alt / 3000 Bass",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "3000 Bass",
+      "matchedLabel": "3000 Bass",
+      "category": "uk-bass",
+      "picUrl": "https://p4.music.126.net/8Dt2rWxElJ-WiZKzAvxnpA==/109951174197219075.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/In%20The%20Dance%20Ctrl%20Alt"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/8Dt2rWxElJ-WiZKzAvxnpA==/109951174197219075.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 406977947,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=406977947",
+        "ncmArtistId": 95541531,
+        "ncmArtistName": "Ctrl Alt / 3000 Bass",
+        "ncmName": "In The Dance",
+        "ncmPicUrl": "https://p4.music.126.net/8Dt2rWxElJ-WiZKzAvxnpA==/109951174197219075.jpg",
+        "ncmCompany": "3000 Bass",
+        "publishTime": 1796313600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=406977947"
+      }
+    },
+    {
+      "id": "ncm_408191501",
+      "name": "Heavenbound (Boehm Remix)",
+      "artists": [
+        {
+          "name": "Tritonal"
+        },
+        {
+          "name": "Boehm"
+        },
+        {
+          "name": "RYVM"
+        }
+      ],
+      "artistName": "Tritonal / Boehm / RYVM",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Enhanced Recordings",
+      "matchedLabel": "Enhanced",
+      "category": "house-trance",
+      "picUrl": "https://p4.music.126.net/0WsVBe38dDw-F5huWI7Fyg==/109951174234815311.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Heavenbound%20(Boehm%20Remix)%20Tritonal"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/0WsVBe38dDw-F5huWI7Fyg==/109951174234815311.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 408191501,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=408191501",
+        "ncmArtistId": 104133,
+        "ncmArtistName": "Tritonal / Boehm / RYVM",
+        "ncmName": "Heavenbound (Boehm Remix)",
+        "ncmPicUrl": "https://p4.music.126.net/0WsVBe38dDw-F5huWI7Fyg==/109951174234815311.jpg",
+        "ncmCompany": "Enhanced Recordings",
+        "publishTime": 1796313600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=408191501"
+      }
+    },
+    {
+      "id": "ncm_408191620",
+      "name": "Heavenbound (Temazkal Remix)",
+      "artists": [
+        {
+          "name": "Tritonal"
+        },
+        {
+          "name": "Temazkal"
+        },
+        {
+          "name": "RYVM"
+        }
+      ],
+      "artistName": "Tritonal / Temazkal / RYVM",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Enhanced Recordings",
+      "matchedLabel": "Enhanced",
+      "category": "house-trance",
+      "picUrl": "https://p3.music.126.net/g5XKU1DIhb0EThnI3P9Dfg==/109951174234818310.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Heavenbound%20(Temazkal%20Remix)%20Tritonal"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/g5XKU1DIhb0EThnI3P9Dfg==/109951174234818310.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 408191620,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=408191620",
+        "ncmArtistId": 104133,
+        "ncmArtistName": "Tritonal / Temazkal / RYVM",
+        "ncmName": "Heavenbound (Temazkal Remix)",
+        "ncmPicUrl": "https://p3.music.126.net/g5XKU1DIhb0EThnI3P9Dfg==/109951174234818310.jpg",
+        "ncmCompany": "Enhanced Recordings",
+        "publishTime": 1796313600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=408191620"
+      }
+    },
+    {
+      "id": "ncm_408200275",
+      "name": "DISTRACTED",
+      "artists": [
+        {
+          "name": "Bishu"
+        },
+        {
+          "name": "rouri404"
+        }
+      ],
+      "artistName": "Bishu / rouri404",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "bitbird",
+      "matchedLabel": "bitbird",
+      "category": "melodic-bass",
+      "picUrl": "https://p3.music.126.net/szqYEMZ-6Of9uCCMJa4Akg==/109951174342550496.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/DISTRACTED%20Bishu"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/szqYEMZ-6Of9uCCMJa4Akg==/109951174342550496.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 408200275,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=408200275",
+        "ncmArtistId": 1011005,
+        "ncmArtistName": "Bishu / rouri404",
+        "ncmName": "DISTRACTED",
+        "ncmPicUrl": "https://p3.music.126.net/szqYEMZ-6Of9uCCMJa4Akg==/109951174342550496.jpg",
+        "ncmCompany": "bitbird",
+        "publishTime": 1796313600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=408200275"
+      }
+    },
+    {
+      "id": "ncm_408200691",
+      "name": "Heavenbound (Remixes)",
+      "artists": [
+        {
+          "name": "Tritonal"
+        },
+        {
+          "name": "RYVM"
+        }
+      ],
+      "artistName": "Tritonal / RYVM",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Enhanced Recordings",
+      "matchedLabel": "Enhanced",
+      "category": "house-trance",
+      "picUrl": "https://p4.music.126.net/jqr28XT4-htLzyrqCHos1A==/109951174234993384.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Heavenbound%20(Remixes)%20Tritonal"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/jqr28XT4-htLzyrqCHos1A==/109951174234993384.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 408200691,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=408200691",
+        "ncmArtistId": 104133,
+        "ncmArtistName": "Tritonal / RYVM",
+        "ncmName": "Heavenbound (Remixes)",
+        "ncmPicUrl": "https://p4.music.126.net/jqr28XT4-htLzyrqCHos1A==/109951174234993384.jpg",
+        "ncmCompany": "Enhanced Recordings",
+        "publishTime": 1796313600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=408200691"
+      }
+    },
+    {
+      "id": "ncm_408393734",
+      "name": "Idiosyncrasy, Vol. 3",
+      "artists": [
+        {
+          "name": "Various Artists"
+        }
+      ],
+      "artistName": "Various Artists",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描合辑",
+      "total_tracks": 4,
+      "label": "Unbeyond Anthologies",
+      "matchedLabel": "Unbeyond Anthologies",
+      "category": "dubstep-bass",
+      "picUrl": "https://p4.music.126.net/KGHx_1m7A-KiF6VFoPeW3Q==/109951174240454837.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Idiosyncrasy%2C%20Vol.%203%20Various%20Artists"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/KGHx_1m7A-KiF6VFoPeW3Q==/109951174240454837.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 408393734,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=408393734",
+        "ncmArtistId": 35681501,
+        "ncmArtistName": "Various Artists",
+        "ncmName": "Idiosyncrasy, Vol. 3",
+        "ncmPicUrl": "https://p4.music.126.net/KGHx_1m7A-KiF6VFoPeW3Q==/109951174240454837.jpg",
+        "ncmCompany": "Unbeyond Anthologies",
+        "publishTime": 1796313600000,
+        "tracks": [
+          {
+            "id": 3458476013,
+            "name": "coming home (&RUE Remix)",
+            "artists": "Easy Password",
+            "link": "https://music.163.com/#/song?id=3458476013"
+          },
+          {
+            "id": 3458476841,
+            "name": "Midnight Alone // Midnight Together",
+            "artists": "HonestlySMH",
+            "link": "https://music.163.com/#/song?id=3458476841"
+          },
+          {
+            "id": 3458476843,
+            "name": "Variant",
+            "artists": "Scavenger",
+            "link": "https://music.163.com/#/song?id=3458476843"
+          },
+          {
+            "id": 3458476840,
+            "name": "Tunnel Vision",
+            "artists": "Cosmilk",
+            "link": "https://music.163.com/#/song?id=3458476840"
+          }
+        ],
+        "trackCount": 4,
+        "searchFallbackLink": "https://music.163.com/#/album?id=408393734"
+      }
+    },
+    {
+      "id": "ncm_408424175",
+      "name": "Head Banga",
+      "artists": [
+        {
+          "name": "Jordan Savage"
+        }
+      ],
+      "artistName": "Jordan Savage",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Discovery Project (Insomniac Records)",
+      "matchedLabel": "Insomniac Records",
+      "category": "house-trance",
+      "picUrl": "https://p4.music.126.net/nmbhQLe4Al03g3rXb6ZP1Q==/109951174349097200.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Head%20Banga%20Jordan%20Savage"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/nmbhQLe4Al03g3rXb6ZP1Q==/109951174349097200.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 408424175,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=408424175",
+        "ncmArtistId": 52425188,
+        "ncmArtistName": "Jordan Savage",
+        "ncmName": "Head Banga",
+        "ncmPicUrl": "https://p4.music.126.net/nmbhQLe4Al03g3rXb6ZP1Q==/109951174349097200.jpg",
+        "ncmCompany": "Discovery Project (Insomniac Records)",
+        "publishTime": 1796313600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=408424175"
+      }
+    },
+    {
+      "id": "ncm_408435199",
+      "name": "Floorshaker",
+      "artists": [
+        {
+          "name": "Godlands"
+        }
+      ],
+      "artistName": "Godlands",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "BREAK ROOM",
+      "matchedLabel": "BREAK ROOM",
+      "category": "dubstep-bass",
+      "picUrl": "https://p4.music.126.net/Aq7CLXy_JXP1hm-B_8dDqQ==/109951174338869824.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Floorshaker%20Godlands"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/Aq7CLXy_JXP1hm-B_8dDqQ==/109951174338869824.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 408435199,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=408435199",
+        "ncmArtistId": 30066816,
+        "ncmArtistName": "Godlands",
+        "ncmName": "Floorshaker",
+        "ncmPicUrl": "https://p4.music.126.net/Aq7CLXy_JXP1hm-B_8dDqQ==/109951174338869824.jpg",
+        "ncmCompany": "BREAK ROOM",
+        "publishTime": 1796313600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=408435199"
+      }
+    },
+    {
+      "id": "ncm_409023845",
+      "name": "Bruises",
+      "artists": [
+        {
+          "name": "Sunlounger"
+        },
+        {
+          "name": "Diandra Faye"
+        }
+      ],
+      "artistName": "Sunlounger / Diandra Faye",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Black Hole Recordings",
+      "matchedLabel": "Black hole Recordings",
+      "category": "house-trance",
+      "picUrl": "https://p4.music.126.net/FSI8UIEQdfZaJ1p9sX3edw==/109951174260135304.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Bruises%20Sunlounger"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/FSI8UIEQdfZaJ1p9sX3edw==/109951174260135304.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 409023845,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=409023845",
+        "ncmArtistId": 30244321,
+        "ncmArtistName": "Sunlounger / Diandra Faye",
+        "ncmName": "Bruises",
+        "ncmPicUrl": "https://p4.music.126.net/FSI8UIEQdfZaJ1p9sX3edw==/109951174260135304.jpg",
+        "ncmCompany": "Black Hole Recordings",
+        "publishTime": 1796313600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=409023845"
+      }
+    },
+    {
+      "id": "ncm_409114458",
+      "name": "Westbound EP",
+      "artists": [
+        {
+          "name": "DJ Q"
+        }
+      ],
+      "artistName": "DJ Q",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描合辑",
+      "total_tracks": 1,
+      "label": "Night Bass Records",
+      "matchedLabel": "Night Bass",
+      "category": "uk-bass",
+      "picUrl": "https://p4.music.126.net/6BzH7K-9ddsR6iknrb4EfQ==/109951174262798804.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Westbound%20EP%20DJ%20Q"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/6BzH7K-9ddsR6iknrb4EfQ==/109951174262798804.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 409114458,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=409114458",
+        "ncmArtistId": 212055,
+        "ncmArtistName": "DJ Q",
+        "ncmName": "Westbound EP",
+        "ncmPicUrl": "https://p4.music.126.net/6BzH7K-9ddsR6iknrb4EfQ==/109951174262798804.jpg",
+        "ncmCompany": "Night Bass Records",
+        "publishTime": 1796313600000,
+        "tracks": [
+          {
+            "id": 3459911744,
+            "name": "Active",
+            "artists": "DJ Q / Dread MC",
+            "link": "https://music.163.com/#/song?id=3459911744"
+          }
+        ],
+        "trackCount": 1,
+        "searchFallbackLink": "https://music.163.com/#/album?id=409114458"
+      }
+    },
+    {
+      "id": "ncm_409185500",
+      "name": "die4u",
+      "artists": [
+        {
+          "name": "Dabin"
+        },
+        {
+          "name": "Ray Volpe"
+        }
+      ],
+      "artistName": "Dabin / Ray Volpe",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Seeking Blue",
+      "matchedLabel": "Seeking Blue",
+      "category": "melodic-bass",
+      "picUrl": "https://p4.music.126.net/Iyfm8HPV05BJ-7q36igpEA==/109951174343620743.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/die4u%20Dabin"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/Iyfm8HPV05BJ-7q36igpEA==/109951174343620743.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 409185500,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=409185500",
+        "ncmArtistId": 758154,
+        "ncmArtistName": "Dabin / Ray Volpe",
+        "ncmName": "die4u",
+        "ncmPicUrl": "https://p4.music.126.net/Iyfm8HPV05BJ-7q36igpEA==/109951174343620743.jpg",
+        "ncmCompany": "Seeking Blue",
+        "publishTime": 1796313600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=409185500"
+      }
+    },
+    {
+      "id": "ncm_409314256",
+      "name": "Stompamania",
+      "artists": [
+        {
+          "name": "Gallium"
+        },
+        {
+          "name": "OZZTIN"
+        }
+      ],
+      "artistName": "Gallium / OZZTIN",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Trippy Bee Records",
+      "matchedLabel": "Trippy Bee Records",
+      "category": "dubstep-bass",
+      "picUrl": "https://p4.music.126.net/uiDPOdKuUHidSEty_RQj_w==/109951174267758643.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Stompamania%20Gallium"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/uiDPOdKuUHidSEty_RQj_w==/109951174267758643.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 409314256,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=409314256",
+        "ncmArtistId": 30931669,
+        "ncmArtistName": "Gallium / OZZTIN",
+        "ncmName": "Stompamania",
+        "ncmPicUrl": "https://p4.music.126.net/uiDPOdKuUHidSEty_RQj_w==/109951174267758643.jpg",
+        "ncmCompany": "Trippy Bee Records",
+        "publishTime": 1796313600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=409314256"
+      }
+    },
+    {
+      "id": "ncm_409328270",
+      "name": "Before We Walked Away",
+      "artists": [
+        {
+          "name": "Sean Ven"
+        },
+        {
+          "name": "A1XER"
+        }
+      ],
+      "artistName": "Sean Ven / A1XER",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Stardust",
+      "matchedLabel": "Stardust",
+      "category": "melodic-bass",
+      "picUrl": "https://p3.music.126.net/QRpQvK2hJrP_XZ0zhTaOSg==/109951174268056577.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Before%20We%20Walked%20Away%20Sean%20Ven"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/QRpQvK2hJrP_XZ0zhTaOSg==/109951174268056577.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 409328270,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=409328270",
+        "ncmArtistId": 51320834,
+        "ncmArtistName": "Sean Ven / A1XER",
+        "ncmName": "Before We Walked Away",
+        "ncmPicUrl": "https://p3.music.126.net/QRpQvK2hJrP_XZ0zhTaOSg==/109951174268056577.jpg",
+        "ncmCompany": "Stardust",
+        "publishTime": 1796313600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=409328270"
+      }
+    },
+    {
+      "id": "ncm_409353951",
+      "name": "WALK INTO MY MEMORIES",
+      "artists": [
+        {
+          "name": "Angrybaby"
+        }
+      ],
+      "artistName": "Angrybaby",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "broke",
+      "matchedLabel": "broke",
+      "category": "dubstep-bass",
+      "picUrl": "https://p3.music.126.net/DjJt2R1unhVfaVgW9Wn9gA==/109951174268603028.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/WALK%20INTO%20MY%20MEMORIES%20Angrybaby"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/DjJt2R1unhVfaVgW9Wn9gA==/109951174268603028.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 409353951,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=409353951",
+        "ncmArtistId": 36552029,
+        "ncmArtistName": "Angrybaby",
+        "ncmName": "WALK INTO MY MEMORIES",
+        "ncmPicUrl": "https://p3.music.126.net/DjJt2R1unhVfaVgW9Wn9gA==/109951174268603028.jpg",
+        "ncmCompany": "broke",
+        "publishTime": 1796313600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=409353951"
+      }
+    },
+    {
+      "id": "ncm_409528465",
+      "name": "Pattern Of Energy",
+      "artists": [
+        {
+          "name": "Brutall"
+        }
+      ],
+      "artistName": "Brutall",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Manifest",
+      "matchedLabel": "Manifest",
+      "category": "indie-electronic",
+      "picUrl": "https://p4.music.126.net/FdFoHAioYSsCn2g_fTnPzA==/109951174273618825.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Pattern%20Of%20Energy%20Brutall"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/FdFoHAioYSsCn2g_fTnPzA==/109951174273618825.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 409528465,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=409528465",
+        "ncmArtistId": 98810789,
+        "ncmArtistName": "Brutall",
+        "ncmName": "Pattern Of Energy",
+        "ncmPicUrl": "https://p4.music.126.net/FdFoHAioYSsCn2g_fTnPzA==/109951174273618825.jpg",
+        "ncmCompany": "Manifest",
+        "publishTime": 1796313600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=409528465"
+      }
+    },
+    {
+      "id": "ncm_409687554",
+      "name": "Vibe & Skank",
+      "artists": [
+        {
+          "name": "Rendah"
+        },
+        {
+          "name": "Eksman"
+        }
+      ],
+      "artistName": "Rendah / Eksman",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Crucast",
+      "matchedLabel": "Crucast",
+      "category": "uk-bass",
+      "picUrl": "https://p3.music.126.net/rMoFNYTub0HHHVmurUay7g==/109951174346433426.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Vibe%20%26%20Skank%20Rendah"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/rMoFNYTub0HHHVmurUay7g==/109951174346433426.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 409687554,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=409687554",
+        "ncmArtistId": 447473,
+        "ncmArtistName": "Rendah / Eksman",
+        "ncmName": "Vibe & Skank",
+        "ncmPicUrl": "https://p3.music.126.net/rMoFNYTub0HHHVmurUay7g==/109951174346433426.jpg",
+        "ncmCompany": "Crucast",
+        "publishTime": 1796313600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=409687554"
+      }
+    },
+    {
+      "id": "ncm_409723569",
+      "name": "Onlyfunks Vol. 6",
+      "artists": [
+        {
+          "name": "Various Artists"
+        }
+      ],
+      "artistName": "Various Artists",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描合辑",
+      "total_tracks": 8,
+      "label": "Paperfunk Recordings",
+      "matchedLabel": "Paperfunk Recordings",
+      "category": "dnb",
+      "picUrl": "https://p4.music.126.net/PuBPu8xpn1rIZKATc53W9Q==/109951174278196003.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Onlyfunks%20Vol.%206%20Various%20Artists"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/PuBPu8xpn1rIZKATc53W9Q==/109951174278196003.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 409723569,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=409723569",
+        "ncmArtistId": 27818064,
+        "ncmArtistName": "Various Artists",
+        "ncmName": "Onlyfunks Vol. 6",
+        "ncmPicUrl": "https://p4.music.126.net/PuBPu8xpn1rIZKATc53W9Q==/109951174278196003.jpg",
+        "ncmCompany": "Paperfunk Recordings",
+        "publishTime": 1796313600000,
+        "tracks": [
+          {
+            "id": 3461120958,
+            "name": "Conscience",
+            "artists": "Toyfon / Blinded Theory",
+            "link": "https://music.163.com/#/song?id=3461120958"
+          },
+          {
+            "id": 3461120960,
+            "name": "Zvonok",
+            "artists": "Malinoviy John / Frosta / Lapa",
+            "link": "https://music.163.com/#/song?id=3461120960"
+          },
+          {
+            "id": 3461120423,
+            "name": "Club Sandwich",
+            "artists": "Higrade / Verzor",
+            "link": "https://music.163.com/#/song?id=3461120423"
+          },
+          {
+            "id": 3461120420,
+            "name": "BUF",
+            "artists": "Bodrak / samosudo",
+            "link": "https://music.163.com/#/song?id=3461120420"
+          },
+          {
+            "id": 3461120421,
+            "name": "Wakizashi",
+            "artists": "3XIL3 / PashaRav",
+            "link": "https://music.163.com/#/song?id=3461120421"
+          },
+          {
+            "id": 3461120962,
+            "name": "Capacity",
+            "artists": "Paperclip / D-Formator",
+            "link": "https://music.163.com/#/song?id=3461120962"
+          },
+          {
+            "id": 3461120419,
+            "name": "Konkretika",
+            "artists": "Paperclip / Aptom",
+            "link": "https://music.163.com/#/song?id=3461120419"
+          },
+          {
+            "id": 3461120959,
+            "name": "System Check",
+            "artists": "Human Made / Emeart",
+            "link": "https://music.163.com/#/song?id=3461120959"
+          }
+        ],
+        "trackCount": 8,
+        "searchFallbackLink": "https://music.163.com/#/album?id=409723569"
+      }
+    },
+    {
+      "id": "ncm_409733692",
+      "name": "Rebirth",
+      "artists": [
+        {
+          "name": "XiJaro & Pitch"
+        },
+        {
+          "name": "Driftmoon"
+        }
+      ],
+      "artistName": "XiJaro & Pitch / Driftmoon",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Black Hole Recordings",
+      "matchedLabel": "Black hole Recordings",
+      "category": "house-trance",
+      "picUrl": "https://p4.music.126.net/2jj7iwvYQCLVYk2hY_IeXQ==/109951174278456418.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Rebirth%20XiJaro%20%26%20Pitch"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/2jj7iwvYQCLVYk2hY_IeXQ==/109951174278456418.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 409733692,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=409733692",
+        "ncmArtistId": 845037,
+        "ncmArtistName": "XiJaro & Pitch / Driftmoon",
+        "ncmName": "Rebirth",
+        "ncmPicUrl": "https://p4.music.126.net/2jj7iwvYQCLVYk2hY_IeXQ==/109951174278456418.jpg",
+        "ncmCompany": "Black Hole Recordings",
+        "publishTime": 1796313600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=409733692"
+      }
+    },
+    {
+      "id": "ncm_409738498",
+      "name": "Aperture",
+      "artists": [
+        {
+          "name": "Chmura"
+        }
+      ],
+      "artistName": "Chmura",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描合辑",
+      "total_tracks": 1,
+      "label": "Memory Palace",
+      "matchedLabel": "Memory Palace",
+      "category": "dubstep-bass",
+      "picUrl": "https://p3.music.126.net/aPcfgNrim5OyPJBld68JOg==/109951174298670890.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Aperture%20Chmura"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/aPcfgNrim5OyPJBld68JOg==/109951174298670890.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 409738498,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=409738498",
+        "ncmArtistId": 33705431,
+        "ncmArtistName": "Chmura",
+        "ncmName": "Aperture",
+        "ncmPicUrl": "https://p3.music.126.net/aPcfgNrim5OyPJBld68JOg==/109951174298670890.jpg",
+        "ncmCompany": "Memory Palace",
+        "publishTime": 1796313600000,
+        "tracks": [
+          {
+            "id": 3461144961,
+            "name": "Pareidolia",
+            "artists": "Chmura / jordnmoody",
+            "link": "https://music.163.com/#/song?id=3461144961"
+          }
+        ],
+        "trackCount": 1,
+        "searchFallbackLink": "https://music.163.com/#/album?id=409738498"
+      }
+    },
+    {
+      "id": "ncm_410090893",
+      "name": "Inhale",
+      "artists": [
+        {
+          "name": "NGHTMRE"
+        },
+        {
+          "name": "Arcando"
+        },
+        {
+          "name": "Mougleta"
+        }
+      ],
+      "artistName": "NGHTMRE / Arcando / Mougleta",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Monstercat",
+      "matchedLabel": "Monstercat",
+      "category": "house-trance",
+      "picUrl": "https://p4.music.126.net/e13ipUdCr4uMn5qqTR3K3Q==/109951174401440189.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Inhale%20NGHTMRE"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/e13ipUdCr4uMn5qqTR3K3Q==/109951174401440189.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 410090893,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=410090893",
+        "ncmArtistId": 11975134,
+        "ncmArtistName": "NGHTMRE / Arcando / Mougleta",
+        "ncmName": "Inhale",
+        "ncmPicUrl": "https://p4.music.126.net/e13ipUdCr4uMn5qqTR3K3Q==/109951174401440189.jpg",
+        "ncmCompany": "Monstercat",
+        "publishTime": 1796313600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=410090893"
+      }
+    },
+    {
+      "id": "ncm_410469000",
+      "name": "Annual 2027 Sampler 1 (Viper Presents)",
+      "artists": [
+        {
+          "name": "Killer Hertz"
+        },
+        {
+          "name": "Alison David"
+        },
+        {
+          "name": "Dxfferentxal"
+        }
+      ],
+      "artistName": "Killer Hertz / Alison David / Dxfferentxal",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Viper Recordings",
+      "matchedLabel": "Viper Recordings",
+      "category": "dnb",
+      "picUrl": "https://p3.music.126.net/BdnkrglZOX3qlnAWnsEboQ==/109951174394006155.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Annual%202027%20Sampler%201%20(Viper%20Presents)%20Killer%20Hertz"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/BdnkrglZOX3qlnAWnsEboQ==/109951174394006155.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 410469000,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=410469000",
+        "ncmArtistId": 12197080,
+        "ncmArtistName": "Killer Hertz / Alison David / Dxfferentxal",
+        "ncmName": "Annual 2027 Sampler 1 (Viper Presents)",
+        "ncmPicUrl": "https://p3.music.126.net/BdnkrglZOX3qlnAWnsEboQ==/109951174394006155.jpg",
+        "ncmCompany": "Viper Recordings",
+        "publishTime": 1796313600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=410469000"
+      }
+    },
+    {
+      "id": "ncm_410841868",
+      "name": "Universal Healing",
+      "artists": [
+        {
+          "name": "Chris Metcalfe"
+        },
+        {
+          "name": "Sue McLaren"
+        }
+      ],
+      "artistName": "Chris Metcalfe / Sue McLaren",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "FSOE",
+      "matchedLabel": "FSOE",
+      "category": "house-trance",
+      "picUrl": "https://p3.music.126.net/j3ebSar_2gh-xRhbRyJSDw==/109951174311772522.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Universal%20Healing%20Chris%20Metcalfe"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/j3ebSar_2gh-xRhbRyJSDw==/109951174311772522.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 410841868,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=410841868",
+        "ncmArtistId": 191658,
+        "ncmArtistName": "Chris Metcalfe / Sue McLaren",
+        "ncmName": "Universal Healing",
+        "ncmPicUrl": "https://p3.music.126.net/j3ebSar_2gh-xRhbRyJSDw==/109951174311772522.jpg",
+        "ncmCompany": "FSOE",
+        "publishTime": 1796313600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=410841868"
+      }
+    },
+    {
+      "id": "ncm_410854293",
+      "name": "Restless Child",
+      "artists": [
+        {
+          "name": "Hansel"
+        }
+      ],
+      "artistName": "Hansel",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Recursive Recordings",
+      "matchedLabel": "Recursive Recordings",
+      "category": "melodic-bass",
+      "picUrl": "https://p3.music.126.net/avNGFEkb_39orloQsksdkg==/109951174312054544.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Restless%20Child%20Hansel"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/avNGFEkb_39orloQsksdkg==/109951174312054544.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 410854293,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=410854293",
+        "ncmArtistId": 94234,
+        "ncmArtistName": "Hansel",
+        "ncmName": "Restless Child",
+        "ncmPicUrl": "https://p3.music.126.net/avNGFEkb_39orloQsksdkg==/109951174312054544.jpg",
+        "ncmCompany": "Recursive Recordings",
+        "publishTime": 1796313600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=410854293"
+      }
+    },
+    {
+      "id": "ncm_410860628",
+      "name": "No Egos",
+      "artists": [
+        {
+          "name": "MXTR"
+        },
+        {
+          "name": "Feed The Fire"
+        },
+        {
+          "name": "Jman"
+        }
+      ],
+      "artistName": "MXTR / Feed The Fire / Jman",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Wobbles & Waffles",
+      "matchedLabel": "Wobbles & Waffles",
+      "category": "uk-bass",
+      "picUrl": "https://p3.music.126.net/2kOpL4pkZB2iRsnoWBXs2g==/109951174312261713.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/No%20Egos%20MXTR"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/2kOpL4pkZB2iRsnoWBXs2g==/109951174312261713.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 410860628,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=410860628",
+        "ncmArtistId": 52161171,
+        "ncmArtistName": "MXTR / Feed The Fire / Jman",
+        "ncmName": "No Egos",
+        "ncmPicUrl": "https://p3.music.126.net/2kOpL4pkZB2iRsnoWBXs2g==/109951174312261713.jpg",
+        "ncmCompany": "Wobbles & Waffles",
+        "publishTime": 1796313600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=410860628"
+      }
+    },
+    {
+      "id": "ncm_410908268",
+      "name": "Losing my mind",
+      "artists": [
+        {
+          "name": "Airglo"
+        },
+        {
+          "name": "Infiltrata"
+        }
+      ],
+      "artistName": "Airglo / Infiltrata",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Eatbrain",
+      "matchedLabel": "Eatbrain",
+      "category": "dnb",
+      "picUrl": "https://p4.music.126.net/_0pQEm6VFUnrPhvmI6lKaA==/109951174397544964.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Losing%20my%20mind%20Airglo"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/_0pQEm6VFUnrPhvmI6lKaA==/109951174397544964.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 410908268,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=410908268",
+        "ncmArtistId": 14521623,
+        "ncmArtistName": "Airglo / Infiltrata",
+        "ncmName": "Losing my mind",
+        "ncmPicUrl": "https://p4.music.126.net/_0pQEm6VFUnrPhvmI6lKaA==/109951174397544964.jpg",
+        "ncmCompany": "Eatbrain",
+        "publishTime": 1796313600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=410908268"
+      }
+    },
+    {
+      "id": "ncm_410909219",
+      "name": "Neon Shroud",
+      "artists": [
+        {
+          "name": "LNP3"
+        },
+        {
+          "name": "Outertone"
+        }
+      ],
+      "artistName": "LNP3 / Outertone",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Outertone",
+      "matchedLabel": "Outertone",
+      "category": "melodic-bass",
+      "picUrl": "https://p4.music.126.net/MfvcKth6FrtIiXMXq8G2Hw==/109951174351606742.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Neon%20Shroud%20LNP3"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/MfvcKth6FrtIiXMXq8G2Hw==/109951174351606742.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 410909219,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=410909219",
+        "ncmArtistId": 13224989,
+        "ncmArtistName": "LNP3 / Outertone",
+        "ncmName": "Neon Shroud",
+        "ncmPicUrl": "https://p4.music.126.net/MfvcKth6FrtIiXMXq8G2Hw==/109951174351606742.jpg",
+        "ncmCompany": "Outertone",
+        "publishTime": 1796313600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=410909219"
+      }
+    },
+    {
+      "id": "ncm_410969114",
+      "name": "Eyes Off You",
+      "artists": [
+        {
+          "name": "SILK"
+        },
+        {
+          "name": "Polar Inc"
+        },
+        {
+          "name": "XIRA"
+        }
+      ],
+      "artistName": "SILK / Polar Inc / XIRA",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Armada Music",
+      "matchedLabel": "Armada",
+      "category": "house-trance",
+      "picUrl": "https://p3.music.126.net/1q7a8fx_hAIa-yDFG_znsw==/109951174316107834.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Eyes%20Off%20You%20SILK"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/1q7a8fx_hAIa-yDFG_znsw==/109951174316107834.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 410969114,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=410969114",
+        "ncmArtistId": 15351279,
+        "ncmArtistName": "SILK / Polar Inc / XIRA",
+        "ncmName": "Eyes Off You",
+        "ncmPicUrl": "https://p3.music.126.net/1q7a8fx_hAIa-yDFG_znsw==/109951174316107834.jpg",
+        "ncmCompany": "Armada Music",
+        "publishTime": 1796313600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=410969114"
+      }
+    },
+    {
+      "id": "ncm_410969120",
+      "name": "Domino (AMÉMÉ's Touch)",
+      "artists": [
+        {
+          "name": "Oxia"
+        }
+      ],
+      "artistName": "Oxia",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Armada Music",
+      "matchedLabel": "Armada",
+      "category": "house-trance",
+      "picUrl": "https://p3.music.126.net/R5StyAgNvkblmhVHPYpkjQ==/109951174400718675.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Domino%20(AM%C3%89M%C3%89's%20Touch)%20Oxia"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/R5StyAgNvkblmhVHPYpkjQ==/109951174400718675.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 410969120,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=410969120",
+        "ncmArtistId": 70638,
+        "ncmArtistName": "Oxia",
+        "ncmName": "Domino (AMÉMÉ's Touch)",
+        "ncmPicUrl": "https://p3.music.126.net/R5StyAgNvkblmhVHPYpkjQ==/109951174400718675.jpg",
+        "ncmCompany": "Armada Music",
+        "publishTime": 1796313600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=410969120"
+      }
+    },
+    {
+      "id": "ncm_410969232",
+      "name": "Ibiza Dream (Luvstruck Remix)",
+      "artists": [
+        {
+          "name": "Mauro Picotto"
+        },
+        {
+          "name": "Giuseppe Ottaviani"
+        }
+      ],
+      "artistName": "Mauro Picotto / Giuseppe Ottaviani",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Armada Music",
+      "matchedLabel": "Armada",
+      "category": "house-trance",
+      "picUrl": "https://p4.music.126.net/OaNioUiprQF0mbbNM_mLsg==/109951174316111717.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Ibiza%20Dream%20(Luvstruck%20Remix)%20Mauro%20Picotto"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/OaNioUiprQF0mbbNM_mLsg==/109951174316111717.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 410969232,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=410969232",
+        "ncmArtistId": 34292,
+        "ncmArtistName": "Mauro Picotto / Giuseppe Ottaviani",
+        "ncmName": "Ibiza Dream (Luvstruck Remix)",
+        "ncmPicUrl": "https://p4.music.126.net/OaNioUiprQF0mbbNM_mLsg==/109951174316111717.jpg",
+        "ncmCompany": "Armada Music",
+        "publishTime": 1796313600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=410969232"
+      }
+    },
+    {
+      "id": "ncm_410969241",
+      "name": "Where The Music Takes You",
+      "artists": [
+        {
+          "name": "Robbie Rivera"
+        },
+        {
+          "name": "Ananda Project"
+        }
+      ],
+      "artistName": "Robbie Rivera / Ananda Project",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Armada Music",
+      "matchedLabel": "Armada",
+      "category": "house-trance",
+      "picUrl": "https://p4.music.126.net/wzPHezSngk4hW4wcmabFBw==/109951174316116176.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Where%20The%20Music%20Takes%20You%20Robbie%20Rivera"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/wzPHezSngk4hW4wcmabFBw==/109951174316116176.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 410969241,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=410969241",
+        "ncmArtistId": 73670,
+        "ncmArtistName": "Robbie Rivera / Ananda Project",
+        "ncmName": "Where The Music Takes You",
+        "ncmPicUrl": "https://p4.music.126.net/wzPHezSngk4hW4wcmabFBw==/109951174316116176.jpg",
+        "ncmCompany": "Armada Music",
+        "publishTime": 1796313600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=410969241"
+      }
+    },
+    {
+      "id": "ncm_410970315",
+      "name": "Beneath The Smoke",
+      "artists": [
+        {
+          "name": "Larza"
+        },
+        {
+          "name": "Bukkoy"
+        },
+        {
+          "name": "Absolute Zero"
+        }
+      ],
+      "artistName": "Larza / Bukkoy / Absolute Zero",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Protocol Recordings",
+      "matchedLabel": "Protocol Recordings",
+      "category": "melodic-bass",
+      "picUrl": "https://p4.music.126.net/zY2DlB28KJyfEbWyCXLegQ==/109951174316111953.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Beneath%20The%20Smoke%20Larza"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/zY2DlB28KJyfEbWyCXLegQ==/109951174316111953.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 410970315,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=410970315",
+        "ncmArtistId": 97671986,
+        "ncmArtistName": "Larza / Bukkoy / Absolute Zero",
+        "ncmName": "Beneath The Smoke",
+        "ncmPicUrl": "https://p4.music.126.net/zY2DlB28KJyfEbWyCXLegQ==/109951174316111953.jpg",
+        "ncmCompany": "Protocol Recordings",
+        "publishTime": 1796313600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=410970315"
+      }
+    },
+    {
+      "id": "ncm_411115789",
+      "name": "Pull Up & Bounce (Don Diablo Edit)",
+      "artists": [
+        {
+          "name": "BRANDON"
+        },
+        {
+          "name": "Don Diablo"
+        }
+      ],
+      "artistName": "BRANDON / Don Diablo",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "HEXAGON",
+      "matchedLabel": "Hexagon",
+      "category": "house-trance",
+      "picUrl": "https://p3.music.126.net/FeWHndtU94um6thnH0Jv3g==/109951174396945136.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Pull%20Up%20%26%20Bounce%20(Don%20Diablo%20Edit)%20BRANDON"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/FeWHndtU94um6thnH0Jv3g==/109951174396945136.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 411115789,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=411115789",
+        "ncmArtistId": 139072,
+        "ncmArtistName": "BRANDON / Don Diablo",
+        "ncmName": "Pull Up & Bounce (Don Diablo Edit)",
+        "ncmPicUrl": "https://p3.music.126.net/FeWHndtU94um6thnH0Jv3g==/109951174396945136.jpg",
+        "ncmCompany": "HEXAGON",
+        "publishTime": 1796313600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=411115789"
+      }
+    },
+    {
+      "id": "ncm_411132441",
+      "name": "Endless Night",
+      "artists": [
+        {
+          "name": "A-ZAR"
+        }
+      ],
+      "artistName": "A-ZAR",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "ARWV",
+      "matchedLabel": "ARWV",
+      "category": "melodic-bass",
+      "picUrl": "https://p3.music.126.net/vU7IQea0aoEPEfZN5zTZMA==/109951174320923090.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Endless%20Night%20A-ZAR"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/vU7IQea0aoEPEfZN5zTZMA==/109951174320923090.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 411132441,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=411132441",
+        "ncmArtistId": 14470499,
+        "ncmArtistName": "A-ZAR",
+        "ncmName": "Endless Night",
+        "ncmPicUrl": "https://p3.music.126.net/vU7IQea0aoEPEfZN5zTZMA==/109951174320923090.jpg",
+        "ncmCompany": "ARWV",
+        "publishTime": 1796313600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=411132441"
+      }
+    },
+    {
+      "id": "ncm_411538363",
+      "name": "2026 National Songwriting Competition - Volume 1",
+      "artists": [
+        {
+          "name": "Various Artists"
+        }
+      ],
+      "artistName": "Various Artists",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描合辑",
+      "total_tracks": 1,
+      "label": "PLAY IT STRANGE",
+      "matchedLabel": "play:music",
+      "category": "dnb",
+      "picUrl": "https://p4.music.126.net/Dnb8s42qQnE_dZDLCNoWtA==/109951174334990065.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/2026%20National%20Songwriting%20Competition%20-%20Volume%201%20Various%20Artists"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/Dnb8s42qQnE_dZDLCNoWtA==/109951174334990065.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 411538363,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=411538363",
+        "ncmArtistId": 351834,
+        "ncmArtistName": "Various Artists",
+        "ncmName": "2026 National Songwriting Competition - Volume 1",
+        "ncmPicUrl": "https://p4.music.126.net/Dnb8s42qQnE_dZDLCNoWtA==/109951174334990065.jpg",
+        "ncmCompany": "PLAY IT STRANGE",
+        "publishTime": 1796313600000,
+        "tracks": [
+          {
+            "id": 3464718061,
+            "name": "Everything To Me",
+            "artists": "Elev8",
+            "link": "https://music.163.com/#/song?id=3464718061"
+          }
+        ],
+        "trackCount": 1,
+        "searchFallbackLink": "https://music.163.com/#/album?id=411538363"
+      }
+    },
+    {
+      "id": "ncm_411718293",
+      "name": "CONTROL",
+      "artists": [
+        {
+          "name": "Black Tiger Sex Machine"
+        }
+      ],
+      "artistName": "Black Tiger Sex Machine",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Kannibalen Records",
+      "matchedLabel": "Kannibalen Records",
+      "category": "dubstep-bass",
+      "picUrl": "https://p4.music.126.net/E_m41wzZYPRaRvDq449c0A==/109951174339375654.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/CONTROL%20Black%20Tiger%20Sex%20Machine"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/E_m41wzZYPRaRvDq449c0A==/109951174339375654.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 411718293,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=411718293",
+        "ncmArtistId": 776619,
+        "ncmArtistName": "Black Tiger Sex Machine",
+        "ncmName": "CONTROL",
+        "ncmPicUrl": "https://p4.music.126.net/E_m41wzZYPRaRvDq449c0A==/109951174339375654.jpg",
+        "ncmCompany": "Kannibalen Records",
+        "publishTime": 1796313600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=411718293"
+      }
+    },
+    {
+      "id": "ncm_411842167",
+      "name": "Everlasting (W&W Out-A-Space Remix)",
+      "artists": [
+        {
+          "name": "Armin van Buuren"
+        },
+        {
+          "name": "SACHA"
+        },
+        {
+          "name": "W&W"
+        }
+      ],
+      "artistName": "Armin van Buuren / SACHA / W&W",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Armada Music",
+      "matchedLabel": "Armada",
+      "category": "house-trance",
+      "picUrl": "https://p4.music.126.net/PgH2orBYXhXxXDScevGYQA==/109951174342429583.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Everlasting%20(W%26W%20Out-A-Space%20Remix)%20Armin%20van%20Buuren"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/PgH2orBYXhXxXDScevGYQA==/109951174342429583.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 411842167,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=411842167",
+        "ncmArtistId": 27621,
+        "ncmArtistName": "Armin van Buuren / SACHA / W&W",
+        "ncmName": "Everlasting (W&W Out-A-Space Remix)",
+        "ncmPicUrl": "https://p4.music.126.net/PgH2orBYXhXxXDScevGYQA==/109951174342429583.jpg",
+        "ncmCompany": "Armada Music",
+        "publishTime": 1796313600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=411842167"
+      }
+    },
+    {
+      "id": "ncm_411869353",
+      "name": "Hypersia Radio Show 170",
+      "artists": [
+        {
+          "name": "Hypersia"
+        }
+      ],
+      "artistName": "Hypersia",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描合辑",
+      "total_tracks": 2,
+      "label": "Hypersia Records",
+      "matchedLabel": "Hypersia Records",
+      "category": "house-trance",
+      "picUrl": "https://p4.music.126.net/4a_9L12GW5sf6EP8IF0HsQ==/109951174343571775.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Hypersia%20Radio%20Show%20170%20Hypersia"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/4a_9L12GW5sf6EP8IF0HsQ==/109951174343571775.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 411869353,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=411869353",
+        "ncmArtistId": 33514453,
+        "ncmArtistName": "Hypersia",
+        "ncmName": "Hypersia Radio Show 170",
+        "ncmPicUrl": "https://p4.music.126.net/4a_9L12GW5sf6EP8IF0HsQ==/109951174343571775.jpg",
+        "ncmCompany": "Hypersia Records",
+        "publishTime": 1796313600000,
+        "tracks": [
+          {
+            "id": 3465381143,
+            "name": "Let Me Be Your Sun (Hypersia Radio Show 170)",
+            "artists": "Digital Empath / NELLY TGM",
+            "link": "https://music.163.com/#/song?id=3465381143"
+          },
+          {
+            "id": 3465381140,
+            "name": "Collide (Hypersia Radio Show 170)",
+            "artists": "Mhammed El Alami / HKL / NELLY TGM",
+            "link": "https://music.163.com/#/song?id=3465381140"
+          }
+        ],
+        "trackCount": 2,
+        "searchFallbackLink": "https://music.163.com/#/album?id=411869353"
+      }
+    },
+    {
+      "id": "ncm_412250911",
+      "name": "Ophanim",
+      "artists": [
+        {
+          "name": "Max Seraph"
+        }
+      ],
+      "artistName": "Max Seraph",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Glitch.",
+      "matchedLabel": "GLITCH.",
+      "category": "dnb",
+      "picUrl": "https://p4.music.126.net/yWKM56NVbaKxgE910UlhBA==/109951174352344170.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Ophanim%20Max%20Seraph"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/yWKM56NVbaKxgE910UlhBA==/109951174352344170.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 412250911,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=412250911",
+        "ncmArtistId": 31182943,
+        "ncmArtistName": "Max Seraph",
+        "ncmName": "Ophanim",
+        "ncmPicUrl": "https://p4.music.126.net/yWKM56NVbaKxgE910UlhBA==/109951174352344170.jpg",
+        "ncmCompany": "Glitch.",
+        "publishTime": 1796313600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=412250911"
+      }
+    },
+    {
+      "id": "ncm_412458331",
+      "name": "Get It On (Basslayerz Remix)",
+      "artists": [
+        {
+          "name": "Basslayerz"
+        },
+        {
+          "name": "Emily Makis"
+        },
+        {
+          "name": "Amplify"
+        }
+      ],
+      "artistName": "Basslayerz / Emily Makis / Amplify",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "INDMND, Under Exclusive Licence to Isekai / broke",
+      "matchedLabel": "broke",
+      "category": "dubstep-bass",
+      "picUrl": "https://p4.music.126.net/X5AeFhO3bD5ezbmGnRwKNA==/109951174359536144.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Get%20It%20On%20(Basslayerz%20Remix)%20Basslayerz"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/X5AeFhO3bD5ezbmGnRwKNA==/109951174359536144.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 412458331,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=412458331",
+        "ncmArtistId": 29883354,
+        "ncmArtistName": "Basslayerz / Emily Makis / Amplify",
+        "ncmName": "Get It On (Basslayerz Remix)",
+        "ncmPicUrl": "https://p4.music.126.net/X5AeFhO3bD5ezbmGnRwKNA==/109951174359536144.jpg",
+        "ncmCompany": "INDMND, Under Exclusive Licence to Isekai / broke",
+        "publishTime": 1796313600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=412458331"
+      }
+    },
+    {
+      "id": "ncm_412612474",
+      "name": "overactivation",
+      "artists": [
+        {
+          "name": "t+pazolite"
+        }
+      ],
+      "artistName": "t+pazolite",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "HARDCORE TANO*C",
+      "matchedLabel": "HARDCORE TANO*C",
+      "category": "asian-bass",
+      "picUrl": "https://p3.music.126.net/Ddmi7HsRoz4mKL3MrD1FPg==/109951174366089752.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/overactivation%20t%2Bpazolite"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/Ddmi7HsRoz4mKL3MrD1FPg==/109951174366089752.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 412612474,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=412612474",
+        "ncmArtistId": 847174,
+        "ncmArtistName": "t+pazolite",
+        "ncmName": "overactivation",
+        "ncmPicUrl": "https://p3.music.126.net/Ddmi7HsRoz4mKL3MrD1FPg==/109951174366089752.jpg",
+        "ncmCompany": "HARDCORE TANO*C",
+        "publishTime": 1796313600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=412612474"
+      }
+    },
+    {
+      "id": "ncm_412947379",
+      "name": "Crisis Time",
+      "artists": [
+        {
+          "name": "Black Paster"
+        },
+        {
+          "name": "Fokus Far"
+        }
+      ],
+      "artistName": "Black Paster / Fokus Far",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Melodic Bassment Records",
+      "matchedLabel": "Melodic Bassment Records",
+      "category": "melodic-bass",
+      "picUrl": "https://p4.music.126.net/JvyItDQBqw9wH8cwyR4a7Q==/109951174378874149.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Crisis%20Time%20Black%20Paster"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/JvyItDQBqw9wH8cwyR4a7Q==/109951174378874149.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 412947379,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=412947379",
+        "ncmArtistId": 33614971,
+        "ncmArtistName": "Black Paster / Fokus Far",
+        "ncmName": "Crisis Time",
+        "ncmPicUrl": "https://p4.music.126.net/JvyItDQBqw9wH8cwyR4a7Q==/109951174378874149.jpg",
+        "ncmCompany": "Melodic Bassment Records",
+        "publishTime": 1796313600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=412947379"
+      }
+    },
+    {
+      "id": "ncm_412956380",
+      "name": "The Shadow",
+      "artists": [
+        {
+          "name": "TEMNOTE"
+        },
+        {
+          "name": "DnB Doctor"
+        }
+      ],
+      "artistName": "TEMNOTE / DnB Doctor",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "DnB Doctor.",
+      "matchedLabel": "DnB Doctor.",
+      "category": "dnb",
+      "picUrl": "https://p4.music.126.net/ytIMmN4XRpPIk2JZ_SGkoQ==/109951174379056411.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/The%20Shadow%20TEMNOTE"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/ytIMmN4XRpPIk2JZ_SGkoQ==/109951174379056411.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 412956380,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=412956380",
+        "ncmArtistId": 58582701,
+        "ncmArtistName": "TEMNOTE / DnB Doctor",
+        "ncmName": "The Shadow",
+        "ncmPicUrl": "https://p4.music.126.net/ytIMmN4XRpPIk2JZ_SGkoQ==/109951174379056411.jpg",
+        "ncmCompany": "DnB Doctor.",
+        "publishTime": 1796313600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=412956380"
+      }
+    },
+    {
+      "id": "ncm_413000720",
+      "name": "Sky Bird",
+      "artists": [
+        {
+          "name": "Genix"
+        }
+      ],
+      "artistName": "Genix",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Anjunabeats",
+      "matchedLabel": "Anjunabeats",
+      "category": "house-trance",
+      "picUrl": "https://p1.music.126.net/w2CjrILeYa3HvraEUYWwpw==/109951174379819406.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Sky%20Bird%20Genix"
+      },
+      "images": [
+        {
+          "url": "https://p1.music.126.net/w2CjrILeYa3HvraEUYWwpw==/109951174379819406.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 413000720,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=413000720",
+        "ncmArtistId": 142027,
+        "ncmArtistName": "Genix",
+        "ncmName": "Sky Bird",
+        "ncmPicUrl": "https://p1.music.126.net/w2CjrILeYa3HvraEUYWwpw==/109951174379819406.jpg",
+        "ncmCompany": "Anjunabeats",
+        "publishTime": 1796313600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=413000720"
+      }
+    },
+    {
+      "id": "ncm_413039084",
+      "name": "No Love Lost",
+      "artists": [
+        {
+          "name": "ARMNHMR"
+        },
+        {
+          "name": "Saint Monet"
+        }
+      ],
+      "artistName": "ARMNHMR / Saint Monet",
+      "release_date": "2026-12-04",
+      "publishTime": 1796313600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Lost In Dreams",
+      "matchedLabel": "Lost In Dreams Records",
+      "category": "melodic-bass",
+      "picUrl": "https://p3.music.126.net/HWXwRvHraO0eiwExjQfnXQ==/109951174380555238.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/No%20Love%20Lost%20ARMNHMR"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/HWXwRvHraO0eiwExjQfnXQ==/109951174380555238.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 413039084,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=413039084",
+        "ncmArtistId": 1132078,
+        "ncmArtistName": "ARMNHMR / Saint Monet",
+        "ncmName": "No Love Lost",
+        "ncmPicUrl": "https://p3.music.126.net/HWXwRvHraO0eiwExjQfnXQ==/109951174380555238.jpg",
+        "ncmCompany": "Lost In Dreams",
+        "publishTime": 1796313600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=413039084"
+      }
+    }
+  ]
+}

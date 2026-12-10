@@ -219,6 +219,8 @@
     qrDialog: document.getElementById('qrDialog'),
     qrImg: document.getElementById('qrImg'),
     qrStatus: document.getElementById('qrStatus'),
+    btnVerifyNcmCookie: document.getElementById('btnVerifyNcmCookie'),
+    ncmLoginStatus: document.getElementById('ncmLoginStatus'),
     scanBackendBase: document.getElementById('scanBackendBase'),
     corsProxyBase: document.getElementById('corsProxyBase'),
     apiBase: document.getElementById('apiBase'),
@@ -1663,7 +1665,7 @@
       const keyData = await fetchJSON(new URL(`/login/qr/key?timestamp=${ts}`, apiBaseUrl), undefined, { throttle: false });
       const key = keyData?.data?.unikey;
       if(!key) throw new Error('未获取到二维码 key');
-      const createData = await fetchJSON(new URL(`/login/qr/create?key=${encodeURIComponent(key)}&qrimg=1&timestamp=${Date.now()}`, apiBaseUrl), undefined, { throttle: false });
+      const createData = await fetchJSON(new URL(`/login/qr/create?key=${encodeURIComponent(key)}&qrimg=1&platform=web&timestamp=${Date.now()}`, apiBaseUrl), undefined, { throttle: false });
       const img = createData?.data?.qrimg;
       if(!img) throw new Error('未获取到二维码图片');
       els.qrImg.src = img;
@@ -1674,13 +1676,17 @@
       const timer = setInterval(async () => {
         if(stopped) return;
         try{
-          const checkUrl = new URL(`/login/qr/check?key=${encodeURIComponent(key)}&timestamp=${Date.now()}`, apiBaseUrl);
-          const res = await fetchJSON(checkUrl, undefined, { acceptCodes: [800, 801, 802, 803], throttle: false });
-          const code = res?.code;
+          const checkUrl = new URL(`/login/qr/check?key=${encodeURIComponent(key)}&noCookie=true&timestamp=${Date.now()}`, apiBaseUrl);
+          const res = await fetchJSON(checkUrl, undefined, { acceptCodes: [800, 801, 802, 803, -462, 8821], throttle: false });
+          const code = Number(res?.code || 0);
           if(code === 801){
             els.qrStatus.textContent = '等待扫码…';
           }else if(code === 802){
             els.qrStatus.textContent = '已扫码，等待确认…';
+          }else if(code === -462 || code === 8821){
+            els.qrStatus.textContent = `网易云触发扫码风控（code=${code}），请点击“打开网易云网页”登录后，复制 Cookie 粘贴到设置并点“验证登录状态”。`;
+            if(els.ncmLoginStatus) els.ncmLoginStatus.textContent = `⚠️ 扫码触发网易云风控（code=${code}），建议粘贴网页 Cookie 后点击“验证登录状态”。`;
+            stopped = true; clearInterval(timer);
           }else if(code === 800){
             els.qrStatus.textContent = '二维码已过期，请重新生成';
             stopped = true; clearInterval(timer);
@@ -1693,12 +1699,15 @@
                 s = await refreshNcmCookie(s);
                 bindSettingsUI(s);
                 const probe = await probeNcmAuth(s);
-                els.qrStatus.textContent = probe?.cookie?.hasCsrf
-                  ? '登录成功，Cookie 已补全写入设置'
-                  : '登录成功，Cookie 已写入设置，但仍缺少 __csrf';
+                const okMsg = probe?.cookie?.hasCsrf
+                  ? '✅ 登录成功，Cookie 已补全写入设置'
+                  : '登录成功，Cookie 已写入设置（缺少 __csrf）';
+                els.qrStatus.textContent = okMsg;
+                if(els.ncmLoginStatus) els.ncmLoginStatus.textContent = okMsg;
               }catch{
                 bindSettingsUI(s);
-                els.qrStatus.textContent = '登录成功，Cookie 已写入设置';
+                els.qrStatus.textContent = '✅ 登录成功，Cookie 已写入设置';
+                if(els.ncmLoginStatus) els.ncmLoginStatus.textContent = '✅ 登录成功，Cookie 已写入设置';
               }
             }else{
               els.qrStatus.textContent = '登录成功，但未返回 Cookie；可关闭后尝试刷新或手动粘贴';
@@ -1717,6 +1726,44 @@
     }catch(err){
       console.error(err);
       els.qrStatus.textContent = '生成或轮询失败：' + (err?.message || err);
+    }
+  });
+
+  // 验证当前 API + Cookie 登录状态
+  els.btnVerifyNcmCookie?.addEventListener('click', async () => {
+    const base = (els.apiBase?.value?.trim() || loadSettings().apiBase || '').trim();
+    const rawCookie = (els.cookie?.value?.trim() || '').trim();
+    if (!base) {
+      if (els.ncmLoginStatus) els.ncmLoginStatus.textContent = '❌ 请先填写 API 基地址（如 http://127.0.0.1:3000）';
+      return;
+    }
+    if (!rawCookie) {
+      if (els.ncmLoginStatus) els.ncmLoginStatus.textContent = '❌ Cookie 为空，请扫码登录或从网页复制 MUSIC_U 粘贴';
+      return;
+    }
+    if (els.ncmLoginStatus) els.ncmLoginStatus.textContent = '正在验证登录态…';
+    try {
+      const s = writeSettingsObject({ apiBase: base, cookie: normalizeNcmCookie(rawCookie) });
+      let uid = 0;
+      let nickname = '';
+      try {
+        const probe = await probeNcmAuth(s);
+        uid = extractAuthProbeUid(probe);
+        nickname = String(probe?.probe?.loginStatus?.nickname || probe?.probe?.userAccount?.nickname || '');
+      } catch {}
+      if (!uid) {
+        const statusRes = await fetchJSON(new URL('/login/status', s.apiBase).toString(), getApiHeaders(s), getApiFetchOpts(s, { throttle: false }));
+        const prof = statusRes?.data?.profile || statusRes?.profile || {};
+        uid = Number(prof?.userId || statusRes?.data?.account?.id || 0);
+        nickname = String(prof?.nickname || '');
+      }
+      if (uid) {
+        if (els.ncmLoginStatus) els.ncmLoginStatus.textContent = `✅ 已登录：${nickname || '网易云用户'} (UID ${uid})`;
+      } else {
+        if (els.ncmLoginStatus) els.ncmLoginStatus.textContent = '⚠️ Cookie 已保存但未识别到有效登录账号（请检查 MUSIC_U 是否过期）';
+      }
+    } catch (e) {
+      if (els.ncmLoginStatus) els.ncmLoginStatus.textContent = `❌ 验证失败：${e?.message || e}`;
     }
   });
 

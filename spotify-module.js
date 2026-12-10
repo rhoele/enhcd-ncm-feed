@@ -33,6 +33,7 @@
   let spNcmMatchedCount = 0;
   let spScanStartedAt = 0;
   let spStaticActiveDay = '';
+  let spAutoPublishPending = false;
 
   function getEl(id) { return document.getElementById(id); }
 
@@ -220,6 +221,7 @@
     spResults = [];
     spRenderedIds.clear();
     spNcmMatchedCount = 0;
+    spAutoPublishPending = Boolean(getEl('spAutoPublishCloud')?.checked);
     if (getEl('btnSpBatchExport')) getEl('btnSpBatchExport').disabled = true;
     if (getEl('btnSpExportSnapshot')) getEl('btnSpExportSnapshot').disabled = true;
     renderFilteredSpotifyResults();
@@ -878,6 +880,9 @@
 
     if (spPendingNcmQueue.length) {
       spNcmMatchTimer = setTimeout(flushNeteaseMatchQueue, 150);
+    } else if (!spIsSearching && spAutoPublishPending && spResults.length > 0 && !isPublicReadOnly()) {
+      spAutoPublishPending = false;
+      window.publishSpotifySnapshot();
     }
   }
 
@@ -1053,6 +1058,7 @@
     spResults = [];
     spRenderedIds.clear();
     spNcmMatchedCount = 0;
+    spAutoPublishPending = Boolean(getEl('spAutoPublishCloud')?.checked);
 
     if (getEl('btnSpBatchStart')) getEl('btnSpBatchStart').disabled = true;
     if (getEl('btnSpBatchStop')) getEl('btnSpBatchStop').disabled = false;
@@ -1183,11 +1189,18 @@
     if (!fatalError) {
       const elapsedStr = formatElapsed(Date.now() - spScanStartedAt);
       logStatus(`✅ 扫描完成（耗时 ${elapsedStr}）：扫描 ${processed}/${total} 厂牌（缓存 ${cacheHits}），发现 ${spResults.length} 张发行，正在后台补全网易云匹配 (${spResults.filter(x => x.ncmMatch?.matched).length}/${spResults.length})。`);
+      if (spAutoPublishPending && spResults.length > 0 && !spPendingNcmQueue.length && !isPublicReadOnly()) {
+        spAutoPublishPending = false;
+        window.publishSpotifySnapshot();
+      }
+    } else {
+      spAutoPublishPending = false;
     }
   };
 
   window.stopSpBatchSearch = function () {
     spIsSearching = false;
+    spAutoPublishPending = false;
     window.__stopSpotifyAppScan = true;
     logStatus('正在停止扫描并保存缓存...');
   };
@@ -1283,9 +1296,31 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
+  window.copySpotifyCloudSecrets = async function () {
+    if (isPublicReadOnly()) return;
+    const s = getSettingsObj();
+    const cid = String(getEl('spClientId')?.value || STORE.getItem('spotify_token_client_id') || s.spClientId || '').trim();
+    const rtok = String(STORE.getItem('spotify_refresh_token') || '').trim();
+    const lines = [
+      `SPOTIFY_CLIENT_ID=${cid || '(请先在本页填写或完成一次 Spotify 登录)'}`,
+      `SPOTIFY_REFRESH_TOKEN=${rtok || '(请先用 PKCE 模式登录 Spotify 一次以自动生成 Refresh Token)'}`
+    ];
+    const text = lines.join('\n');
+    try {
+      await navigator.clipboard.writeText(text);
+      logStatus(rtok ? '✅ 已复制 SPOTIFY_CLIENT_ID 与 SPOTIFY_REFRESH_TOKEN，可粘贴到 GitHub 仓库 Settings -> Secrets and variables -> Actions。' : '⚠️ 已复制 Client ID 模板（尚未检测到 Refresh Token，请先登录 Spotify 一次）。');
+    } catch {
+      logStatus(`GitHub Actions Secrets 参考：\n${text}`);
+    }
+  };
+
+  window.reloadCloudSpotifySnapshot = async function () {
+    await loadCloudSpotifySnapshot();
+  };
+
   async function loadCloudSpotifySnapshot(preferredDay) {
     try {
-      const idxRes = await fetch('data/mobile/spotify/index.json', { cache: 'no-store' });
+      const idxRes = await fetch(`data/mobile/spotify/index.json?_t=${Date.now()}`, { cache: 'no-store' });
       if (!idxRes.ok) {
         spHeatmapVisible = true;
         renderHeatmapDrawer();
@@ -1313,7 +1348,7 @@
       const loaded = [];
       const seen = new Set();
       for (const d of wanted) {
-        const res = await fetch(`data/mobile/spotify/${d}.json`, { cache: 'no-store' }).catch(() => null);
+        const res = await fetch(`data/mobile/spotify/${d}.json?_t=${Date.now()}`, { cache: 'no-store' }).catch(() => null);
         if (!res || !res.ok) continue;
         const payload = await res.json().catch(() => null);
         const items = Array.isArray(payload) ? payload : (Array.isArray(payload?.items) ? payload.items : []);
@@ -1327,6 +1362,10 @@
 
       spResults = loaded;
       spRenderedIds = new Set(loaded.map(x => x.id).filter(Boolean));
+      if (loaded.length > 0 && spHeatmapVisible) {
+        spHeatmapVisible = false;
+        renderHeatmapDrawer();
+      }
       renderFilteredSpotifyResults();
       updateSpStats();
       const stamp = idx?.updated_at ? new Date(idx.updated_at).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' }) : '';
@@ -1435,6 +1474,13 @@
           });
         }
       });
+      const tabSp = getEl('tabSpotify');
+      if (tabSp && !tabSp.__spTabReloadBound) {
+        tabSp.__spTabReloadBound = true;
+        tabSp.addEventListener('click', () => {
+          if (!spResults.length) loadCloudSpotifySnapshot();
+        });
+      }
     }
   }
 

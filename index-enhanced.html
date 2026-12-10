@@ -9,8 +9,8 @@
   <!-- 界面字体 Allo（SIL OFL 1.1，可商用）。它没有中文字形，中文会自动回退到系统字体。 -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/allo-font@1.1.0/allo.css" />
-  <link rel="stylesheet" href="styles.css?v=20261210-sp4" />
-  <link rel="stylesheet" href="mobile-ui.css?v=20261210-sp4">
+  <link rel="stylesheet" href="styles.css?v=20261210-sp5" />
+  <link rel="stylesheet" href="mobile-ui.css?v=20261210-sp5">
 </head>
 <body>
   <header class="topbar">
@@ -108,7 +108,10 @@
             <button id="btnSpProbe" class="btn sm sp-local-only" onclick="window.probeSpotifyConnection(); return false;">单厂牌探测</button>
             <button id="btnSpBatchStop" class="btn sm sp-local-only" onclick="window.stopSpBatchSearch(); return false;" disabled>停止</button>
             <button id="btnSpBatchExport" class="btn sm" onclick="window.exportSpBatchResults(); return false;" disabled>导出 CSV</button>
-            <button id="btnSpExportSnapshot" class="btn sm sp-local-only" onclick="window.publishSpotifySnapshot(); return false;" disabled>导出到云端快照</button>
+            <button id="btnSpExportSnapshot" type="button" class="btn sm sp-local-only" onclick="window.publishSpotifySnapshot(); return false;" disabled>导出到云端快照</button>
+            <label class="sp-field sp-local-only"><input type="checkbox" id="spAutoPublishCloud" checked /> 扫完自动推送云端</label>
+            <button id="btnSpReloadCloud" type="button" class="btn sm" onclick="window.reloadCloudSpotifySnapshot(); return false;">刷新云端快照</button>
+            <button id="btnSpCopySecrets" type="button" class="btn sm sp-local-only" onclick="window.copySpotifyCloudSecrets(); return false;">复制云端 Secrets</button>
             <button id="btnSpHeatmap" class="btn sm" onclick="window.toggleSpHeatmap(); return false;">星期热力规律</button>
             <button id="btnSpClearCache" class="btn sm sp-local-only" onclick="window.clearSpScanCache(); return false;">清空缓存</button>
             <button id="btnSpMock" class="btn sm sp-local-only" onclick="window.showSpMockCard(); return false;">测试卡片</button>
@@ -187,7 +190,7 @@
       </label>
       <div class="inline-actions">
         <button id="qrLogin" type="button" class="btn">扫码登录（推荐）</button>
-        <a id="openWeb" class="btn" href="#" onclick="return false;">打开网易云网页</a>
+        <a id="openWeb" class="btn" href="#" onclick="return false;">打开网易云网页</a> <button id="btnVerifyNcmCookie" type="button" class="btn">验证登录状态</button> <small id="ncmLoginStatus" class="hint"></small>
       </div>
       <label>
         手动艺人ID列表（可选，逗号分隔；如无需登录可用此方式）
@@ -419,7 +422,7 @@
 
   <script>window.__ENHANCED_MODE__ = true;</script>
   <script src="seed-settings.js"></script>
-  <script src="app.js?v=20261210-sp4"></script>
+  <script src="app.js?v=20261210-sp5"></script>
   <script>
   (function(){
     try {
@@ -632,8 +635,8 @@
     } catch(e){}
   })();
   </script>
-<script src="spotify-labels-catalog.js?v=20261210-sp4"></script>
-  <script src="spotify-module.js?v=20261210-sp4"></script>
+<script src="spotify-labels-catalog.js?v=20261210-sp5"></script>
+  <script src="spotify-module.js?v=20261210-sp5"></script>
 </body>
 <style>
 /* 简易进度条样式（仅增强版使用） */

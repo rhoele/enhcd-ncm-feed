@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-07",
+  "timezone": "Asia/Shanghai",
+  "updated_at": "2026-12-10T15:44:42.549Z",
+  "count": 2,
+  "items": [
+    {
+      "id": "ncm_408389350",
+      "name": "Fragments",
+      "artists": [
+        {
+          "name": "Bli5s"
+        }
+      ],
+      "artistName": "Bli5s",
+      "release_date": "2026-12-07",
+      "publishTime": 1796572800000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "spiration music",
+      "matchedLabel": "Spiration Music",
+      "category": "melodic-bass",
+      "picUrl": "https://p4.music.126.net/0fy2YAm8482uuH3m0ccgIA==/109951174240316462.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Fragments%20Bli5s"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/0fy2YAm8482uuH3m0ccgIA==/109951174240316462.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 408389350,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=408389350",
+        "ncmArtistId": 55786136,
+        "ncmArtistName": "Bli5s",
+        "ncmName": "Fragments",
+        "ncmPicUrl": "https://p4.music.126.net/0fy2YAm8482uuH3m0ccgIA==/109951174240316462.jpg",
+        "ncmCompany": "spiration music",
+        "publishTime": 1796572800000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=408389350"
+      }
+    },
+    {
+      "id": "ncm_412255988",
+      "name": "Techno Y Yo (Nightcore)",
+      "artists": [
+        {
+          "name": "Nightcore"
+        },
+        {
+          "name": "Nightcore To The Moon"
+        },
+        {
+          "name": "That Damn Techno"
+        }
+      ],
+      "artistName": "Nightcore / Nightcore To The Moon / That Damn Techno",
+      "release_date": "2026-12-07",
+      "publishTime": 1796572800000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Jupita & Nightcore",
+      "matchedLabel": "Jupita",
+      "category": "melodic-bass",
+      "picUrl": "https://p3.music.126.net/WhHH2Qm3Ujk3s35ZdziGFw==/109951174352455301.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Techno%20Y%20Yo%20(Nightcore)%20Nightcore"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/WhHH2Qm3Ujk3s35ZdziGFw==/109951174352455301.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 412255988,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=412255988",
+        "ncmArtistId": 1018108,
+        "ncmArtistName": "Nightcore / Nightcore To The Moon / That Damn Techno",
+        "ncmName": "Techno Y Yo (Nightcore)",
+        "ncmPicUrl": "https://p3.music.126.net/WhHH2Qm3Ujk3s35ZdziGFw==/109951174352455301.jpg",
+        "ncmCompany": "Jupita & Nightcore",
+        "publishTime": 1796572800000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=412255988"
+      }
+    }
+  ]
+}

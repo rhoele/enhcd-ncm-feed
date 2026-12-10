@@ -1,0 +1,292 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-09",
+  "timezone": "Asia/Shanghai",
+  "updated_at": "2026-12-10T15:44:42.546Z",
+  "count": 6,
+  "items": [
+    {
+      "id": "ncm_411357529",
+      "name": "ENPTY WORLD",
+      "artists": [
+        {
+          "name": "$"
+        }
+      ],
+      "artistName": "$",
+      "release_date": "2026-12-09",
+      "publishTime": 1796745600000,
+      "album_type": "扫描合辑",
+      "total_tracks": 1,
+      "label": "$",
+      "matchedLabel": "Ufality",
+      "category": "melodic-bass",
+      "picUrl": "https://p4.music.126.net/OGaJ5qc8DhkYJHIqwd1qUg==/109951174328276765.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/ENPTY%20WORLD%20%24"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/OGaJ5qc8DhkYJHIqwd1qUg==/109951174328276765.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 411357529,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=411357529",
+        "ncmArtistId": 159692,
+        "ncmArtistName": "$",
+        "ncmName": "ENPTY WORLD",
+        "ncmPicUrl": "https://p4.music.126.net/OGaJ5qc8DhkYJHIqwd1qUg==/109951174328276765.jpg",
+        "ncmCompany": "$",
+        "publishTime": 1796745600000,
+        "tracks": [
+          {
+            "id": 3464326003,
+            "name": "魔の音 (feat. 初音ミク)",
+            "artists": "$ / 初音ミク",
+            "link": "https://music.163.com/#/song?id=3464326003"
+          }
+        ],
+        "trackCount": 1,
+        "searchFallbackLink": "https://music.163.com/#/album?id=411357529"
+      }
+    },
+    {
+      "id": "ncm_411750461",
+      "name": "Future Sound EP Vol. 30",
+      "artists": [
+        {
+          "name": "Dan Thompson"
+        },
+        {
+          "name": "Daniele Filaretti"
+        },
+        {
+          "name": "Future Sound of Egypt"
+        }
+      ],
+      "artistName": "Dan Thompson / Daniele Filaretti / Future Sound of Egypt",
+      "release_date": "2026-12-09",
+      "publishTime": 1796745600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "FSOE",
+      "matchedLabel": "FSOE",
+      "category": "house-trance",
+      "picUrl": "https://p4.music.126.net/ohcqo0ygNaJXNDRYsgoMrw==/109951174340100570.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Future%20Sound%20EP%20Vol.%2030%20Dan%20Thompson"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/ohcqo0ygNaJXNDRYsgoMrw==/109951174340100570.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 411750461,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=411750461",
+        "ncmArtistId": 969027,
+        "ncmArtistName": "Dan Thompson / Daniele Filaretti / Future Sound of Egypt",
+        "ncmName": "Future Sound EP Vol. 30",
+        "ncmPicUrl": "https://p4.music.126.net/ohcqo0ygNaJXNDRYsgoMrw==/109951174340100570.jpg",
+        "ncmCompany": "FSOE",
+        "publishTime": 1796745600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=411750461"
+      }
+    },
+    {
+      "id": "ncm_412091413",
+      "name": "wounds",
+      "artists": [
+        {
+          "name": "Underbelly"
+        }
+      ],
+      "artistName": "Underbelly",
+      "release_date": "2026-12-09",
+      "publishTime": 1796745600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Monstercat",
+      "matchedLabel": "Monstercat",
+      "category": "house-trance",
+      "picUrl": "https://p4.music.126.net/MRS38bgi573WyroUs_TVbg==/109951174349036850.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/wounds%20Underbelly"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/MRS38bgi573WyroUs_TVbg==/109951174349036850.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 412091413,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=412091413",
+        "ncmArtistId": 792638,
+        "ncmArtistName": "Underbelly",
+        "ncmName": "wounds",
+        "ncmPicUrl": "https://p4.music.126.net/MRS38bgi573WyroUs_TVbg==/109951174349036850.jpg",
+        "ncmCompany": "Monstercat",
+        "publishTime": 1796745600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=412091413"
+      }
+    },
+    {
+      "id": "ncm_412955903",
+      "name": "FSOE 992 - Future Sound Of Egypt Episode 992",
+      "artists": [
+        {
+          "name": "Aly & Fila"
+        },
+        {
+          "name": "Aly & Fila FSOE Radio"
+        },
+        {
+          "name": "Future Sound of Egypt"
+        }
+      ],
+      "artistName": "Aly & Fila / Aly & Fila FSOE Radio / Future Sound of Egypt",
+      "release_date": "2026-12-09",
+      "publishTime": 1796745600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "FSOE",
+      "matchedLabel": "FSOE",
+      "category": "house-trance",
+      "picUrl": "https://p4.music.126.net/NIQZzMVI3x6c4BM_xCEEdA==/109951174379082336.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/FSOE%20992%20-%20Future%20Sound%20Of%20Egypt%20Episode%20992%20Aly%20%26%20Fila"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/NIQZzMVI3x6c4BM_xCEEdA==/109951174379082336.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 412955903,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=412955903",
+        "ncmArtistId": 86717,
+        "ncmArtistName": "Aly & Fila / Aly & Fila FSOE Radio / Future Sound of Egypt",
+        "ncmName": "FSOE 992 - Future Sound Of Egypt Episode 992",
+        "ncmPicUrl": "https://p4.music.126.net/NIQZzMVI3x6c4BM_xCEEdA==/109951174379082336.jpg",
+        "ncmCompany": "FSOE",
+        "publishTime": 1796745600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=412955903"
+      }
+    },
+    {
+      "id": "ncm_413041424",
+      "name": "叶有灯",
+      "artists": [
+        {
+          "name": "MyGO!!!!!"
+        }
+      ],
+      "artistName": "MyGO!!!!!",
+      "release_date": "2026-12-09",
+      "publishTime": 1796745600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "ブシロードミュージック",
+      "matchedLabel": "Ufality",
+      "category": "melodic-bass",
+      "picUrl": "https://p3.music.126.net/-zU17aKiw0h0H13N5Fz25g==/109951174380583281.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/%E5%8F%B6%E6%9C%89%E7%81%AF%20MyGO!!!!!"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/-zU17aKiw0h0H13N5Fz25g==/109951174380583281.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 413041424,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=413041424",
+        "ncmArtistId": 54743836,
+        "ncmArtistName": "MyGO!!!!!",
+        "ncmName": "叶有灯",
+        "ncmPicUrl": "https://p3.music.126.net/-zU17aKiw0h0H13N5Fz25g==/109951174380583281.jpg",
+        "ncmCompany": "ブシロードミュージック",
+        "publishTime": 1796745600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=413041424"
+      }
+    },
+    {
+      "id": "ncm_414748002",
+      "name": "LIGHT NEW FIRES 006: KAIZEN",
+      "artists": [
+        {
+          "name": "Light New Fires"
+        }
+      ],
+      "artistName": "Light New Fires",
+      "release_date": "2026-12-09",
+      "publishTime": 1796745600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Light New Fires",
+      "matchedLabel": "Light New Fires",
+      "category": "indie-electronic",
+      "picUrl": "https://p3.music.126.net/RmRnvePLt2pMRAEasKUn0Q==/109951174432032174.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/LIGHT%20NEW%20FIRES%20006%3A%20KAIZEN%20Light%20New%20Fires"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/RmRnvePLt2pMRAEasKUn0Q==/109951174432032174.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 414748002,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=414748002",
+        "ncmArtistId": 97429678,
+        "ncmArtistName": "Light New Fires",
+        "ncmName": "LIGHT NEW FIRES 006: KAIZEN",
+        "ncmPicUrl": "https://p3.music.126.net/RmRnvePLt2pMRAEasKUn0Q==/109951174432032174.jpg",
+        "ncmCompany": "Light New Fires",
+        "publishTime": 1796745600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=414748002"
+      }
+    }
+  ]
+}

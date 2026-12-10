@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-08",
+  "timezone": "Asia/Shanghai",
+  "updated_at": "2026-12-10T15:44:42.548Z",
+  "count": 5,
+  "items": [
+    {
+      "id": "ncm_409759357",
+      "name": "wasting days",
+      "artists": [
+        {
+          "name": "c8o"
+        }
+      ],
+      "artistName": "c8o",
+      "release_date": "2026-12-08",
+      "publishTime": 1796659200000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "NCS",
+      "matchedLabel": "NCS",
+      "category": "house-trance",
+      "picUrl": "https://p3.music.126.net/1O9TDed_2ixawhdqUKqTRw==/109951174295733866.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/wasting%20days%20c8o"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/1O9TDed_2ixawhdqUKqTRw==/109951174295733866.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 409759357,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=409759357",
+        "ncmArtistId": 56815283,
+        "ncmArtistName": "c8o",
+        "ncmName": "wasting days",
+        "ncmPicUrl": "https://p3.music.126.net/1O9TDed_2ixawhdqUKqTRw==/109951174295733866.jpg",
+        "ncmCompany": "NCS",
+        "publishTime": 1796659200000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=409759357"
+      }
+    },
+    {
+      "id": "ncm_410763173",
+      "name": "Fluid Forms",
+      "artists": [
+        {
+          "name": "ATTLAS"
+        },
+        {
+          "name": "Mango"
+        }
+      ],
+      "artistName": "ATTLAS / Mango",
+      "release_date": "2026-12-08",
+      "publishTime": 1796659200000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Monstercat",
+      "matchedLabel": "Monstercat",
+      "category": "house-trance",
+      "picUrl": "https://p4.music.126.net/TMJlY7PQSPJ9BQY9L5mGYw==/109951174310089449.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Fluid%20Forms%20ATTLAS"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/TMJlY7PQSPJ9BQY9L5mGYw==/109951174310089449.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 410763173,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=410763173",
+        "ncmArtistId": 861423,
+        "ncmArtistName": "ATTLAS / Mango",
+        "ncmName": "Fluid Forms",
+        "ncmPicUrl": "https://p4.music.126.net/TMJlY7PQSPJ9BQY9L5mGYw==/109951174310089449.jpg",
+        "ncmCompany": "Monstercat",
+        "publishTime": 1796659200000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=410763173"
+      }
+    },
+    {
+      "id": "ncm_411530202",
+      "name": "Don't Belong",
+      "artists": [
+        {
+          "name": "BassWare"
+        },
+        {
+          "name": "DnB Doctor"
+        }
+      ],
+      "artistName": "BassWare / DnB Doctor",
+      "release_date": "2026-12-08",
+      "publishTime": 1796659200000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "DnB Doctor.",
+      "matchedLabel": "DnB Doctor.",
+      "category": "dnb",
+      "picUrl": "https://p4.music.126.net/8K8CPOJv0kc3SZCeru-69A==/109951174334786163.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Don't%20Belong%20BassWare"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/8K8CPOJv0kc3SZCeru-69A==/109951174334786163.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 411530202,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=411530202",
+        "ncmArtistId": 58582701,
+        "ncmArtistName": "BassWare / DnB Doctor",
+        "ncmName": "Don't Belong",
+        "ncmPicUrl": "https://p4.music.126.net/8K8CPOJv0kc3SZCeru-69A==/109951174334786163.jpg",
+        "ncmCompany": "DnB Doctor.",
+        "publishTime": 1796659200000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=411530202"
+      }
+    },
+    {
+      "id": "ncm_413339682",
+      "name": "feelingfades",
+      "artists": [
+        {
+          "name": "Warung"
+        }
+      ],
+      "artistName": "Warung",
+      "release_date": "2026-12-08",
+      "publishTime": 1796659200000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Isekai / broke",
+      "matchedLabel": "broke",
+      "category": "dubstep-bass",
+      "picUrl": "https://p4.music.126.net/KML4OQxpMS-gXy8N8zAGaQ==/109951174387643973.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/feelingfades%20Warung"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/KML4OQxpMS-gXy8N8zAGaQ==/109951174387643973.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 413339682,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=413339682",
+        "ncmArtistId": 14385273,
+        "ncmArtistName": "Warung",
+        "ncmName": "feelingfades",
+        "ncmPicUrl": "https://p4.music.126.net/KML4OQxpMS-gXy8N8zAGaQ==/109951174387643973.jpg",
+        "ncmCompany": "Isekai / broke",
+        "publishTime": 1796659200000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=413339682"
+      }
+    },
+    {
+      "id": "ncm_413899457",
+      "name": "Friendly Fire (Ezequiel Arias Remix)",
+      "artists": [
+        {
+          "name": "kiskadee"
+        },
+        {
+          "name": "Jody Wisternoff"
+        },
+        {
+          "name": "James Grant"
+        },
+        {
+          "name": "Ren Ocean"
+        },
+        {
+          "name": "Ezequiel Arias"
+        }
+      ],
+      "artistName": "kiskadee / Jody Wisternoff / James Grant / Ren Ocean / Ezequiel Arias",
+      "release_date": "2026-12-08",
+      "publishTime": 1796659200000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Anjunadeep",
+      "matchedLabel": "Anjunadeep",
+      "category": "house-trance",
+      "picUrl": "https://p4.music.126.net/ndUEsChuQEeP7mAERKdUHw==/109951174404282607.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Friendly%20Fire%20(Ezequiel%20Arias%20Remix)%20kiskadee"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/ndUEsChuQEeP7mAERKdUHw==/109951174404282607.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 413899457,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=413899457",
+        "ncmArtistId": 62209,
+        "ncmArtistName": "kiskadee / Jody Wisternoff / James Grant / Ren Ocean / Ezequiel Arias",
+        "ncmName": "Friendly Fire (Ezequiel Arias Remix)",
+        "ncmPicUrl": "https://p4.music.126.net/ndUEsChuQEeP7mAERKdUHw==/109951174404282607.jpg",
+        "ncmCompany": "Anjunadeep",
+        "publishTime": 1796659200000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=413899457"
+      }
+    }
+  ]
+}

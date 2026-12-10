@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-05",
+  "timezone": "Asia/Shanghai",
+  "updated_at": "2026-12-10T15:44:42.554Z",
+  "count": 1,
+  "items": [
+    {
+      "id": "ncm_413616032",
+      "name": "What If I Told You (Christmas Version)",
+      "artists": [
+        {
+          "name": "Armin van Buuren"
+        },
+        {
+          "name": "Douwe Bob"
+        }
+      ],
+      "artistName": "Armin van Buuren / Douwe Bob",
+      "release_date": "2026-12-05",
+      "publishTime": 1796400000000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Armada Music",
+      "matchedLabel": "Armada",
+      "category": "house-trance",
+      "picUrl": "https://p4.music.126.net/6xURMkaRB9gmaiNt5s6liA==/109951174394736292.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/What%20If%20I%20Told%20You%20(Christmas%20Version)%20Armin%20van%20Buuren"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/6xURMkaRB9gmaiNt5s6liA==/109951174394736292.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 413616032,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=413616032",
+        "ncmArtistId": 27621,
+        "ncmArtistName": "Armin van Buuren / Douwe Bob",
+        "ncmName": "What If I Told You (Christmas Version)",
+        "ncmPicUrl": "https://p4.music.126.net/6xURMkaRB9gmaiNt5s6liA==/109951174394736292.jpg",
+        "ncmCompany": "Armada Music",
+        "publishTime": 1796400000000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=413616032"
+      }
+    }
+  ]
+}

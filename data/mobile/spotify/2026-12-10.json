@@ -2,8 +2,8 @@
   "schema_version": 1,
   "date": "2026-12-10",
   "timezone": "Asia/Shanghai",
-  "updated_at": "2026-12-10T15:31:58.828Z",
-  "count": 27,
+  "updated_at": "2026-12-10T15:44:42.543Z",
+  "count": 28,
   "items": [
     {
       "id": "2vFBFFwJEoIsVxGHBd3IPs",
@@ -1769,6 +1769,56 @@
         ],
         "trackCount": 1,
         "searchFallbackLink": "https://music.163.com/#/search/m/?s=SYSTEM%20CURSE%20KATTANA&type=10"
+      }
+    },
+    {
+      "id": "ncm_403796455",
+      "name": "Be With Me",
+      "artists": [
+        {
+          "name": "KRÄX"
+        },
+        {
+          "name": "NickBee"
+        },
+        {
+          "name": "Sydney Bryce"
+        }
+      ],
+      "artistName": "KRÄX / NickBee / Sydney Bryce",
+      "release_date": "2026-12-10",
+      "publishTime": 1796832000000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Flexout Audio",
+      "matchedLabel": "Flexout Audio",
+      "category": "dnb",
+      "picUrl": "https://p3.music.126.net/-1wIrISbjzoPRF83TSeGow==/109951174340695474.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Be%20With%20Me%20KR%C3%84X"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/-1wIrISbjzoPRF83TSeGow==/109951174340695474.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 403796455,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=403796455",
+        "ncmArtistId": 482844,
+        "ncmArtistName": "KRÄX / NickBee / Sydney Bryce",
+        "ncmName": "Be With Me",
+        "ncmPicUrl": "https://p3.music.126.net/-1wIrISbjzoPRF83TSeGow==/109951174340695474.jpg",
+        "ncmCompany": "Flexout Audio",
+        "publishTime": 1796832000000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=403796455"
       }
     }
   ]
