@@ -146,6 +146,8 @@ async function matchAlbumToNcm(item, apiBase, cookie) {
   const artistsArr = (item?.artists || []).map(a => a?.name).filter(Boolean);
   const leadArtist = artistsArr[0] || '';
   const searchFallbackLink = `https://music.163.com/#/search/m/?s=${encodeURIComponent(`${name} ${leadArtist}`.trim())}&type=10`;
+  const isVaLead = /^(?:various(?:\s+artists)?|群星)$/i.test(leadArtist);
+  const labelHint = String(item?.matchedLabel || item?.label || '').trim();
   const strippedName = name
     .replace(/[\(\[\{]\s*(?:feat\.?|ft\.?|with)\b[^\)\]\}]*[\)\]\}]/gi, ' ')
     .replace(/\s*[-–—]\s*(?:single|ep|album|deluxe edition|deluxe)\s*$/gi, ' ')
@@ -153,10 +155,11 @@ async function matchAlbumToNcm(item, apiBase, cookie) {
     .trim();
   const cleanTitle = catalog.normalizeMusicText(name) || name;
   const queries = Array.from(new Set([
-    `${name} ${leadArtist}`.trim(),
+    isVaLead && labelHint ? `${name} ${labelHint}`.trim() : `${name} ${leadArtist}`.trim(),
     name,
-    strippedName !== name ? `${strippedName} ${leadArtist}`.trim() : '',
-    cleanTitle !== name ? `${cleanTitle} ${leadArtist}`.trim() : ''
+    !isVaLead ? `${name} ${leadArtist}`.trim() : '',
+    strippedName !== name ? `${strippedName} ${isVaLead ? labelHint : leadArtist}`.trim() : '',
+    cleanTitle !== name ? `${cleanTitle} ${isVaLead ? labelHint : leadArtist}`.trim() : ''
   ].filter(Boolean)));
 
   let bestScore = 0;
@@ -328,7 +331,7 @@ async function main() {
   let matchedNcm = 0;
 
   if (!clientId || (!refreshToken && !clientSecret)) {
-    console.log('[Spotify-Cloud] 未配置 Spotify Secrets，启用云端 223 厂牌网易云雷达零门槛自动聚合模式。');
+    console.log(`[Spotify-Cloud] 未配置 Spotify Secrets，启用云端 ${catalog.LABEL_CATALOG.length} 厂牌网易云雷达零门槛自动聚合模式。`);
     allItems = await collectNeteaseLabelFallback(outRoot, dayKeys, heatmapStore);
     matchedNcm = allItems.length;
     console.log(`[Spotify-Cloud] NetEase label fallback collected ${allItems.length} releases across ${dayKeys.length} days.`);
@@ -366,7 +369,9 @@ async function main() {
 
         const candMap = new Map();
         const observed = [];
+        const ranQueries = [];
         async function runCloudSearchSpec(qSpec, allowDynamicPage = true) {
+          ranQueries.push(qSpec.q);
           let maxPages = qSpec.maxPages;
           for (let page = 0; page < maxPages; page++) {
             const u = `https://api.spotify.com/v1/search?q=${encodeURIComponent(qSpec.q)}&type=album&limit=10&offset=${page * 10}&market=${encodeURIComponent(market)}`;
@@ -380,8 +385,8 @@ async function main() {
                 candMap.set(it.id, { item: it, queryKind: qSpec.kind });
               }
             }
-            if (allowDynamicPage && page === 0 && items.length === 10 && maxPages < 2 && /\btag:new\b/i.test(qSpec.q)) {
-              maxPages = 2;
+            if (allowDynamicPage && items.length === 10 && page + 1 >= maxPages && maxPages < 3 && /\btag:new\b/i.test(qSpec.q)) {
+              maxPages = Math.min(3, maxPages + 1);
             }
             if (items.length < 10) break;
             await sleep(70);
@@ -392,18 +397,17 @@ async function main() {
           await runCloudSearchSpec(qSpec, true);
         }
 
-        const hasYearQueryRan = yearQ && queries.some(q => q.q.includes(yearQ));
-        if (opts.days <= 14 && yearQ && !hasYearQueryRan) {
-          const cands = Array.from(candMap.values());
-          const singleCount = cands.filter(c => String(c.item?.album_type || '').toLowerCase() === 'single').length;
-          const compOrAlbumCount = cands.filter(c => {
-            const t = String(c.item?.album_type || '').toLowerCase();
-            return t === 'album' || t === 'compilation';
-          }).length;
-          const needMissFallback = cands.length === 0 && heat.tier !== 'cold';
-          const needCompFallback = singleCount >= 2 && compOrAlbumCount === 0;
-          if (needMissFallback || needCompFallback) {
-            await runCloudSearchSpec({ q: `label:"${entry.name}"${yearQ}`, kind: 'label', maxPages: 2 }, false);
+        if (typeof catalog.buildCompilationFallbackQueries === 'function') {
+          const fallbackSpecs = catalog.buildCompilationFallbackQueries(entry, {
+            rangeDays: opts.days,
+            yearQuery: yearQ,
+            mode: opts.mode,
+            heatTier: heat.tier,
+            candidates: Array.from(candMap.values()),
+            ranQueries
+          });
+          for (const fbSpec of fallbackSpecs) {
+            await runCloudSearchSpec(fbSpec, false);
           }
         }
 
@@ -411,28 +415,42 @@ async function main() {
           catalog.recordObservedReleaseDates(heatmapStore, entry.name, observed);
         }
 
+        const isStrict = typeof catalog.isStrictLabelEntry === 'function' ? catalog.isStrictLabelEntry(entry) : false;
         for (const { item, queryKind } of candMap.values()) {
           let meta = albumMetaCache.get(item.id);
           if (meta === undefined) {
-            try {
+            const fetchMetaOnce = async () => {
               const det = await fetchSpotifyJson(`https://api.spotify.com/v1/albums/${encodeURIComponent(item.id)}?market=${encodeURIComponent(market)}`, token, 2);
-              meta = det ? { label: String(det.label || '').trim(), album_type: det.album_type || '' } : null;
+              return det ? {
+                label: String(det.label || '').trim(),
+                album_type: det.album_type || '',
+                total_tracks: Number(det.total_tracks || 0)
+              } : null;
+            };
+            try {
+              meta = await fetchMetaOnce();
+              if (!meta && isStrict && queryKind !== 'artist') {
+                await sleep(250);
+                meta = await fetchMetaOnce();
+              }
             } catch (e) {
               if (e.status === 401 || e.status === 403) throw e;
               meta = null;
             }
-            albumMetaCache.set(item.id, meta);
+            if (meta) {
+              albumMetaCache.set(item.id, meta);
+            }
           }
           const resolvedLabel = meta?.label || '';
-          if (resolvedLabel && !catalog.matchesLabelEntry(entry, resolvedLabel, queryKind)) continue;
+          if (!catalog.matchesLabelEntry(entry, resolvedLabel, queryKind)) continue;
 
           if (!discoveredById.has(item.id)) {
             discoveredById.set(item.id, {
               id: item.id,
               name: item.name,
               artists: (item.artists || []).map(a => ({ name: a.name })),
-              album_type: item.album_type || meta?.album_type || 'single',
-              total_tracks: Number(item.total_tracks || 1),
+              album_type: meta?.album_type || item.album_type || 'single',
+              total_tracks: Number(meta?.total_tracks || item.total_tracks || 1),
               release_date: item.release_date,
               release_date_precision: item.release_date_precision,
               publishTime: Date.parse(item.release_date + 'T00:00:00+08:00') || Date.now(),
@@ -494,6 +512,15 @@ async function main() {
     }
   }
 
+  const buildReleaseDedupeKey = (it) => {
+    const title = catalog.normalizeMusicText(it?.name || '');
+    const artist = catalog.normalizeMusicText(it?.artists?.[0]?.name || it?.artistName || '');
+    if (!title && !artist) return '';
+    const t = String(it?.album_type || '').toLowerCase();
+    const kindBucket = (t === 'compilation' || t === 'album' || Number(it?.total_tracks || 0) >= 4) ? 'release' : 'single';
+    return `${title}::${artist}::${kindBucket}`;
+  };
+
   const seenNcmByDay = new Map();
   const seenTitleArtistByDay = new Map();
   for (const d of dayKeys) {
@@ -502,8 +529,8 @@ async function main() {
     for (const existingItem of byDay.get(d).values()) {
       const aid = Number(existingItem?.ncmMatch?.ncmAlbumId || 0);
       if (aid > 0) ncmSet.add(aid);
-      const tKey = `${catalog.normalizeMusicText(existingItem?.name || '')}::${catalog.normalizeMusicText(existingItem?.artists?.[0]?.name || existingItem?.artistName || '')}`;
-      if (tKey !== '::') taSet.add(tKey);
+      const tKey = buildReleaseDedupeKey(existingItem);
+      if (tKey) taSet.add(tKey);
     }
     seenNcmByDay.set(d, ncmSet);
     seenTitleArtistByDay.set(d, taSet);
@@ -514,19 +541,19 @@ async function main() {
     if (!bucket) continue;
     const isFallback = it.source === 'ncm-label-radar';
     const aid = Number(it?.ncmMatch?.ncmAlbumId || 0);
-    const tKey = `${catalog.normalizeMusicText(it?.name || '')}::${catalog.normalizeMusicText(it?.artists?.[0]?.name || it?.artistName || '')}`;
+    const tKey = buildReleaseDedupeKey(it);
     if (isFallback) {
       if (bucket.has(String(it.id))) continue;
       if (aid > 0 && seenNcmByDay.get(it.release_date).has(aid)) continue;
-      if (tKey !== '::' && seenTitleArtistByDay.get(it.release_date).has(tKey)) continue;
+      if (tKey && seenTitleArtistByDay.get(it.release_date).has(tKey)) continue;
     }
     bucket.set(String(it.id), it);
     if (aid > 0) seenNcmByDay.get(it.release_date).add(aid);
-    if (tKey !== '::') seenTitleArtistByDay.get(it.release_date).add(tKey);
+    if (tKey) seenTitleArtistByDay.get(it.release_date).add(tKey);
   }
 
   for (const d of dayKeys) {
-    const list = Array.from(byDay.get(d).values()).sort((a, b) => Number(b.publishTime || 0) - Number(a.publishTime || 0));
+    const list = Array.from(byDay.get(d).values()).sort(catalog.compareReleasePriority);
     writeJsonAtomic(path.join(spDir, `${d}.json`), {
       schema_version: 1,
       date: d,

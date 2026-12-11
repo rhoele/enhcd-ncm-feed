@@ -2,9 +2,306 @@
   "schema_version": 1,
   "date": "2026-12-10",
   "timezone": "Asia/Shanghai",
-  "updated_at": "2026-12-11T08:35:58.959Z",
+  "updated_at": "2026-12-11T09:04:13.154Z",
   "count": 28,
   "items": [
+    {
+      "id": "7tVYAORvaHAASqma0m5HY1",
+      "name": "Size Up Vol.3",
+      "artists": [
+        {
+          "id": "6BZteNwG1mxgEFJvBaAGLx",
+          "name": "DnB Allstars"
+        }
+      ],
+      "artistName": "DnB Allstars",
+      "release_date": "2026-12-10",
+      "publishTime": 1796832000000,
+      "album_type": "album",
+      "total_tracks": 11,
+      "label": "DnB Allstars",
+      "matchedLabel": "DnB Allstars Records",
+      "category": "dnb",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b273314da3eba97529225b6c468d",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/7tVYAORvaHAASqma0m5HY1"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b273314da3eba97529225b6c468d",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d00001e02314da3eba97529225b6c468d",
+          "width": 300,
+          "height": 300
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d00004851314da3eba97529225b6c468d",
+          "width": 64,
+          "height": 64
+        }
+      ],
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 414236605,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=414236605",
+        "ncmArtistId": 46654431,
+        "ncmArtistName": "DnB Allstars",
+        "ncmName": "Size Up Vol.3",
+        "ncmPicUrl": "https://p3.music.126.net/uYNomJ9lYoY5fFr4-74LKQ==/109951174418702737.jpg",
+        "ncmCompany": "华纳音乐",
+        "publishTime": 1796832000000,
+        "tracks": [
+          {
+            "id": 3470395015,
+            "name": "Love 4 Me",
+            "artists": "JAMEEL",
+            "link": "https://music.163.com/#/song?id=3470395015"
+          },
+          {
+            "id": 3470393762,
+            "name": "Top Floor",
+            "artists": "Ticky",
+            "link": "https://music.163.com/#/song?id=3470393762"
+          },
+          {
+            "id": 3470395016,
+            "name": "See You Again",
+            "artists": "CRUELT",
+            "link": "https://music.163.com/#/song?id=3470395016"
+          },
+          {
+            "id": 3470395017,
+            "name": "No Face",
+            "artists": "SYLR",
+            "link": "https://music.163.com/#/song?id=3470395017"
+          },
+          {
+            "id": 3470393763,
+            "name": "Demons",
+            "artists": "Anas Sameer / USTRX / Barmuda",
+            "link": "https://music.163.com/#/song?id=3470393763"
+          },
+          {
+            "id": 3470393764,
+            "name": "Afraid To Feel",
+            "artists": "Decibel",
+            "link": "https://music.163.com/#/song?id=3470393764"
+          },
+          {
+            "id": 3470393765,
+            "name": "Bricks",
+            "artists": "Lundy / Wigman / B-Line",
+            "link": "https://music.163.com/#/song?id=3470393765"
+          },
+          {
+            "id": 3470395018,
+            "name": "Show Me",
+            "artists": "RAYCO KNOXX",
+            "link": "https://music.163.com/#/song?id=3470395018"
+          },
+          {
+            "id": 3470395019,
+            "name": "Only You",
+            "artists": "PRVAIL",
+            "link": "https://music.163.com/#/song?id=3470395019"
+          },
+          {
+            "id": 3470393766,
+            "name": "In The Sky",
+            "artists": "Marianna Ray / Tall Order (UK)",
+            "link": "https://music.163.com/#/song?id=3470393766"
+          },
+          {
+            "id": 3470395020,
+            "name": "Algoritmo",
+            "artists": "DEMIAN ANENKU",
+            "link": "https://music.163.com/#/song?id=3470395020"
+          }
+        ],
+        "trackCount": 11,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Size%20Up%20Vol.3%20DnB%20Allstars&type=10"
+      }
+    },
+    {
+      "id": "7vqY6i6Ko00LK2JRmfRrb9",
+      "name": "Blow The Roof Off EP",
+      "artists": [
+        {
+          "id": "5bdp2qyumzpzh4mJoLNilw",
+          "name": "Ego Trippin"
+        }
+      ],
+      "artistName": "Ego Trippin",
+      "release_date": "2026-12-10",
+      "publishTime": 1796832000000,
+      "album_type": "single",
+      "total_tracks": 6,
+      "label": "Low Down Deep Recordings",
+      "matchedLabel": "Low Down Deep",
+      "category": "dnb",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b2738658d1a7e29ecf234f050386",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/7vqY6i6Ko00LK2JRmfRrb9"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b2738658d1a7e29ecf234f050386",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d00001e028658d1a7e29ecf234f050386",
+          "width": 300,
+          "height": 300
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d000048518658d1a7e29ecf234f050386",
+          "width": 64,
+          "height": 64
+        }
+      ],
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 412472075,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=412472075",
+        "ncmArtistId": 652217,
+        "ncmArtistName": "Ego Trippin",
+        "ncmName": "Blow The Roof Off EP",
+        "ncmPicUrl": "https://p3.music.126.net/YUZrtsaWInFZFNZv36MF0A==/109951174360365516.jpg",
+        "ncmCompany": "Low Down Deep Recordings",
+        "publishTime": 1796832000000,
+        "tracks": [
+          {
+            "id": 3466564888,
+            "name": "Blow The Roof Off",
+            "artists": "Ego Trippin",
+            "link": "https://music.163.com/#/song?id=3466564888"
+          },
+          {
+            "id": 3466564484,
+            "name": "Push The Limits",
+            "artists": "Ego Trippin",
+            "link": "https://music.163.com/#/song?id=3466564484"
+          },
+          {
+            "id": 3466564889,
+            "name": "Dangerous",
+            "artists": "Ego Trippin",
+            "link": "https://music.163.com/#/song?id=3466564889"
+          },
+          {
+            "id": 3466564890,
+            "name": "Shaolin Temple",
+            "artists": "Ego Trippin",
+            "link": "https://music.163.com/#/song?id=3466564890"
+          },
+          {
+            "id": 3466564891,
+            "name": "Be Free",
+            "artists": "Ego Trippin",
+            "link": "https://music.163.com/#/song?id=3466564891"
+          },
+          {
+            "id": 3466564485,
+            "name": "The Drums",
+            "artists": "Ego Trippin",
+            "link": "https://music.163.com/#/song?id=3466564485"
+          }
+        ],
+        "trackCount": 6,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Blow%20The%20Roof%20Off%20EP%20Ego%20Trippin&type=10"
+      }
+    },
+    {
+      "id": "5EltOC9OiChpZGF9VOcJQm",
+      "name": "Sagittarius",
+      "artists": [
+        {
+          "id": "01iBGqeIP82ClBsWKXEW1O",
+          "name": "Natty Lou"
+        }
+      ],
+      "artistName": "Natty Lou",
+      "release_date": "2026-12-10",
+      "publishTime": 1796832000000,
+      "album_type": "single",
+      "total_tracks": 5,
+      "label": "Liquicity Records",
+      "matchedLabel": "Liquicity",
+      "category": "dnb",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b2738cb374baa1dab6dfe0970dcc",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/5EltOC9OiChpZGF9VOcJQm"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b2738cb374baa1dab6dfe0970dcc",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d00001e028cb374baa1dab6dfe0970dcc",
+          "width": 300,
+          "height": 300
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d000048518cb374baa1dab6dfe0970dcc",
+          "width": 64,
+          "height": 64
+        }
+      ],
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 410268323,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=410268323",
+        "ncmArtistId": 55363418,
+        "ncmArtistName": "Natty Lou",
+        "ncmName": "Sagittarius",
+        "ncmPicUrl": "https://p3.music.126.net/TDBf1sxFIok_j0lD-gblVQ==/109951174297527010.jpg",
+        "ncmCompany": "Liquicity Records",
+        "publishTime": 1796832000000,
+        "tracks": [
+          {
+            "id": 3462233871,
+            "name": "Back For More",
+            "artists": "Natty Lou / Paul Dowling",
+            "link": "https://music.163.com/#/song?id=3462233871"
+          },
+          {
+            "id": 3462233154,
+            "name": "The Rush",
+            "artists": "Natty Lou / Lateral / Max Cardona",
+            "link": "https://music.163.com/#/song?id=3462233154"
+          },
+          {
+            "id": 3462233155,
+            "name": "Drive By",
+            "artists": "Natty Lou / Megan Linnell",
+            "link": "https://music.163.com/#/song?id=3462233155"
+          },
+          {
+            "id": 3462233872,
+            "name": "White Lies",
+            "artists": "MXTR / Natty Lou / Lauren L'aimant",
+            "link": "https://music.163.com/#/song?id=3462233872"
+          },
+          {
+            "id": 3462233156,
+            "name": "Echo On My Heart",
+            "artists": "Natty Lou / XLVR / Josh Rubin",
+            "link": "https://music.163.com/#/song?id=3462233156"
+          }
+        ],
+        "trackCount": 5,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Sagittarius%20Natty%20Lou&type=10"
+      }
+    },
     {
       "id": "2vFBFFwJEoIsVxGHBd3IPs",
       "name": "Formula EP",
@@ -164,6 +461,143 @@
       }
     },
     {
+      "id": "7HtsTshiBconrhTZi4vt0I",
+      "name": "Euphoria",
+      "artists": [
+        {
+          "id": "5R3Hr2cnCCjt220Jmt2xLf",
+          "name": "Dillon Francis"
+        }
+      ],
+      "artistName": "Dillon Francis",
+      "release_date": "2026-12-10",
+      "publishTime": 1796832000000,
+      "album_type": "single",
+      "total_tracks": 4,
+      "label": "broke",
+      "matchedLabel": "broke",
+      "category": "dubstep-bass",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b2738a9d577706765db9ef4c81d0",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/7HtsTshiBconrhTZi4vt0I"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b2738a9d577706765db9ef4c81d0",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d00001e028a9d577706765db9ef4c81d0",
+          "width": 300,
+          "height": 300
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d000048518a9d577706765db9ef4c81d0",
+          "width": 64,
+          "height": 64
+        }
+      ],
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 406393051,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=406393051",
+        "ncmArtistId": 32514,
+        "ncmArtistName": "Dillon Francis",
+        "ncmName": "Euphoria",
+        "ncmPicUrl": "https://p3.music.126.net/OT7T03GDqiEo14JDbcskNQ==/109951174183566443.jpg",
+        "ncmCompany": "broke",
+        "publishTime": 1796832000000,
+        "tracks": [
+          {
+            "id": 3454519020,
+            "name": "Breaking My Heart",
+            "artists": "Dillon Francis",
+            "link": "https://music.163.com/#/song?id=3454519020"
+          },
+          {
+            "id": 3454518183,
+            "name": "Fall (feat. Oaks)",
+            "artists": "Dillon Francis / Oaks",
+            "link": "https://music.163.com/#/song?id=3454518183"
+          },
+          {
+            "id": 3454518185,
+            "name": "Euphoria",
+            "artists": "Dillon Francis / Bipolar Sunshine",
+            "link": "https://music.163.com/#/song?id=3454518185"
+          },
+          {
+            "id": 3454519022,
+            "name": "Cry Myself To Sleep",
+            "artists": "Dillon Francis / Lizzy Land",
+            "link": "https://music.163.com/#/song?id=3454519022"
+          }
+        ],
+        "trackCount": 4,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Euphoria%20Dillon%20Francis&type=10"
+      }
+    },
+    {
+      "id": "73kCEVjgSz2pfPxvKE28EX",
+      "name": "Dance With Me EP",
+      "artists": [
+        {
+          "id": "11CN1SJEtpbtBo7Hv0vXQW",
+          "name": "Anvo"
+        },
+        {
+          "id": "2IJBsF0PlXGMWLUokGAvRN",
+          "name": "Sinis"
+        }
+      ],
+      "artistName": "Anvo, Sinis",
+      "release_date": "2026-12-10",
+      "publishTime": 1796832000000,
+      "album_type": "single",
+      "total_tracks": 3,
+      "label": "Flexout Audio",
+      "matchedLabel": "Flexout Audio",
+      "category": "dnb",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b273b25575ab44366ce35c2de725",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/73kCEVjgSz2pfPxvKE28EX"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b273b25575ab44366ce35c2de725",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d00001e02b25575ab44366ce35c2de725",
+          "width": 300,
+          "height": 300
+        },
+        {
+          "url": "https://i.scdn.co/image/ab67616d00004851b25575ab44366ce35c2de725",
+          "width": 64,
+          "height": 64
+        }
+      ],
+      "ncmMatch": {
+        "matched": false,
+        "score": 0,
+        "ncmAlbumId": 0,
+        "ncmAlbumLink": "",
+        "ncmArtistId": 0,
+        "ncmArtistName": "",
+        "ncmName": "",
+        "ncmPicUrl": "",
+        "ncmCompany": "",
+        "publishTime": 0,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Dance%20With%20Me%20EP%20Anvo&type=10"
+      }
+    },
+    {
       "id": "06xXLISimuCpfja3Otwqk9",
       "name": "Show Me",
       "artists": [
@@ -277,127 +711,6 @@
         "tracks": [],
         "trackCount": 0,
         "searchFallbackLink": "https://music.163.com/#/search/m/?s=Demons%20Anas%20Sameer&type=10"
-      }
-    },
-    {
-      "id": "7tVYAORvaHAASqma0m5HY1",
-      "name": "Size Up Vol.3",
-      "artists": [
-        {
-          "id": "6BZteNwG1mxgEFJvBaAGLx",
-          "name": "DnB Allstars"
-        }
-      ],
-      "artistName": "DnB Allstars",
-      "release_date": "2026-12-10",
-      "publishTime": 1796832000000,
-      "album_type": "album",
-      "total_tracks": 11,
-      "label": "DnB Allstars",
-      "matchedLabel": "DnB Allstars Records",
-      "category": "dnb",
-      "picUrl": "https://i.scdn.co/image/ab67616d0000b273314da3eba97529225b6c468d",
-      "external_urls": {
-        "spotify": "https://open.spotify.com/album/7tVYAORvaHAASqma0m5HY1"
-      },
-      "images": [
-        {
-          "url": "https://i.scdn.co/image/ab67616d0000b273314da3eba97529225b6c468d",
-          "width": 640,
-          "height": 640
-        },
-        {
-          "url": "https://i.scdn.co/image/ab67616d00001e02314da3eba97529225b6c468d",
-          "width": 300,
-          "height": 300
-        },
-        {
-          "url": "https://i.scdn.co/image/ab67616d00004851314da3eba97529225b6c468d",
-          "width": 64,
-          "height": 64
-        }
-      ],
-      "ncmMatch": {
-        "matched": true,
-        "score": 1,
-        "ncmAlbumId": 414236605,
-        "ncmAlbumLink": "https://music.163.com/#/album?id=414236605",
-        "ncmArtistId": 46654431,
-        "ncmArtistName": "DnB Allstars",
-        "ncmName": "Size Up Vol.3",
-        "ncmPicUrl": "https://p3.music.126.net/uYNomJ9lYoY5fFr4-74LKQ==/109951174418702737.jpg",
-        "ncmCompany": "华纳音乐",
-        "publishTime": 1796832000000,
-        "tracks": [
-          {
-            "id": 3470395015,
-            "name": "Love 4 Me",
-            "artists": "JAMEEL",
-            "link": "https://music.163.com/#/song?id=3470395015"
-          },
-          {
-            "id": 3470393762,
-            "name": "Top Floor",
-            "artists": "Ticky",
-            "link": "https://music.163.com/#/song?id=3470393762"
-          },
-          {
-            "id": 3470395016,
-            "name": "See You Again",
-            "artists": "CRUELT",
-            "link": "https://music.163.com/#/song?id=3470395016"
-          },
-          {
-            "id": 3470395017,
-            "name": "No Face",
-            "artists": "SYLR",
-            "link": "https://music.163.com/#/song?id=3470395017"
-          },
-          {
-            "id": 3470393763,
-            "name": "Demons",
-            "artists": "Anas Sameer / USTRX / Barmuda",
-            "link": "https://music.163.com/#/song?id=3470393763"
-          },
-          {
-            "id": 3470393764,
-            "name": "Afraid To Feel",
-            "artists": "Decibel",
-            "link": "https://music.163.com/#/song?id=3470393764"
-          },
-          {
-            "id": 3470393765,
-            "name": "Bricks",
-            "artists": "Lundy / Wigman / B-Line",
-            "link": "https://music.163.com/#/song?id=3470393765"
-          },
-          {
-            "id": 3470395018,
-            "name": "Show Me",
-            "artists": "RAYCO KNOXX",
-            "link": "https://music.163.com/#/song?id=3470395018"
-          },
-          {
-            "id": 3470395019,
-            "name": "Only You",
-            "artists": "PRVAIL",
-            "link": "https://music.163.com/#/song?id=3470395019"
-          },
-          {
-            "id": 3470393766,
-            "name": "In The Sky",
-            "artists": "Marianna Ray / Tall Order (UK)",
-            "link": "https://music.163.com/#/song?id=3470393766"
-          },
-          {
-            "id": 3470395020,
-            "name": "Algoritmo",
-            "artists": "DEMIAN ANENKU",
-            "link": "https://music.163.com/#/song?id=3470395020"
-          }
-        ],
-        "trackCount": 11,
-        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Size%20Up%20Vol.3%20DnB%20Allstars&type=10"
       }
     },
     {
@@ -791,319 +1104,6 @@
         ],
         "trackCount": 1,
         "searchFallbackLink": "https://music.163.com/#/search/m/?s=Rain%20'N'%20Shower%20Ana%C3%AFs&type=10"
-      }
-    },
-    {
-      "id": "7vqY6i6Ko00LK2JRmfRrb9",
-      "name": "Blow The Roof Off EP",
-      "artists": [
-        {
-          "id": "5bdp2qyumzpzh4mJoLNilw",
-          "name": "Ego Trippin"
-        }
-      ],
-      "artistName": "Ego Trippin",
-      "release_date": "2026-12-10",
-      "publishTime": 1796832000000,
-      "album_type": "single",
-      "total_tracks": 6,
-      "label": "Low Down Deep Recordings",
-      "matchedLabel": "Low Down Deep",
-      "category": "dnb",
-      "picUrl": "https://i.scdn.co/image/ab67616d0000b2738658d1a7e29ecf234f050386",
-      "external_urls": {
-        "spotify": "https://open.spotify.com/album/7vqY6i6Ko00LK2JRmfRrb9"
-      },
-      "images": [
-        {
-          "url": "https://i.scdn.co/image/ab67616d0000b2738658d1a7e29ecf234f050386",
-          "width": 640,
-          "height": 640
-        },
-        {
-          "url": "https://i.scdn.co/image/ab67616d00001e028658d1a7e29ecf234f050386",
-          "width": 300,
-          "height": 300
-        },
-        {
-          "url": "https://i.scdn.co/image/ab67616d000048518658d1a7e29ecf234f050386",
-          "width": 64,
-          "height": 64
-        }
-      ],
-      "ncmMatch": {
-        "matched": true,
-        "score": 1,
-        "ncmAlbumId": 412472075,
-        "ncmAlbumLink": "https://music.163.com/#/album?id=412472075",
-        "ncmArtistId": 652217,
-        "ncmArtistName": "Ego Trippin",
-        "ncmName": "Blow The Roof Off EP",
-        "ncmPicUrl": "https://p3.music.126.net/YUZrtsaWInFZFNZv36MF0A==/109951174360365516.jpg",
-        "ncmCompany": "Low Down Deep Recordings",
-        "publishTime": 1796832000000,
-        "tracks": [
-          {
-            "id": 3466564888,
-            "name": "Blow The Roof Off",
-            "artists": "Ego Trippin",
-            "link": "https://music.163.com/#/song?id=3466564888"
-          },
-          {
-            "id": 3466564484,
-            "name": "Push The Limits",
-            "artists": "Ego Trippin",
-            "link": "https://music.163.com/#/song?id=3466564484"
-          },
-          {
-            "id": 3466564889,
-            "name": "Dangerous",
-            "artists": "Ego Trippin",
-            "link": "https://music.163.com/#/song?id=3466564889"
-          },
-          {
-            "id": 3466564890,
-            "name": "Shaolin Temple",
-            "artists": "Ego Trippin",
-            "link": "https://music.163.com/#/song?id=3466564890"
-          },
-          {
-            "id": 3466564891,
-            "name": "Be Free",
-            "artists": "Ego Trippin",
-            "link": "https://music.163.com/#/song?id=3466564891"
-          },
-          {
-            "id": 3466564485,
-            "name": "The Drums",
-            "artists": "Ego Trippin",
-            "link": "https://music.163.com/#/song?id=3466564485"
-          }
-        ],
-        "trackCount": 6,
-        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Blow%20The%20Roof%20Off%20EP%20Ego%20Trippin&type=10"
-      }
-    },
-    {
-      "id": "5EltOC9OiChpZGF9VOcJQm",
-      "name": "Sagittarius",
-      "artists": [
-        {
-          "id": "01iBGqeIP82ClBsWKXEW1O",
-          "name": "Natty Lou"
-        }
-      ],
-      "artistName": "Natty Lou",
-      "release_date": "2026-12-10",
-      "publishTime": 1796832000000,
-      "album_type": "single",
-      "total_tracks": 5,
-      "label": "Liquicity Records",
-      "matchedLabel": "Liquicity",
-      "category": "dnb",
-      "picUrl": "https://i.scdn.co/image/ab67616d0000b2738cb374baa1dab6dfe0970dcc",
-      "external_urls": {
-        "spotify": "https://open.spotify.com/album/5EltOC9OiChpZGF9VOcJQm"
-      },
-      "images": [
-        {
-          "url": "https://i.scdn.co/image/ab67616d0000b2738cb374baa1dab6dfe0970dcc",
-          "width": 640,
-          "height": 640
-        },
-        {
-          "url": "https://i.scdn.co/image/ab67616d00001e028cb374baa1dab6dfe0970dcc",
-          "width": 300,
-          "height": 300
-        },
-        {
-          "url": "https://i.scdn.co/image/ab67616d000048518cb374baa1dab6dfe0970dcc",
-          "width": 64,
-          "height": 64
-        }
-      ],
-      "ncmMatch": {
-        "matched": true,
-        "score": 1,
-        "ncmAlbumId": 410268323,
-        "ncmAlbumLink": "https://music.163.com/#/album?id=410268323",
-        "ncmArtistId": 55363418,
-        "ncmArtistName": "Natty Lou",
-        "ncmName": "Sagittarius",
-        "ncmPicUrl": "https://p3.music.126.net/TDBf1sxFIok_j0lD-gblVQ==/109951174297527010.jpg",
-        "ncmCompany": "Liquicity Records",
-        "publishTime": 1796832000000,
-        "tracks": [
-          {
-            "id": 3462233871,
-            "name": "Back For More",
-            "artists": "Natty Lou / Paul Dowling",
-            "link": "https://music.163.com/#/song?id=3462233871"
-          },
-          {
-            "id": 3462233154,
-            "name": "The Rush",
-            "artists": "Natty Lou / Lateral / Max Cardona",
-            "link": "https://music.163.com/#/song?id=3462233154"
-          },
-          {
-            "id": 3462233155,
-            "name": "Drive By",
-            "artists": "Natty Lou / Megan Linnell",
-            "link": "https://music.163.com/#/song?id=3462233155"
-          },
-          {
-            "id": 3462233872,
-            "name": "White Lies",
-            "artists": "MXTR / Natty Lou / Lauren L'aimant",
-            "link": "https://music.163.com/#/song?id=3462233872"
-          },
-          {
-            "id": 3462233156,
-            "name": "Echo On My Heart",
-            "artists": "Natty Lou / XLVR / Josh Rubin",
-            "link": "https://music.163.com/#/song?id=3462233156"
-          }
-        ],
-        "trackCount": 5,
-        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Sagittarius%20Natty%20Lou&type=10"
-      }
-    },
-    {
-      "id": "7HtsTshiBconrhTZi4vt0I",
-      "name": "Euphoria",
-      "artists": [
-        {
-          "id": "5R3Hr2cnCCjt220Jmt2xLf",
-          "name": "Dillon Francis"
-        }
-      ],
-      "artistName": "Dillon Francis",
-      "release_date": "2026-12-10",
-      "publishTime": 1796832000000,
-      "album_type": "single",
-      "total_tracks": 4,
-      "label": "broke",
-      "matchedLabel": "broke",
-      "category": "dubstep-bass",
-      "picUrl": "https://i.scdn.co/image/ab67616d0000b2738a9d577706765db9ef4c81d0",
-      "external_urls": {
-        "spotify": "https://open.spotify.com/album/7HtsTshiBconrhTZi4vt0I"
-      },
-      "images": [
-        {
-          "url": "https://i.scdn.co/image/ab67616d0000b2738a9d577706765db9ef4c81d0",
-          "width": 640,
-          "height": 640
-        },
-        {
-          "url": "https://i.scdn.co/image/ab67616d00001e028a9d577706765db9ef4c81d0",
-          "width": 300,
-          "height": 300
-        },
-        {
-          "url": "https://i.scdn.co/image/ab67616d000048518a9d577706765db9ef4c81d0",
-          "width": 64,
-          "height": 64
-        }
-      ],
-      "ncmMatch": {
-        "matched": true,
-        "score": 1,
-        "ncmAlbumId": 406393051,
-        "ncmAlbumLink": "https://music.163.com/#/album?id=406393051",
-        "ncmArtistId": 32514,
-        "ncmArtistName": "Dillon Francis",
-        "ncmName": "Euphoria",
-        "ncmPicUrl": "https://p3.music.126.net/OT7T03GDqiEo14JDbcskNQ==/109951174183566443.jpg",
-        "ncmCompany": "broke",
-        "publishTime": 1796832000000,
-        "tracks": [
-          {
-            "id": 3454519020,
-            "name": "Breaking My Heart",
-            "artists": "Dillon Francis",
-            "link": "https://music.163.com/#/song?id=3454519020"
-          },
-          {
-            "id": 3454518183,
-            "name": "Fall (feat. Oaks)",
-            "artists": "Dillon Francis / Oaks",
-            "link": "https://music.163.com/#/song?id=3454518183"
-          },
-          {
-            "id": 3454518185,
-            "name": "Euphoria",
-            "artists": "Dillon Francis / Bipolar Sunshine",
-            "link": "https://music.163.com/#/song?id=3454518185"
-          },
-          {
-            "id": 3454519022,
-            "name": "Cry Myself To Sleep",
-            "artists": "Dillon Francis / Lizzy Land",
-            "link": "https://music.163.com/#/song?id=3454519022"
-          }
-        ],
-        "trackCount": 4,
-        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Euphoria%20Dillon%20Francis&type=10"
-      }
-    },
-    {
-      "id": "73kCEVjgSz2pfPxvKE28EX",
-      "name": "Dance With Me EP",
-      "artists": [
-        {
-          "id": "11CN1SJEtpbtBo7Hv0vXQW",
-          "name": "Anvo"
-        },
-        {
-          "id": "2IJBsF0PlXGMWLUokGAvRN",
-          "name": "Sinis"
-        }
-      ],
-      "artistName": "Anvo, Sinis",
-      "release_date": "2026-12-10",
-      "publishTime": 1796832000000,
-      "album_type": "single",
-      "total_tracks": 3,
-      "label": "Flexout Audio",
-      "matchedLabel": "Flexout Audio",
-      "category": "dnb",
-      "picUrl": "https://i.scdn.co/image/ab67616d0000b273b25575ab44366ce35c2de725",
-      "external_urls": {
-        "spotify": "https://open.spotify.com/album/73kCEVjgSz2pfPxvKE28EX"
-      },
-      "images": [
-        {
-          "url": "https://i.scdn.co/image/ab67616d0000b273b25575ab44366ce35c2de725",
-          "width": 640,
-          "height": 640
-        },
-        {
-          "url": "https://i.scdn.co/image/ab67616d00001e02b25575ab44366ce35c2de725",
-          "width": 300,
-          "height": 300
-        },
-        {
-          "url": "https://i.scdn.co/image/ab67616d00004851b25575ab44366ce35c2de725",
-          "width": 64,
-          "height": 64
-        }
-      ],
-      "ncmMatch": {
-        "matched": false,
-        "score": 0,
-        "ncmAlbumId": 0,
-        "ncmAlbumLink": "",
-        "ncmArtistId": 0,
-        "ncmArtistName": "",
-        "ncmName": "",
-        "ncmPicUrl": "",
-        "ncmCompany": "",
-        "publishTime": 0,
-        "tracks": [],
-        "trackCount": 0,
-        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Dance%20With%20Me%20EP%20Anvo&type=10"
       }
     },
     {

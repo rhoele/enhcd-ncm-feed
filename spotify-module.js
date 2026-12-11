@@ -10,7 +10,7 @@
   const STORE = window.NAF_STORAGE || localStorage;
   const SP_PROXY = 'http://127.0.0.1:8012';
   const SP_ALBUM_META_CACHE_KEY = 'spotify-album-meta-cache-v1';
-  const SP_LABEL_SCAN_CACHE_KEY = 'spotify-label-scan-cache-v1';
+  const SP_LABEL_SCAN_CACHE_KEY = 'spotify-label-scan-cache-v2';
   const SP_HEATMAP_LIVE_KEY = 'spotify-label-heatmap-live-v1';
   const SP_LABEL_CACHE_TTL_MS = 12 * 3600 * 1000;
   const SP_EMPTY_CACHE_TTL_MS = 15 * 60 * 1000;
@@ -531,6 +531,7 @@
           id: d.id,
           label: String(d.label || '').trim(),
           album_type: d.album_type || '',
+          total_tracks: Number(d.total_tracks || 0),
           release_date: d.release_date || '',
           ts: Date.now()
         };
@@ -788,14 +789,17 @@
   }
 
   function compareSpotifyItems(a, b) {
+    if (typeof Catalog.compareReleasePriority === 'function') {
+      return Catalog.compareReleasePriority(a, b);
+    }
     const da = String(a?.release_date || '');
     const db = String(b?.release_date || '');
     if (da && db && da !== db) return db.localeCompare(da);
-    const tsDiff = getItemPublishTs(b) - getItemPublishTs(a);
-    if (Math.abs(tsDiff) >= 86400000) return tsDiff;
     const rankDiff = getAlbumTypeRank(b) - getAlbumTypeRank(a);
     if (rankDiff !== 0) return rankDiff;
-    return Number(b?.total_tracks || 0) - Number(a?.total_tracks || 0);
+    const trackDiff = Number(b?.total_tracks || 0) - Number(a?.total_tracks || 0);
+    if (trackDiff !== 0) return trackDiff;
+    return getItemPublishTs(b) - getItemPublishTs(a);
   }
 
   function buildSpotifyCardInnerHTML(item) {
@@ -897,7 +901,11 @@
 
     const tracks = Array.isArray(item?.ncmMatch?.tracks) ? item.ncmMatch.tracks : [];
     const pubTs = getItemPublishTs(item);
-    const sortScore = Math.floor(pubTs / 86400000) * 100 + getAlbumTypeRank(item) * 10 + Math.min(9, Number(item?.total_tracks || 0));
+    const relStr = String(item?.release_date || '').trim();
+    const dayNum = /^\d{4}-\d{2}-\d{2}$/.test(relStr)
+      ? Math.floor((Date.parse(relStr + 'T00:00:00Z') || pubTs) / 86400000)
+      : Math.floor((pubTs + 8 * 3600000) / 86400000);
+    const sortScore = dayNum * 1000 + getAlbumTypeRank(item) * 100 + Math.min(99, Number(item?.total_tracks || 0));
     const sid = String(item.id || '');
     let article = sid ? feed.querySelector(`article.spotify-card-netease[data-sp-id="${CSS.escape(sid)}"]`) : null;
     if (!article) {
@@ -954,7 +962,7 @@
       const emptyMsg = spResults.length
         ? '当前风格或关键词筛选下暂无匹配发行，可切换“全部风格”查看。'
         : (isPublicReadOnly()
-          ? '当前日期暂无云端 Spotify 厂牌快照。可切换到前一天查看，或等待每日 00:15 后端定时扫描自动产出（需在仓库 Actions Secrets 预填 SPOTIFY_CLIENT_ID 与 SPOTIFY_REFRESH_TOKEN）；下方已默认展开 223 厂牌星期热力规律。'
+          ? `当前日期暂无云端 Spotify 厂牌快照。可切换到前一天查看，或等待每日 00:15 后端定时扫描自动产出（需在仓库 Actions Secrets 预填 SPOTIFY_CLIENT_ID 与 SPOTIFY_REFRESH_TOKEN）；下方已默认展开 ${Catalog.LABEL_CATALOG.length} 厂牌星期热力规律。`
           : '点击上方“开始智能扫描”获取最新厂牌发行（支持按星期热力规律自动优先排序并匹配网易云播放）。');
       feed.innerHTML = `<div class="empty">${escapeHtml(emptyMsg)}</div>`;
       notifySpotifyUpdated();
@@ -997,6 +1005,7 @@
         artists: (entry.item.artists || []).map(a => a.name),
         release_date: entry.item.release_date,
         label: entry.item.label || entry.item.matchedLabel || '',
+        matchedLabel: entry.item.matchedLabel || '',
         forceRefresh: entry.forceRefresh
       }))
     };
@@ -1070,8 +1079,10 @@
 
     const candidateById = new Map();
     const allObserved = [];
+    const ranQueries = [];
 
     async function runSearchSpec(qSpec, allowDynamicPage = true) {
+      ranQueries.push(qSpec.q);
       let maxPages = qSpec.maxPages;
       for (let page = 0; page < maxPages; page++) {
         if (!spIsSearching) break;
@@ -1089,9 +1100,9 @@
             }
           }
         }
-        // When tag:new fills page 0 (10 items), pull page 1 so busy drop days or compilations aren't cut off
-        if (allowDynamicPage && page === 0 && items.length === 10 && maxPages < 2 && /\btag:new\b/i.test(qSpec.q)) {
-          maxPages = 2;
+        // When tag:new fills a page (10 items), pull up to 3 pages so busy drop days or VA compilations aren't cut off
+        if (allowDynamicPage && items.length === 10 && page + 1 >= maxPages && maxPages < 3 && /\btag:new\b/i.test(qSpec.q)) {
+          maxPages = Math.min(3, maxPages + 1);
         }
         if (items.length < 10) break;
         await new Promise(r => setTimeout(r, 85));
@@ -1103,21 +1114,20 @@
       await runSearchSpec(qSpec, true);
     }
 
-    // Anti-miss & compilation fallback:
-    // If tag:new yielded 0 candidates on validDates (e.g. Lacuna not indexed in tag:new),
-    // or returned only >=2 singles without the parent album/compilation, run label:"<name>" year:...
-    const hasYearQueryRan = yearQ && queries.some(q => q.q.includes(yearQ));
-    if (spIsSearching && range <= 14 && yearQ && !hasYearQueryRan) {
-      const cands = Array.from(candidateById.values());
-      const singleCount = cands.filter(c => String(c.item?.album_type || '').toLowerCase() === 'single').length;
-      const compOrAlbumCount = cands.filter(c => {
-        const t = String(c.item?.album_type || '').toLowerCase();
-        return t === 'album' || t === 'compilation';
-      }).length;
-      const needMissFallback = cands.length === 0 && heat.tier !== 'cold';
-      const needCompFallback = singleCount >= 2 && compOrAlbumCount === 0;
-      if (needMissFallback || needCompFallback) {
-        await runSearchSpec({ q: `label:"${entry.name}"${yearQ}`, kind: 'label', maxPages: 2, skipDateFilter: false }, false);
+    // Anti-miss & VA compilation fallback:
+    // Surfaces missed year releases and parent VA compilations buried behind loose teaser singles.
+    if (spIsSearching && typeof Catalog.buildCompilationFallbackQueries === 'function') {
+      const fallbackSpecs = Catalog.buildCompilationFallbackQueries(entry, {
+        rangeDays: range,
+        yearQuery: yearQ,
+        mode,
+        heatTier: heat.tier,
+        candidates: Array.from(candidateById.values()),
+        ranQueries
+      });
+      for (const fbSpec of fallbackSpecs) {
+        if (!spIsSearching) break;
+        await runSearchSpec(fbSpec, false);
       }
     }
 
@@ -1128,6 +1138,7 @@
     const finalItems = [];
     const candidateEntries = Array.from(candidateById.values());
     let cIdx = 0;
+    const isStrict = typeof Catalog.isStrictLabelEntry === 'function' ? Catalog.isStrictLabelEntry(entry) : false;
     const metaWorkers = Math.min(3, Math.max(1, candidateEntries.length));
     await Promise.all(Array.from({ length: metaWorkers }, async () => {
       while (cIdx < candidateEntries.length && spIsSearching) {
@@ -1135,17 +1146,26 @@
         let meta = null;
         try {
           meta = await fetchSingleAlbumMeta(item.id, token, albumMetaCache, { market });
+          if (!meta && isStrict && queryKind !== 'artist' && spIsSearching) {
+            await new Promise(r => setTimeout(r, 250));
+            meta = await fetchSingleAlbumMeta(item.id, token, albumMetaCache, { market });
+          }
         } catch (detailErr) {
           if (detailErr && (detailErr.status === 401 || detailErr.status === 403)) {
             console.warn('[SpotifyEnhanced] Single album detail rejected, using search metadata:', detailErr.message);
           }
         }
         const resolvedLabel = meta?.label || '';
-        if (resolvedLabel && !Catalog.matchesLabelEntry(entry, resolvedLabel, queryKind)) {
+        if (!Catalog.matchesLabelEntry(entry, resolvedLabel, queryKind)) {
+          if (!resolvedLabel && isStrict) {
+            console.debug('[SpotifyEnhanced] Skipped unverified empty-label candidate for strict label:', label, item.id, item.name);
+          }
           continue;
         }
         finalItems.push({
           ...item,
+          album_type: meta?.album_type || item.album_type || 'single',
+          total_tracks: Number(meta?.total_tracks || item.total_tracks || 1),
           label: resolvedLabel || label,
           matchedLabel: label,
           category: entry.category
@@ -1526,7 +1546,7 @@
         renderFilteredSpotifyResults();
         updateSpStats();
         const updatedText = idx?.updated_at ? ` · 最近检查：${new Date(idx.updated_at).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' })}` : '';
-        logStatus(`云端 Spotify 厂牌快照暂未产出数据${updatedText}。请配置 GitHub Secrets（SPOTIFY_CLIENT_ID + SPOTIFY_REFRESH_TOKEN/SECRET）运行每日任务，或在本机扫描后点击“导出到云端快照”发布；下方已展开 223 厂牌星期热力规律。`);
+        logStatus(`云端 Spotify 厂牌快照暂未产出数据${updatedText}。请配置 GitHub Secrets（SPOTIFY_CLIENT_ID + SPOTIFY_REFRESH_TOKEN/SECRET）运行每日任务，或在本机扫描后点击“导出到云端快照”发布；下方已展开 ${Catalog.LABEL_CATALOG.length} 厂牌星期热力规律。`);
         return;
       }
 
@@ -1550,7 +1570,12 @@
           const sid = String(it?.id || `${it?.name}:${it?.release_date}`);
           if (seen.has(sid)) continue;
           seen.add(sid);
-          loaded.push(it);
+          const catEntry = Catalog.findCatalogEntry(it?.matchedLabel || it?.label || '');
+          const knownCat = (catEntry && Catalog.SP_DEFAULT_LABELS.includes(catEntry.name)) ? catEntry.category : '';
+          loaded.push({
+            ...it,
+            category: knownCat || it?.category || 'indie-electronic'
+          });
         }
       }
 
@@ -1591,7 +1616,7 @@
       for (const it of entry.items) {
         if (!it || !it.id || seen.has(it.id)) continue;
         seen.add(it.id);
-        restored.push({ ...it, matchedLabel: it.matchedLabel || label, category: it.category || catEntry?.category || 'indie-electronic' });
+        restored.push({ ...it, matchedLabel: it.matchedLabel || label, category: catEntry?.category || it.category || 'indie-electronic' });
       }
     }
     if (restored.length) {
