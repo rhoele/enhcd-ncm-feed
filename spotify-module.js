@@ -30,6 +30,7 @@
   let spActiveCacheFlush = null;
   let spActiveScanDayKey = '';
   let spNcmCacheSaveTimer = null;
+  let spBackendScanCache = {};
   let spHeatmapData = { version: 1, labels: {} };
   let spLiveHeatmapStore = { version: 1, labels: {}, seen: {} };
   let spActiveCategory = 'all';
@@ -297,7 +298,7 @@
     return metaCache;
   }
 
-  function saveJsonStore(key, obj) {
+  function saveJsonStore(key, obj, opts = {}) {
     const payload = (obj && typeof obj === 'object') ? obj : {};
     if (key === SP_LABEL_SCAN_CACHE_KEY) {
       pruneScanCacheBuckets(payload, SP_MAX_SCAN_CACHE_BUCKETS);
@@ -355,9 +356,74 @@
       }
 
       console.warn('[SpotifyEnhanced] localStorage quota exceeded even after eviction for key:', key, err);
-      logStatus('⚠️ 本地缓存空间不足（localStorage 已满），部分缓存写入失败，可点击“清空缓存”释放空间。');
+      if (!opts.suppressQuotaStatus) {
+        logStatus('⚠️ 本地缓存空间不足（localStorage 已满），部分缓存写入失败，可点击“清空缓存”释放空间。');
+      }
       return false;
     }
+  }
+
+  function mergeScanBucketMaps(baseMap, overlayMap) {
+    const out = {};
+    const addFrom = (src) => {
+      if (!src || typeof src !== 'object') return;
+      for (const [bKey, bVal] of Object.entries(src)) {
+        if (!bVal || typeof bVal !== 'object') continue;
+        if (!out[bKey]) out[bKey] = {};
+        for (const [lbl, entry] of Object.entries(bVal)) {
+          if (!entry || typeof entry !== 'object') continue;
+          const prev = out[bKey][lbl];
+          if (!prev || Number(entry.ts || 0) >= Number(prev.ts || 0)) {
+            out[bKey][lbl] = entry;
+          }
+        }
+      }
+    };
+    addFrom(baseMap);
+    addFrom(overlayMap);
+    return out;
+  }
+
+  async function loadBackendScanCache() {
+    if (!hasScanBackend()) return spBackendScanCache;
+    try {
+      const res = await fetch(getScanBackendUrl('/api/spotify-scan-cache'), { cache: 'no-store' });
+      if (res && res.ok) {
+        const body = await res.json().catch(() => null);
+        if (body && body.buckets && typeof body.buckets === 'object') {
+          spBackendScanCache = body.buckets;
+        }
+      }
+    } catch {}
+    return spBackendScanCache;
+  }
+
+  function loadLocalScanCacheAll() {
+    const lsData = loadJsonStore(SP_LABEL_SCAN_CACHE_KEY);
+    return mergeScanBucketMaps(spBackendScanCache, lsData);
+  }
+
+  async function persistScanCacheBuckets(scanCacheAll) {
+    const nextBuckets = pruneScanCacheBuckets({ ...(scanCacheAll || {}) }, 7);
+    spBackendScanCache = nextBuckets;
+    let backendSaved = false;
+    if (hasScanBackend()) {
+      try {
+        const res = await fetch(getScanBackendUrl('/api/spotify-scan-cache'), {
+          method: 'POST',
+          credentials: 'include',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ buckets: nextBuckets })
+        });
+        if (res && res.ok) backendSaved = true;
+      } catch (e) {
+        console.warn('[SpotifyEnhanced] Backend scan cache save failed:', e);
+      }
+    }
+    let lsCopy = {};
+    try { lsCopy = JSON.parse(JSON.stringify(nextBuckets)); } catch { lsCopy = { ...nextBuckets }; }
+    saveJsonStore(SP_LABEL_SCAN_CACHE_KEY, lsCopy, { suppressQuotaStatus: backendSaved });
+    return backendSaved;
   }
 
   function logStatus(msg) {
@@ -490,12 +556,21 @@
   };
 
   window.clearSpScanCache = function () {
+    spBackendScanCache = {};
     try {
       STORE.removeItem(SP_ALBUM_META_CACHE_KEY);
       STORE.removeItem(SP_LABEL_SCAN_CACHE_KEY);
       STORE.removeItem(SP_HEATMAP_LIVE_KEY);
       spLiveHeatmapStore = { version: 1, labels: {}, seen: {} };
     } catch {}
+    if (hasScanBackend()) {
+      fetch(getScanBackendUrl('/api/spotify-scan-cache'), {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ clear: true })
+      }).catch(() => {});
+    }
     spResults = [];
     spRenderedIds.clear();
     spNcmMatchedCount = 0;
@@ -504,7 +579,7 @@
     if (getEl('btnSpExportSnapshot')) getEl('btnSpExportSnapshot').disabled = true;
     renderFilteredSpotifyResults();
     updateSpStats();
-    logStatus('已清空 Spotify 专辑缓存、当日扫描缓存与实时观察统计。');
+    logStatus('已清空 Spotify 专辑缓存、磁盘扫描缓存与实时观察统计。');
   };
 
   async function loginClientCredentials(id, secret, opts = {}) {
@@ -1311,7 +1386,7 @@
       const range = Math.max(1, Math.min(30, parseInt(getEl('spBatchDays')?.value || '1', 10) || 1));
       const market = getSelectedSpMarket();
       const targetKey = spActiveScanDayKey || `${dateStr}_r${range}_${market}`;
-      const scanCacheAll = loadJsonStore(SP_LABEL_SCAN_CACHE_KEY);
+      const scanCacheAll = loadLocalScanCacheAll();
       const bucket = scanCacheAll[targetKey]
         || scanCacheAll[`${dateStr}_r${range}_${market}`]
         || scanCacheAll[`${dateStr}_r${range}`];
@@ -1337,7 +1412,7 @@
         }
       }
       if (touched) {
-        saveJsonStore(SP_LABEL_SCAN_CACHE_KEY, scanCacheAll);
+        persistScanCacheBuckets(scanCacheAll);
       }
     }, 500);
   }
@@ -1617,7 +1692,7 @@
       if (items[0]) {
         const metaCache = loadJsonStore(SP_ALBUM_META_CACHE_KEY);
         const meta = await fetchSingleAlbumMeta(items[0].id, token, metaCache, { allowWhenIdle: true, market });
-        saveJsonStore(SP_ALBUM_META_CACHE_KEY, metaCache);
+        saveJsonStore(SP_ALBUM_META_CACHE_KEY, metaCache, { suppressQuotaStatus: hasScanBackend() });
         detailInfo = meta ? `单张专辑详情正常（label: "${meta.label || 'API未返回'}"）` : '单张专辑详情未返回';
         const itemObj = { ...items[0], label: meta?.label || 'Monstercat', matchedLabel: 'Monstercat', category: 'house-trance' };
         if (!spRenderedIds.has(itemObj.id)) {
@@ -1687,7 +1762,7 @@
     }
 
     const albumMetaCache = loadJsonStore(SP_ALBUM_META_CACHE_KEY);
-    const scanCacheAll = loadJsonStore(SP_LABEL_SCAN_CACHE_KEY);
+    const scanCacheAll = loadLocalScanCacheAll();
     const cacheDayKey = `${dateStr}_r${range}_${market}`;
     spActiveScanDayKey = cacheDayKey;
     if (!scanCacheAll[cacheDayKey] || typeof scanCacheAll[cacheDayKey] !== 'object') {
@@ -1714,8 +1789,8 @@
 
     const flushScanCaches = () => {
       syncNcmMatchesIntoDayCache();
-      saveJsonStore(SP_ALBUM_META_CACHE_KEY, albumMetaCache);
-      saveJsonStore(SP_LABEL_SCAN_CACHE_KEY, scanCacheAll);
+      saveJsonStore(SP_ALBUM_META_CACHE_KEY, albumMetaCache, { suppressQuotaStatus: hasScanBackend() });
+      return persistScanCacheBuckets(scanCacheAll);
     };
     spActiveCacheFlush = flushScanCaches;
 
@@ -1821,7 +1896,7 @@
         stoppedBeforeFinish.value = true;
       }
     } finally {
-      flushScanCaches();
+      await flushScanCaches();
       flushObservedHeatmap();
       spActiveCacheFlush = null;
       spIsSearching = false;
@@ -2082,7 +2157,7 @@
     const market = getSelectedSpMarket();
     const exactKey = `${dateStr}_r${range}_${market}`;
     const legacyKey = `${dateStr}_r${range}`;
-    const scanCacheAll = loadJsonStore(SP_LABEL_SCAN_CACHE_KEY);
+    const scanCacheAll = loadLocalScanCacheAll();
 
     let chosenKey = '';
     let restored = [];
@@ -2370,6 +2445,7 @@
       }
       refreshTokenBadge();
 
+      await loadBackendScanCache();
       restoreCachedLocalDayResults();
     } catch (e) {
       console.error('[SpotifyModule] Init error:', e);
