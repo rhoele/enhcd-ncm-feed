@@ -14,6 +14,9 @@
   const SP_HEATMAP_LIVE_KEY = 'spotify-label-heatmap-live-v1';
   const SP_LABEL_CACHE_TTL_MS = 12 * 3600 * 1000;
   const SP_EMPTY_CACHE_TTL_MS = 15 * 60 * 1000;
+  const SP_FETCH_TIMEOUT_MS = 15000;
+  const SP_MAX_SCAN_CACHE_BUCKETS = 3;
+  const SP_MAX_ALBUM_META_ENTRIES = 1200;
   const WEEKDAY_LABELS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
   const DISPLAY_DOW_ORDER = [1, 2, 3, 4, 5, 6, 0];
 
@@ -22,6 +25,11 @@
   let spResults = [];
   let spRenderedIds = new Set();
   let spRateLimitUntil = 0;
+  let spLastRateLimitLogAt = 0;
+  const spActiveAbortControllers = new Set();
+  let spActiveCacheFlush = null;
+  let spActiveScanDayKey = '';
+  let spNcmCacheSaveTimer = null;
   let spHeatmapData = { version: 1, labels: {} };
   let spLiveHeatmapStore = { version: 1, labels: {}, seen: {} };
   let spActiveCategory = 'all';
@@ -120,8 +128,236 @@
     }
   }
 
+  function isQuotaExceededError(err) {
+    if (!err) return false;
+    return err.name === 'QuotaExceededError'
+      || err.name === 'NS_ERROR_DOM_QUOTA_REACHED'
+      || err.code === 22
+      || err.code === 1014
+      || /quota/i.test(String(err.message || ''));
+  }
+
+  function slimNcmMatch(ncm, opts = {}) {
+    if (!ncm || typeof ncm !== 'object') return undefined;
+    const slim = {
+      matched: Boolean(ncm.matched),
+      ncmAlbumId: Number(ncm.ncmAlbumId || 0) || 0,
+      ncmAlbumLink: String(ncm.ncmAlbumLink || ''),
+      ncmArtistId: Number(ncm.ncmArtistId || 0) || 0,
+      ncmPicUrl: String(ncm.ncmPicUrl || ''),
+      searchFallbackLink: String(ncm.searchFallbackLink || ''),
+      trackCount: Number(ncm.trackCount || (Array.isArray(ncm.tracks) ? ncm.tracks.length : 0)) || 0
+    };
+    if (!opts.stripTracks && Array.isArray(ncm.tracks) && ncm.tracks.length > 0) {
+      slim.tracks = ncm.tracks.slice(0, 50).map(t => ({
+        id: Number(t?.id || 0) || 0,
+        name: String(t?.name || '').trim(),
+        artists: String(t?.artists || '').trim(),
+        link: String(t?.link || '')
+      })).filter(t => t.id > 0 || t.name);
+    }
+    return slim;
+  }
+
+  function slimSpotifyItem(item, opts = {}) {
+    if (!item || typeof item !== 'object') return null;
+    const coverUrl = String(
+      item.picUrl
+      || (Array.isArray(item.images) ? (item.images.find(img => img && img.url)?.url || '') : '')
+      || item.ncmMatch?.ncmPicUrl
+      || ''
+    ).trim();
+    const artists = Array.isArray(item.artists)
+      ? item.artists.map(a => ({
+        name: String(typeof a === 'string' ? a : (a?.name || '')).trim()
+      })).filter(a => a.name)
+      : (item.artistName ? [{ name: String(item.artistName).trim() }] : []);
+    const spotifyLink = String(item.external_urls?.spotify || item.link || '').trim();
+    const out = {
+      id: String(item.id || '').trim(),
+      name: String(item.name || '').trim(),
+      artists,
+      release_date: String(item.release_date || '').trim(),
+      album_type: String(item.album_type || 'single').toLowerCase(),
+      total_tracks: Number(item.total_tracks || 1) || 1,
+      label: String(item.label || item.matchedLabel || '').trim(),
+      matchedLabel: String(item.matchedLabel || item.label || '').trim(),
+      category: String(item.category || '').trim() || undefined
+    };
+    if (item.release_date_precision) out.release_date_precision = String(item.release_date_precision);
+    if (Number(item.publishTime) > 0) out.publishTime = Number(item.publishTime);
+    if (coverUrl) {
+      out.picUrl = coverUrl;
+      out.images = [{ url: coverUrl }];
+    } else {
+      out.images = [];
+    }
+    if (spotifyLink) {
+      out.external_urls = { spotify: spotifyLink };
+    }
+    const slimMatch = slimNcmMatch(item.ncmMatch, opts);
+    if (slimMatch) {
+      out.ncmMatch = slimMatch;
+    }
+    if (!out.category) delete out.category;
+    return out;
+  }
+
+  function slimAlbumMeta(meta) {
+    if (!meta || typeof meta !== 'object') return null;
+    const id = String(meta.id || '').trim();
+    if (!id) return null;
+    return {
+      id,
+      label: String(meta.label || '').trim(),
+      album_type: String(meta.album_type || ''),
+      total_tracks: Number(meta.total_tracks || 0) || 0,
+      release_date: String(meta.release_date || ''),
+      ts: Number(meta.ts || Date.now()) || Date.now()
+    };
+  }
+
+  function getScanBucketFreshness(bucketKey, bucketObj) {
+    let maxTs = 0;
+    if (bucketObj && typeof bucketObj === 'object') {
+      for (const entry of Object.values(bucketObj)) {
+        const ts = Number(entry?.ts || 0);
+        if (ts > maxTs) maxTs = ts;
+      }
+    }
+    const m = String(bucketKey || '').match(/^(\d{4}-\d{2}-\d{2})/);
+    const dateTs = m ? (Date.parse(`${m[1]}T00:00:00Z`) || 0) : 0;
+    return { maxTs, dateTs };
+  }
+
+  function pruneScanCacheBuckets(scanCacheAll, maxBuckets = SP_MAX_SCAN_CACHE_BUCKETS, opts = {}) {
+    if (!scanCacheAll || typeof scanCacheAll !== 'object') return {};
+    const keys = Object.keys(scanCacheAll);
+    const ranked = [];
+    for (const k of keys) {
+      const bucket = scanCacheAll[k];
+      if (!bucket || typeof bucket !== 'object' || Array.isArray(bucket)) {
+        delete scanCacheAll[k];
+        continue;
+      }
+      const { maxTs, dateTs } = getScanBucketFreshness(k, bucket);
+      const isCurrent = Boolean(spActiveScanDayKey && k === spActiveScanDayKey);
+      ranked.push({ key: k, isCurrent, maxTs, dateTs });
+    }
+    ranked.sort((a, b) => {
+      if (a.isCurrent !== b.isCurrent) return a.isCurrent ? -1 : 1;
+      if (b.maxTs !== a.maxTs) return b.maxTs - a.maxTs;
+      if (b.dateTs !== a.dateTs) return b.dateTs - a.dateTs;
+      return b.key.localeCompare(a.key);
+    });
+    const keepSet = new Set(ranked.slice(0, Math.max(1, maxBuckets)).map(x => x.key));
+    for (const k of Object.keys(scanCacheAll)) {
+      if (!keepSet.has(k)) {
+        delete scanCacheAll[k];
+        continue;
+      }
+      const bucket = scanCacheAll[k];
+      for (const [label, entry] of Object.entries(bucket)) {
+        if (!entry || typeof entry !== 'object') {
+          delete bucket[label];
+          continue;
+        }
+        const items = Array.isArray(entry.items)
+          ? entry.items.map(it => slimSpotifyItem(it, opts)).filter(it => it && it.id)
+          : [];
+        bucket[label] = {
+          ts: Number(entry.ts || Date.now()) || Date.now(),
+          mode: String(entry.mode || 'smart'),
+          items
+        };
+      }
+    }
+    return scanCacheAll;
+  }
+
+  function pruneAlbumMetaCache(metaCache, maxEntries = SP_MAX_ALBUM_META_ENTRIES) {
+    if (!metaCache || typeof metaCache !== 'object') return {};
+    const now = Date.now();
+    const ttl = 7 * 24 * 3600 * 1000;
+    const kept = [];
+    for (const [id, raw] of Object.entries(metaCache)) {
+      const slim = slimAlbumMeta(raw && raw.id ? raw : { ...raw, id });
+      if (!slim || (now - slim.ts) > ttl) {
+        delete metaCache[id];
+        continue;
+      }
+      metaCache[id] = slim;
+      kept.push([id, slim.ts]);
+    }
+    if (kept.length > maxEntries) {
+      kept.sort((a, b) => b[1] - a[1]);
+      const dropIds = kept.slice(maxEntries);
+      for (const [id] of dropIds) delete metaCache[id];
+    }
+    return metaCache;
+  }
+
   function saveJsonStore(key, obj) {
-    try { STORE.setItem(key, JSON.stringify(obj || {})); } catch {}
+    const payload = (obj && typeof obj === 'object') ? obj : {};
+    if (key === SP_LABEL_SCAN_CACHE_KEY) {
+      pruneScanCacheBuckets(payload, SP_MAX_SCAN_CACHE_BUCKETS);
+    } else if (key === SP_ALBUM_META_CACHE_KEY) {
+      pruneAlbumMetaCache(payload, SP_MAX_ALBUM_META_ENTRIES);
+    }
+
+    const trySet = () => {
+      STORE.setItem(key, JSON.stringify(payload));
+      return true;
+    };
+
+    try {
+      return trySet();
+    } catch (err) {
+      if (!isQuotaExceededError(err)) {
+        console.warn('[SpotifyEnhanced] saveJsonStore failed:', key, err);
+        return false;
+      }
+
+      // QuotaExceededError recovery pass 1: evict older scan cache buckets
+      try {
+        if (key === SP_LABEL_SCAN_CACHE_KEY) {
+          pruneScanCacheBuckets(payload, 2);
+          try { return trySet(); } catch {}
+          pruneScanCacheBuckets(payload, 1);
+          try { return trySet(); } catch {}
+        } else {
+          const existingScan = loadJsonStore(SP_LABEL_SCAN_CACHE_KEY);
+          if (Object.keys(existingScan).length > 1) {
+            pruneScanCacheBuckets(existingScan, 1);
+            try { STORE.setItem(SP_LABEL_SCAN_CACHE_KEY, JSON.stringify(existingScan)); } catch {}
+            try { return trySet(); } catch {}
+          }
+        }
+      } catch {}
+
+      // QuotaExceededError recovery pass 2: evict or shrink albumMetaCache
+      try {
+        if (key === SP_ALBUM_META_CACHE_KEY) {
+          pruneAlbumMetaCache(payload, 200);
+          try { return trySet(); } catch {}
+        } else {
+          STORE.removeItem(SP_ALBUM_META_CACHE_KEY);
+          try { return trySet(); } catch {}
+        }
+      } catch {}
+
+      // QuotaExceededError recovery pass 3: strip track arrays from newest scan bucket
+      if (key === SP_LABEL_SCAN_CACHE_KEY) {
+        try {
+          pruneScanCacheBuckets(payload, 1, { stripTracks: true });
+          return trySet();
+        } catch {}
+      }
+
+      console.warn('[SpotifyEnhanced] localStorage quota exceeded even after eviction for key:', key, err);
+      logStatus('⚠️ 本地缓存空间不足（localStorage 已满），部分缓存写入失败，可点击“清空缓存”释放空间。');
+      return false;
+    }
   }
 
   function logStatus(msg) {
@@ -466,51 +702,118 @@
   async function waitRateLimitBarrier(allowWhenNotBatch = false) {
     while (spRateLimitUntil > Date.now()) {
       if (!spIsSearching && !allowWhenNotBatch) throw new Error('Stopped by user');
-      const waitMs = Math.min(1000, spRateLimitUntil - Date.now());
+      const remainingMs = spRateLimitUntil - Date.now();
+      const remainingSec = Math.max(1, Math.ceil(remainingMs / 1000));
+      const now = Date.now();
+      if (now - spLastRateLimitLogAt >= 900) {
+        spLastRateLimitLogAt = now;
+        logStatus(`⏳ 触发 Spotify 429 限流，全局冷却剩余 ${remainingSec}s 后继续...`);
+      }
+      const waitMs = Math.min(1000, remainingMs);
       if (waitMs > 0) await new Promise(r => setTimeout(r, waitMs));
+    }
+  }
+
+  async function sleepWithStopCheck(ms, allowWhenIdle = false) {
+    let remaining = Math.max(0, Number(ms || 0));
+    while (remaining > 0) {
+      if (!spIsSearching && !allowWhenIdle) throw new Error('Stopped by user');
+      const slice = Math.min(250, remaining);
+      await new Promise(r => setTimeout(r, slice));
+      remaining -= slice;
     }
   }
 
   async function fetchSpotifyWithRetry(url, token, opts = {}) {
     let retries = 0;
     const maxRetries = Number(opts.maxRetries ?? 4);
+    const timeoutMs = Math.max(1000, Number(opts.timeoutMs || SP_FETCH_TIMEOUT_MS));
+    const allowWhenIdle = Boolean(opts.allowWhenIdle);
     const targetUrl = (useLocalCorsProxy() && url.includes('api.spotify.com/v1/'))
       ? url.replace('https://api.spotify.com/v1/', `${SP_PROXY}/spotify-api/`)
       : url;
 
     while (retries <= maxRetries) {
-      await waitRateLimitBarrier(Boolean(opts.allowWhenIdle));
-      if (!spIsSearching && !opts.allowWhenIdle) throw new Error('Stopped by user');
+      await waitRateLimitBarrier(allowWhenIdle);
+      if (!spIsSearching && !allowWhenIdle) throw new Error('Stopped by user');
 
-      const res = await fetch(targetUrl, {
-        headers: { 'Authorization': `Bearer ${token}` }
-      });
+      const controller = typeof AbortController === 'function' ? new AbortController() : null;
+      if (controller && !allowWhenIdle) spActiveAbortControllers.add(controller);
+      let timedOut = false;
+      const timer = controller
+        ? setTimeout(() => {
+          timedOut = true;
+          try { controller.abort(); } catch {}
+        }, timeoutMs)
+        : null;
 
-      if (res.status === 429) {
-        let retryAfter = parseInt(res.headers.get('Retry-After') || '0', 10);
-        if (!Number.isFinite(retryAfter) || retryAfter <= 0) retryAfter = 5 + retries * 6;
-        const backoff = Math.min(90000, (retryAfter * 1000) + Math.pow(2, retries) * 1000);
-        spRateLimitUntil = Math.max(spRateLimitUntil, Date.now() + backoff);
-        logStatus(`触发 Spotify 429 限流，全局冷却 ${Math.ceil(backoff / 1000)}s 后继续...`);
-        await waitRateLimitBarrier(Boolean(opts.allowWhenIdle));
-        retries++;
-        continue;
-      }
+      try {
+        const res = await fetch(targetUrl, {
+          headers: { 'Authorization': `Bearer ${token}` },
+          ...(controller ? { signal: controller.signal } : {})
+        });
 
-      if (!res.ok) {
-        const txt = await res.text();
-        const detail = parseSpotifyErrorText(txt, res.status);
-        if (res.status >= 500 && retries < maxRetries) {
-          await new Promise(r => setTimeout(r, 1200 + retries * 800));
+        if (res.status === 429) {
+          let retryAfter = parseInt(res.headers.get('Retry-After') || '0', 10);
+          if (!Number.isFinite(retryAfter) || retryAfter <= 0) retryAfter = 5 + retries * 6;
+          const backoff = Math.min(90000, (retryAfter * 1000) + Math.pow(2, retries) * 1000);
+          spRateLimitUntil = Math.max(spRateLimitUntil, Date.now() + backoff);
+          spLastRateLimitLogAt = Date.now();
+          logStatus(`⏳ 触发 Spotify 429 限流，全局冷却剩余 ${Math.ceil(backoff / 1000)}s 后继续...`);
+          if (timer) clearTimeout(timer);
+          await waitRateLimitBarrier(allowWhenIdle);
           retries++;
           continue;
         }
-        const err = new Error(detail);
-        err.status = res.status;
-        throw err;
-      }
 
-      return res.json();
+        if (!res.ok) {
+          const txt = await res.text();
+          const detail = parseSpotifyErrorText(txt, res.status);
+          if ((res.status >= 500 || res.status === 408) && retries < maxRetries) {
+            if (timer) clearTimeout(timer);
+            const waitMs = Math.min(3000, 1000 * Math.pow(2, retries));
+            await sleepWithStopCheck(waitMs, allowWhenIdle);
+            retries++;
+            continue;
+          }
+          const err = new Error(detail);
+          err.status = res.status;
+          throw err;
+        }
+
+        return await res.json();
+      } catch (err) {
+        if (!spIsSearching && !allowWhenIdle) {
+          throw new Error('Stopped by user');
+        }
+        if (err && err.status && err.status < 500 && err.status !== 408 && err.status !== 429) {
+          throw err;
+        }
+        const isAbortOrTimeout = timedOut
+          || err?.name === 'AbortError'
+          || /abort|timeout/i.test(String(err?.message || ''));
+        const isTransient = isAbortOrTimeout || !err?.status;
+        if (isTransient && retries < maxRetries) {
+          const waitMs = Math.min(3000, 1000 * Math.pow(2, retries));
+          console.warn(
+            `[SpotifyEnhanced] ${timedOut ? '请求超时' : '网络瞬态错误'}，${waitMs}ms 后重试 (${retries + 1}/${maxRetries}):`,
+            err?.message || err
+          );
+          if (timer) clearTimeout(timer);
+          await sleepWithStopCheck(waitMs, allowWhenIdle);
+          retries++;
+          continue;
+        }
+        if (timedOut) {
+          const timeoutErr = new Error(`Spotify 请求超时 (${Math.round(timeoutMs / 1000)}s)`);
+          timeoutErr.status = 504;
+          throw timeoutErr;
+        }
+        throw err;
+      } finally {
+        if (timer) clearTimeout(timer);
+        if (controller) spActiveAbortControllers.delete(controller);
+      }
     }
     throw new Error('Rate limit retries exhausted');
   }
@@ -525,21 +828,28 @@
     const market = String(opts.market || getSelectedSpMarket()).trim().toUpperCase() || 'NZ';
     const dUrl = `https://api.spotify.com/v1/albums/${encodeURIComponent(id)}?market=${encodeURIComponent(market)}`;
     try {
-      const d = await fetchSpotifyWithRetry(dUrl, token, { maxRetries: 2, allowWhenIdle: opts.allowWhenIdle });
+      const d = await fetchSpotifyWithRetry(dUrl, token, {
+        maxRetries: 2,
+        timeoutMs: SP_FETCH_TIMEOUT_MS,
+        allowWhenIdle: opts.allowWhenIdle
+      });
       if (d && d.id) {
-        const meta = {
+        const meta = slimAlbumMeta({
           id: d.id,
           label: String(d.label || '').trim(),
           album_type: d.album_type || '',
           total_tracks: Number(d.total_tracks || 0),
           release_date: d.release_date || '',
           ts: Date.now()
-        };
-        albumMetaCache[id] = meta;
-        return meta;
+        });
+        if (meta) {
+          albumMetaCache[id] = meta;
+          return meta;
+        }
       }
     } catch (e) {
-      if (e && (e.status === 401 || e.status === 403)) throw e;
+      if (e && (e.message === 'Stopped by user' || e.status === 401 || e.status === 403)) throw e;
+      console.warn('[SpotifyEnhanced] fetchSingleAlbumMeta failed cleanly for', id, e?.message || e);
     }
     return null;
   }
@@ -991,6 +1301,47 @@
     }
   }
 
+  function schedulePersistNcmMatchesToCache() {
+    if (isPublicReadOnly() || spIsSearching) return;
+    if (spNcmCacheSaveTimer) clearTimeout(spNcmCacheSaveTimer);
+    spNcmCacheSaveTimer = setTimeout(() => {
+      spNcmCacheSaveTimer = null;
+      if (isPublicReadOnly() || !spResults.length) return;
+      const dateStr = getEl('spBatchDate')?.value || getBeijingTodayStr();
+      const range = Math.max(1, Math.min(30, parseInt(getEl('spBatchDays')?.value || '1', 10) || 1));
+      const market = getSelectedSpMarket();
+      const targetKey = spActiveScanDayKey || `${dateStr}_r${range}_${market}`;
+      const scanCacheAll = loadJsonStore(SP_LABEL_SCAN_CACHE_KEY);
+      const bucket = scanCacheAll[targetKey]
+        || scanCacheAll[`${dateStr}_r${range}_${market}`]
+        || scanCacheAll[`${dateStr}_r${range}`];
+      if (!bucket || typeof bucket !== 'object') return;
+
+      const byId = new Map();
+      for (const it of spResults) {
+        if (it && it.id && it.ncmMatch) byId.set(it.id, slimNcmMatch(it.ncmMatch));
+      }
+      if (!byId.size) return;
+
+      let touched = false;
+      for (const entry of Object.values(bucket)) {
+        if (!entry || !Array.isArray(entry.items)) continue;
+        for (let i = 0; i < entry.items.length; i++) {
+          const item = entry.items[i];
+          if (!item || !item.id) continue;
+          const match = byId.get(item.id);
+          if (match) {
+            entry.items[i] = slimSpotifyItem({ ...item, ncmMatch: match }) || item;
+            touched = true;
+          }
+        }
+      }
+      if (touched) {
+        saveJsonStore(SP_LABEL_SCAN_CACHE_KEY, scanCacheAll);
+      }
+    }, 500);
+  }
+
   async function flushNeteaseMatchQueue() {
     spNcmMatchTimer = null;
     if (!spPendingNcmQueue.length) return;
@@ -1020,10 +1371,12 @@
       if (res.ok) {
         const body = await res.json().catch(() => ({}));
         const matches = body?.matches || {};
+        let anyMatched = false;
         for (const entry of batch) {
           entry.item._ncmPending = false;
           if (matches[entry.item.id]) {
-            entry.item.ncmMatch = matches[entry.item.id];
+            entry.item.ncmMatch = slimNcmMatch(matches[entry.item.id]);
+            anyMatched = true;
           }
           if (itemMatchesActiveFilters(entry.item)) {
             upsertSpotifyCardDom(entry.item);
@@ -1031,6 +1384,13 @@
         }
         spNcmMatchedCount = spResults.filter(x => x.ncmMatch?.matched).length;
         updateSpStats();
+        if (anyMatched) {
+          if (typeof spActiveCacheFlush === 'function') {
+            spActiveCacheFlush();
+          } else {
+            schedulePersistNcmMatchesToCache();
+          }
+        }
       }
     } catch (e) {
       console.warn('[SpotifyModule] NCM match batch error:', e);
@@ -1070,16 +1430,25 @@
       return { cacheHit: true, items: cachedItems };
     }
 
-    const queries = Catalog.buildLabelQueries(entry, {
+    let queries = Catalog.buildLabelQueries(entry, {
       rangeDays: range,
       yearQuery: yearQ,
       mode,
       heatTier: heat.tier
     });
+    // Optimize Friday smart/hot request budget without sacrificing tag:new, extraLabelQueries (e.g. Lacuna), or artistQueries:
+    // Defer unconditional year:YYYY scans to targeted fallback unless full mode or multi-day (>3d) window.
+    if (mode !== 'full' && range <= 3 && yearQ) {
+      const hasTagNew = queries.some(q => /\btag:new\b/i.test(q.q));
+      if (hasTagNew) {
+        queries = queries.filter(q => /\btag:new\b/i.test(q.q) || q.kind === 'artist' || q.kind === 'raw');
+      }
+    }
 
     const candidateById = new Map();
     const allObserved = [];
     const ranQueries = [];
+    const dynamicTagNewCap = mode === 'full' ? 3 : 2;
 
     async function runSearchSpec(qSpec, allowDynamicPage = true) {
       ranQueries.push(qSpec.q);
@@ -1088,7 +1457,7 @@
         if (!spIsSearching) break;
         const offset = page * 10;
         const url = `https://api.spotify.com/v1/search?q=${encodeURIComponent(qSpec.q)}&type=album&limit=10&offset=${offset}&market=${encodeURIComponent(market)}`;
-        const res = await fetchSpotifyWithRetry(url, token, { maxRetries: 4 });
+        const res = await fetchSpotifyWithRetry(url, token, { maxRetries: 4, timeoutMs: SP_FETCH_TIMEOUT_MS });
         const items = res?.albums?.items || [];
         for (const item of items) {
           if (!item || !item.id || !item.release_date) continue;
@@ -1100,12 +1469,12 @@
             }
           }
         }
-        // When tag:new fills a page (10 items), pull up to 3 pages so busy drop days or VA compilations aren't cut off
-        if (allowDynamicPage && items.length === 10 && page + 1 >= maxPages && maxPages < 3 && /\btag:new\b/i.test(qSpec.q)) {
-          maxPages = Math.min(3, maxPages + 1);
+        // Pull up to 2 pages in smart/hot mode (3 in full mode) when tag:new fills a page
+        if (allowDynamicPage && items.length === 10 && page + 1 >= maxPages && maxPages < dynamicTagNewCap && /\btag:new\b/i.test(qSpec.q)) {
+          maxPages = Math.min(dynamicTagNewCap, maxPages + 1);
         }
         if (items.length < 10) break;
-        await new Promise(r => setTimeout(r, 85));
+        await sleepWithStopCheck(110, false);
       }
     }
 
@@ -1115,19 +1484,52 @@
     }
 
     // Anti-miss & VA compilation fallback:
-    // Surfaces missed year releases and parent VA compilations buried behind loose teaser singles.
+    // Full mode runs all catalog fallbacks; smart/hot mode runs at most 1 targeted compilation fallback
+    // when loose singles exist without a parent compilation (or multi-day empty compilationLabel).
     if (spIsSearching && typeof Catalog.buildCompilationFallbackQueries === 'function') {
-      const fallbackSpecs = Catalog.buildCompilationFallbackQueries(entry, {
+      const candidateVals = Array.from(candidateById.values());
+      const rawFallbacks = Catalog.buildCompilationFallbackQueries(entry, {
         rangeDays: range,
         yearQuery: yearQ,
         mode,
         heatTier: heat.tier,
-        candidates: Array.from(candidateById.values()),
+        candidates: candidateVals,
         ranQueries
       });
+      let fallbackSpecs = rawFallbacks;
+      if (mode !== 'full') {
+        let singleCount = 0;
+        let albumCount = 0;
+        let compCount = 0;
+        for (const c of candidateVals) {
+          const t = String(c?.item?.album_type || '').toLowerCase();
+          if (t === 'compilation') compCount++;
+          else if (t === 'album') albumCount++;
+          else if (t === 'single') singleCount++;
+        }
+        const shouldRunTargetedFallback = compCount === 0 && (
+          (Boolean(entry.compilationLabel) && singleCount >= 1)
+          || (singleCount >= 2 && albumCount === 0)
+          || (Boolean(entry.compilationLabel) && range > 3 && candidateVals.length === 0)
+        );
+        if (!shouldRunTargetedFallback || !rawFallbacks.length) {
+          fallbackSpecs = [];
+        } else {
+          const preferredVa = rawFallbacks.find(fb => /artist:"Various Artists"/i.test(fb.q) && /\btag:new\b/i.test(fb.q));
+          const chosen = preferredVa || rawFallbacks[0];
+          fallbackSpecs = chosen ? [{ ...chosen, maxPages: 1 }] : [];
+        }
+      }
       for (const fbSpec of fallbackSpecs) {
         if (!spIsSearching) break;
-        await runSearchSpec(fbSpec, false);
+        try {
+          await runSearchSpec(fbSpec, false);
+        } catch (fbErr) {
+          if (fbErr && (fbErr.message === 'Stopped by user' || fbErr.status === 400 || fbErr.status === 401 || fbErr.status === 403)) {
+            throw fbErr;
+          }
+          console.warn('[SpotifyEnhanced] Fallback query skipped cleanly:', label, fbSpec.q, fbErr?.message || fbErr);
+        }
       }
     }
 
@@ -1139,7 +1541,7 @@
     const candidateEntries = Array.from(candidateById.values());
     let cIdx = 0;
     const isStrict = typeof Catalog.isStrictLabelEntry === 'function' ? Catalog.isStrictLabelEntry(entry) : false;
-    const metaWorkers = Math.min(3, Math.max(1, candidateEntries.length));
+    const metaWorkers = Math.min(2, Math.max(1, candidateEntries.length));
     await Promise.all(Array.from({ length: metaWorkers }, async () => {
       while (cIdx < candidateEntries.length && spIsSearching) {
         const { item, queryKind } = candidateEntries[cIdx++];
@@ -1147,12 +1549,15 @@
         try {
           meta = await fetchSingleAlbumMeta(item.id, token, albumMetaCache, { market });
           if (!meta && isStrict && queryKind !== 'artist' && spIsSearching) {
-            await new Promise(r => setTimeout(r, 250));
+            await sleepWithStopCheck(250, false);
             meta = await fetchSingleAlbumMeta(item.id, token, albumMetaCache, { market });
           }
         } catch (detailErr) {
+          if (detailErr && detailErr.message === 'Stopped by user') break;
           if (detailErr && (detailErr.status === 401 || detailErr.status === 403)) {
             console.warn('[SpotifyEnhanced] Single album detail rejected, using search metadata:', detailErr.message);
+          } else {
+            console.warn('[SpotifyEnhanced] Album meta step failed cleanly:', label, item.id, detailErr?.message || detailErr);
           }
         }
         const resolvedLabel = meta?.label || '';
@@ -1162,7 +1567,7 @@
           }
           continue;
         }
-        finalItems.push({
+        const slimmed = slimSpotifyItem({
           ...item,
           album_type: meta?.album_type || item.album_type || 'single',
           total_tracks: Number(meta?.total_tracks || item.total_tracks || 1),
@@ -1170,6 +1575,7 @@
           matchedLabel: label,
           category: entry.category
         });
+        if (slimmed) finalItems.push(slimmed);
       }
     }));
 
@@ -1283,10 +1689,35 @@
     const albumMetaCache = loadJsonStore(SP_ALBUM_META_CACHE_KEY);
     const scanCacheAll = loadJsonStore(SP_LABEL_SCAN_CACHE_KEY);
     const cacheDayKey = `${dateStr}_r${range}_${market}`;
+    spActiveScanDayKey = cacheDayKey;
     if (!scanCacheAll[cacheDayKey] || typeof scanCacheAll[cacheDayKey] !== 'object') {
       scanCacheAll[cacheDayKey] = {};
     }
     const dayLabelCache = scanCacheAll[cacheDayKey];
+
+    const syncNcmMatchesIntoDayCache = () => {
+      const matchById = new Map();
+      for (const it of spResults) {
+        if (it && it.id && it.ncmMatch) matchById.set(it.id, slimNcmMatch(it.ncmMatch));
+      }
+      if (!matchById.size) return;
+      for (const entry of Object.values(dayLabelCache)) {
+        if (!entry || !Array.isArray(entry.items)) continue;
+        for (let i = 0; i < entry.items.length; i++) {
+          const item = entry.items[i];
+          if (item && item.id && matchById.has(item.id)) {
+            entry.items[i] = slimSpotifyItem({ ...item, ncmMatch: matchById.get(item.id) }) || item;
+          }
+        }
+      }
+    };
+
+    const flushScanCaches = () => {
+      syncNcmMatchesIntoDayCache();
+      saveJsonStore(SP_ALBUM_META_CACHE_KEY, albumMetaCache);
+      saveJsonStore(SP_LABEL_SCAN_CACHE_KEY, scanCacheAll);
+    };
+    spActiveCacheFlush = flushScanCaches;
 
     const dow = getTargetWeekday(dateStr);
     let planList = Catalog.planLabelScanOrder(Catalog.LABEL_CATALOG, dow, spHeatmapData, spActiveCategory);
@@ -1305,7 +1736,7 @@
     updateSpStats({ done: 0, total });
 
     let cursor = 0;
-    const concurrency = 3;
+    const concurrency = 2;
 
     async function worker() {
       while (spIsSearching && !fatalError) {
@@ -1333,7 +1764,7 @@
           for (const it of outcome.items) {
             if (!spRenderedIds.has(it.id)) {
               spRenderedIds.add(it.id);
-              const richItem = { ...it, category: planItem.entry.category, matchedLabel: planItem.entry.name };
+              const richItem = slimSpotifyItem({ ...it, category: planItem.entry.category, matchedLabel: planItem.entry.name }) || { ...it, category: planItem.entry.category, matchedLabel: planItem.entry.name };
               spResults.push(richItem);
               newlyAdded.push(richItem);
               if (itemMatchesActiveFilters(richItem)) {
@@ -1345,10 +1776,10 @@
             queueNeteaseMatch(newlyAdded);
           }
         } catch (e) {
-          if (e.message === 'Stopped by user') break;
+          if (e && e.message === 'Stopped by user') break;
           console.error('[SpotifyWorker]', planItem.entry.name, e);
           failCount++;
-          if (e.status === 401 || e.status === 403 || e.status === 400) {
+          if (e && (e.status === 401 || e.status === 403 || e.status === 400)) {
             fatalError = e;
             spIsSearching = false;
             logStatus(`❌ 扫描中止：${formatSpDiagnosticError(e, activeClientId, activeMode)}`);
@@ -1357,7 +1788,7 @@
           if (failCount >= 6) {
             fatalError = e;
             spIsSearching = false;
-            logStatus(`❌ 连续请求失败，自动停止扫描：${e.message}`);
+            logStatus(`❌ 连续请求失败，自动停止扫描：${e?.message || e}`);
             break;
           }
         }
@@ -1372,37 +1803,54 @@
           `并发(${concurrency})扫描 [${processed}/${total}] ${planItem.entry.name} (${planItem.heat.tier === 'hot' ? '今日高热' : (planItem.heat.tier === 'warm' ? '常规' : '低频')}) · 发现 ${spResults.length} 张 · 网易云匹配 ${spResults.filter(x => x.ncmMatch?.matched).length} 张`
         );
 
-        if (processed % 12 === 0) {
-          saveJsonStore(SP_ALBUM_META_CACHE_KEY, albumMetaCache);
-          saveJsonStore(SP_LABEL_SCAN_CACHE_KEY, scanCacheAll);
+        if (processed % 6 === 0) {
+          flushScanCaches();
         }
-        await new Promise(r => setTimeout(r, 80));
+        try {
+          await sleepWithStopCheck(120, false);
+        } catch (stopErr) {
+          if (stopErr && stopErr.message === 'Stopped by user') break;
+        }
       }
     }
 
-    await Promise.all(Array.from({ length: concurrency }, worker));
+    const stoppedBeforeFinish = { value: false };
+    try {
+      await Promise.all(Array.from({ length: concurrency }, worker));
+      if (!spIsSearching && !fatalError && processed < total) {
+        stoppedBeforeFinish.value = true;
+      }
+    } finally {
+      flushScanCaches();
+      flushObservedHeatmap();
+      spActiveCacheFlush = null;
+      spIsSearching = false;
+      for (const c of spActiveAbortControllers) {
+        try { c.abort(); } catch {}
+      }
+      spActiveAbortControllers.clear();
 
-    saveJsonStore(SP_ALBUM_META_CACHE_KEY, albumMetaCache);
-    saveJsonStore(SP_LABEL_SCAN_CACHE_KEY, scanCacheAll);
-    flushObservedHeatmap();
-
-    spIsSearching = false;
-    if (getEl('btnSpBatchStart')) getEl('btnSpBatchStart').disabled = false;
-    if (getEl('btnSpBatchStop')) getEl('btnSpBatchStop').disabled = true;
-    if (getEl('btnSpBatchExport')) getEl('btnSpBatchExport').disabled = spResults.length === 0;
-    if (getEl('btnSpExportSnapshot')) getEl('btnSpExportSnapshot').disabled = spResults.length === 0;
-    updateSpStats();
-    renderFilteredSpotifyResults();
+      if (getEl('btnSpBatchStart')) getEl('btnSpBatchStart').disabled = false;
+      if (getEl('btnSpBatchStop')) getEl('btnSpBatchStop').disabled = true;
+      if (getEl('btnSpBatchExport')) getEl('btnSpBatchExport').disabled = spResults.length === 0;
+      if (getEl('btnSpExportSnapshot')) getEl('btnSpExportSnapshot').disabled = spResults.length === 0;
+      updateSpStats();
+      renderFilteredSpotifyResults();
+    }
 
     if (!fatalError) {
       const elapsedStr = formatElapsed(Date.now() - spScanStartedAt);
-      const tailHint = hasScanBackend()
-        ? `正在后台补全网易云匹配 (${spResults.filter(x => x.ncmMatch?.matched).length}/${spResults.length})`
-        : '浏览器直扫模式完成（可点击卡片下方在网易云检索）';
-      logStatus(`✅ 扫描完成（耗时 ${elapsedStr}）：扫描 ${processed}/${total} 厂牌（缓存 ${cacheHits}），发现 ${spResults.length} 张发行，${tailHint}。`);
-      if (spAutoPublishPending && spResults.length > 0 && !spPendingNcmQueue.length && hasScanBackend()) {
-        spAutoPublishPending = false;
-        window.publishSpotifySnapshot();
+      if (stoppedBeforeFinish.value) {
+        logStatus(`⏹️ 已停止扫描并保存缓存（耗时 ${elapsedStr}）：已处理 ${processed}/${total} 厂牌，已保留 ${spResults.length} 张发行（刷新页面可自动恢复）。`);
+      } else {
+        const tailHint = hasScanBackend()
+          ? `正在后台补全网易云匹配 (${spResults.filter(x => x.ncmMatch?.matched).length}/${spResults.length})`
+          : '浏览器直扫模式完成（可点击卡片下方在网易云检索）';
+        logStatus(`✅ 扫描完成（耗时 ${elapsedStr}）：扫描 ${processed}/${total} 厂牌（缓存 ${cacheHits}），发现 ${spResults.length} 张发行，${tailHint}。`);
+        if (spAutoPublishPending && spResults.length > 0 && !spPendingNcmQueue.length && hasScanBackend()) {
+          spAutoPublishPending = false;
+          window.publishSpotifySnapshot();
+        }
       }
     } else {
       spAutoPublishPending = false;
@@ -1413,7 +1861,14 @@
     spIsSearching = false;
     spAutoPublishPending = false;
     window.__stopSpotifyAppScan = true;
-    logStatus('正在停止扫描并保存缓存...');
+    for (const c of spActiveAbortControllers) {
+      try { c.abort(); } catch {}
+    }
+    spActiveAbortControllers.clear();
+    if (typeof spActiveCacheFlush === 'function') {
+      try { spActiveCacheFlush(); } catch {}
+    }
+    logStatus(`正在停止扫描并已保存当前 ${spResults.length} 张缓存...`);
   };
 
   window.showSpMockCard = async function () {
@@ -1595,41 +2050,104 @@
     }
   }
 
-  function restoreCachedLocalDayResults() {
-    if (isPublicReadOnly()) return;
-    const dateStr = getEl('spBatchDate')?.value || getBeijingTodayStr();
-    const range = Math.max(1, Math.min(30, parseInt(getEl('spBatchDays')?.value || '1', 10) || 1));
-    const market = getSelectedSpMarket();
-    const cacheDayKey = `${dateStr}_r${range}_${market}`;
-    const scanCacheAll = loadJsonStore(SP_LABEL_SCAN_CACHE_KEY);
-    const dayCache = scanCacheAll[cacheDayKey] || scanCacheAll[`${dateStr}_r${range}`];
-    if (!dayCache || typeof dayCache !== 'object') {
-      renderFilteredSpotifyResults();
-      return;
-    }
-
+  function extractCachedItemsFromBucket(dayCache) {
     const restored = [];
     const seen = new Set();
+    if (!dayCache || typeof dayCache !== 'object') return { restored, seen };
     for (const [label, entry] of Object.entries(dayCache)) {
       if (!entry || !Array.isArray(entry.items)) continue;
       const catEntry = Catalog.findCatalogEntry(label);
       for (const it of entry.items) {
         if (!it || !it.id || seen.has(it.id)) continue;
         seen.add(it.id);
-        restored.push({ ...it, matchedLabel: it.matchedLabel || label, category: catEntry?.category || it.category || 'indie-electronic' });
+        const normalized = slimSpotifyItem({
+          ...it,
+          matchedLabel: it.matchedLabel || label,
+          category: catEntry?.category || it.category || 'indie-electronic'
+        }) || {
+          ...it,
+          matchedLabel: it.matchedLabel || label,
+          category: catEntry?.category || it.category || 'indie-electronic'
+        };
+        restored.push(normalized);
       }
     }
+    return { restored, seen };
+  }
+
+  function restoreCachedLocalDayResults() {
+    if (isPublicReadOnly()) return;
+    const dateStr = getEl('spBatchDate')?.value || getBeijingTodayStr();
+    const range = Math.max(1, Math.min(30, parseInt(getEl('spBatchDays')?.value || '1', 10) || 1));
+    const market = getSelectedSpMarket();
+    const exactKey = `${dateStr}_r${range}_${market}`;
+    const legacyKey = `${dateStr}_r${range}`;
+    const scanCacheAll = loadJsonStore(SP_LABEL_SCAN_CACHE_KEY);
+
+    let chosenKey = '';
+    let restored = [];
+    let seen = new Set();
+
+    const tryBucket = (key) => {
+      const bucket = scanCacheAll[key];
+      if (!bucket || typeof bucket !== 'object') return false;
+      const res = extractCachedItemsFromBucket(bucket);
+      if (res.restored.length > 0) {
+        chosenKey = key;
+        restored = res.restored;
+        seen = res.seen;
+        return true;
+      }
+      return false;
+    };
+
+    if (!tryBucket(exactKey) && !tryBucket(legacyKey)) {
+      const escDate = dateStr.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const escMarket = market.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const fallbackRe = new RegExp(`^${escDate}_r\\d+_${escMarket}$`, 'i');
+      const candidates = Object.keys(scanCacheAll)
+        .filter(k => fallbackRe.test(k))
+        .map(k => {
+          const res = extractCachedItemsFromBucket(scanCacheAll[k]);
+          const { maxTs } = getScanBucketFreshness(k, scanCacheAll[k]);
+          return { key: k, restored: res.restored, seen: res.seen, count: res.restored.length, maxTs };
+        })
+        .filter(x => x.count > 0)
+        .sort((a, b) => (b.count - a.count) || (b.maxTs - a.maxTs));
+      if (candidates.length) {
+        chosenKey = candidates[0].key;
+        restored = candidates[0].restored;
+        seen = candidates[0].seen;
+      }
+    }
+
     if (restored.length) {
+      spActiveScanDayKey = chosenKey || exactKey;
       spResults = restored;
       spRenderedIds = seen;
+      spNcmMatchedCount = restored.filter(x => x.ncmMatch?.matched).length;
       if (getEl('btnSpBatchExport')) getEl('btnSpBatchExport').disabled = false;
       if (getEl('btnSpExportSnapshot')) getEl('btnSpExportSnapshot').disabled = false;
       renderFilteredSpotifyResults();
       updateSpStats();
-      queueNeteaseMatch(restored);
-      logStatus(`已恢复当日缓存 ${restored.length} 张 Spotify 发行，正在补全网易云匹配…`);
+      const needNcm = restored.filter(x => !x.ncmMatch);
+      if (needNcm.length) {
+        queueNeteaseMatch(needNcm);
+      }
+      const keyNote = (chosenKey && chosenKey !== exactKey) ? `（匹配缓存 ${chosenKey}）` : '';
+      const ncmNote = needNcm.length
+        ? `，已关联 ${spNcmMatchedCount} 张，正在补全剩余 ${needNcm.length} 张网易云匹配…`
+        : `，已恢复 ${spNcmMatchedCount} 张网易云关联。`;
+      logStatus(`已恢复当日缓存 ${restored.length} 张 Spotify 发行${keyNote}${ncmNote}`);
     } else {
+      spActiveScanDayKey = exactKey;
+      spResults = [];
+      spRenderedIds.clear();
+      spNcmMatchedCount = 0;
+      if (getEl('btnSpBatchExport')) getEl('btnSpBatchExport').disabled = true;
+      if (getEl('btnSpExportSnapshot')) getEl('btnSpExportSnapshot').disabled = true;
       renderFilteredSpotifyResults();
+      updateSpStats();
     }
   }
 
@@ -1748,6 +2266,25 @@
       });
     }
 
+    if (!isPublicReadOnly()) {
+      ['spBatchDate', 'spBatchDays', 'spScanMarket'].forEach(id => {
+        const node = getEl(id);
+        if (node && !node.__spCacheRestoreBound) {
+          node.__spCacheRestoreBound = true;
+          node.addEventListener('change', () => {
+            if (id === 'spScanMarket') {
+              try { STORE.setItem('sp_scan_market', node.value || 'NZ'); } catch {}
+            }
+            if (!spIsSearching) {
+              restoreCachedLocalDayResults();
+              updateSpStats();
+              if (spHeatmapVisible) renderHeatmapDrawer();
+            }
+          });
+        }
+      });
+    }
+
     if (isPublicReadOnly()) {
       ['snapshotDate', 'snapshotRange', 'snapshotPrev', 'snapshotNext'].forEach(id => {
         const node = getEl(id);
@@ -1789,12 +2326,6 @@
       const mSel = getEl('spScanMarket');
       if (mSel) {
         mSel.value = getSelectedSpMarket();
-        if (!mSel.__spBound) {
-          mSel.__spBound = true;
-          mSel.addEventListener('change', () => {
-            try { STORE.setItem('sp_scan_market', mSel.value || 'NZ'); } catch {}
-          });
-        }
       }
 
       bindPanelEvents();
@@ -1844,4 +2375,16 @@
       console.error('[SpotifyModule] Init error:', e);
     }
   });
+
+  window.__NAF_SPOTIFY_INTERNAL__ = {
+    slimSpotifyItem,
+    slimAlbumMeta,
+    pruneScanCacheBuckets,
+    pruneAlbumMetaCache,
+    saveJsonStore,
+    restoreCachedLocalDayResults,
+    SP_LABEL_SCAN_CACHE_KEY,
+    SP_ALBUM_META_CACHE_KEY,
+    SP_FETCH_TIMEOUT_MS
+  };
 })();

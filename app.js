@@ -405,9 +405,8 @@
       }
     }
   }
-  checkSpotifyAuth();
-
   const LS_KEY = 'netease-feed-settings-v1';
+  checkSpotifyAuth();
   // 为设置提供跨端口（同域）备份：使用 cookie 存一份 JSON
   function backupSettingsCookie(jsonText){
     if (window.NAF_PUBLIC_MODE) return;
@@ -522,7 +521,34 @@
   let __enhancedCompilationFlushTimer = null;
   let __enhancedCompilationFlushItems = [];
   let __enhancedCompilationFlushBindPreview = false;
+  let __audioEl = null;
+  let __audioBound = false;
+  let __currentCard = null;
+  let __currentTrackId = null;
+  let __currentTracks = null; // {id,name}[]
+  let __currentIndex = -1;
+  let __dialogAudioEl = null;
+  let __dialogCurrentTrackId = null;
+  let __dialogCurrentTracks = null;
+  let __dialogCurrentIndex = -1;
+  let __playlistDialogBound = false;
+  let __playlistCache = { uid: null, items: [], ts: 0 };
+  let __playlistSelection = { mode: 'single', track: null, tracks: [], sourceCard: null, user: null, items: [], selectedIds: new Set(), filteredIds: [], selectedTrackIds: new Set() };
+  let __draggingPinnedPlaylistId = 0;
+  let __commentDialogBound = false;
+  let __commentSelection = null;
   let __enhancedUiState = createEnhancedUiState();
+  let __enhancedPersistTimer = null;
+  let __enhancedCompilationAggregateTaskId = '';
+  let __enhancedCompilationAggregateRawCount = 0;
+  let __enhancedCompilationAggregateBuckets = new Map();
+  let __enhancedCompilationAggregateItems = [];
+  let __enhancedCompilationAggregateDirty = false;
+  let __enhancedDeferredPanelDirty = new Set();
+  let __lastNcmLabelsInput = [];
+  const __labelsFilterState = { keyword: '', source: 'all', hotOnly: false };
+  const __LABEL_DOW_ORDER = [1, 2, 3, 4, 5, 6, 0];
+  const __LABEL_DOW_SHORT = ['日', '一', '二', '三', '四', '五', '六'];
   const settings = loadSettings();
   bindSettingsUI(settings);
   // 保障诊断按钮绑定（有些浏览器在对话未打开前元素未可交互）
@@ -623,13 +649,6 @@
     return '尚未加载数据，点击右上角“设置”并保存后刷新。';
   }
 
-  let __enhancedPersistTimer = null;
-  let __enhancedCompilationAggregateTaskId = '';
-  let __enhancedCompilationAggregateRawCount = 0;
-  let __enhancedCompilationAggregateBuckets = new Map();
-  let __enhancedCompilationAggregateItems = [];
-  let __enhancedCompilationAggregateDirty = false;
-  let __enhancedDeferredPanelDirty = new Set();
   function persistEnhancedUiState(){
     try{
       __enhancedUiState.updatedAt = Date.now();
@@ -4373,12 +4392,12 @@
   // Spotify：按厂牌检索专辑并按日期过滤
   // [Mod] 返回值改为 { items: [], debug: {} } 以便于排查无结果原因
   // 简单的带超时 Fetch 包装
-   const fetchWithTimeout = (url, options = {}, timeout = 30000) => {
+  function fetchWithTimeout(url, options = {}, timeout = 30000){
      return Promise.race([
        fetch(url, options),
        new Promise((_, reject) => setTimeout(() => reject(new Error('Request timeout')), timeout))
      ]);
-   };
+   }
 
   async function searchSpotifyAlbumsByLabel(token, keyword, market, days, exact, onWait){
     const key = String(keyword||'').trim();
@@ -5265,22 +5284,7 @@
   }
 
   // --- 试听播放逻辑 ---
-  let __audioEl = null;
-  let __audioBound = false;
-  let __currentCard = null;
-  let __currentTrackId = null;
-  let __currentTracks = null; // {id,name}[]
-  let __currentIndex = -1;
-  let __dialogAudioEl = null;
-  let __dialogCurrentTrackId = null;
-  let __dialogCurrentTracks = null;
-  let __dialogCurrentIndex = -1;
-  let __playlistDialogBound = false;
-  let __playlistCache = { uid: null, items: [], ts: 0 };
-  let __playlistSelection = { mode: 'single', track: null, tracks: [], sourceCard: null, user: null, items: [], selectedIds: new Set(), filteredIds: [], selectedTrackIds: new Set() };
-  let __draggingPinnedPlaylistId = 0;
-  let __commentDialogBound = false;
-  let __commentSelection = null;
+  // (__audioEl / __audioBound 等状态变量已提升至 IIFE 顶部状态区，避免启动恢复缓存触发 TDZ)
   function ensureAudio(){
     if(!__audioEl){
       __audioEl = new Audio();
@@ -6440,10 +6444,7 @@
   }
 
   // 厂牌汇总渲染（融合网易云 + Spotify 雷达双向联动 + 星期热力趋势）
-  let __lastNcmLabelsInput = [];
-  const __labelsFilterState = { keyword: '', source: 'all', hotOnly: false };
-  const __LABEL_DOW_ORDER = [1, 2, 3, 4, 5, 6, 0];
-  const __LABEL_DOW_SHORT = ['日', '一', '二', '三', '四', '五', '六'];
+  // (__lastNcmLabelsInput / __labelsFilterState / __LABEL_DOW_* 已提升至 IIFE 顶部状态区，避免启动恢复缓存触发 TDZ)
 
   function normLabelSummaryKey(name, artist) {
     const clean = s => String(s || '').toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]+/g, ' ').trim();

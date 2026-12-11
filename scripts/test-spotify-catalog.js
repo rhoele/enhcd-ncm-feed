@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
+const vm = require('vm');
 
 const catalog = require('../spotify-labels-catalog.js');
 const checkPublic = require('./lib/check-public.js');
@@ -301,4 +302,187 @@ test('check-public rejects hardcoded Spotify client IDs or leaked tokens', () =>
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }
+});
+
+test('app.js declares __lastNcmLabelsInput and label state before any renderLabelsFeed call (no TDZ)', () => {
+  const appPaths = [path.join(__dirname, '../app.js')];
+  const localAppPath = 'C:\\netease-artist-feed\\app.js';
+  if (fs.existsSync(localAppPath)) appPaths.push(localAppPath);
+
+  for (const appPath of appPaths) {
+    const src = fs.readFileSync(appPath, 'utf8');
+    // Verify valid JS syntax via vm.Script
+    assert.doesNotThrow(() => new vm.Script(src, { filename: appPath }));
+
+    const firstCallIdx = src.indexOf('renderLabelsFeed(');
+    assert.ok(firstCallIdx > 0, `Expected renderLabelsFeed() call in ${appPath}`);
+
+    for (const varName of ['__lastNcmLabelsInput', '__labelsFilterState', '__LABEL_DOW_ORDER', '__LABEL_DOW_SHORT']) {
+      const declMatch = src.match(new RegExp(`\\b(?:let|const|var)\\s+${varName}\\b`));
+      assert.ok(declMatch, `Expected declaration for ${varName} in ${appPath}`);
+      assert.ok(
+        declMatch.index < firstCallIdx,
+        `TDZ risk in ${appPath}: ${varName} declared at offset ${declMatch.index} after first renderLabelsFeed() call at ${firstCallIdx}`
+      );
+    }
+  }
+});
+
+test('spotify-module.js: slimSpotifyItem strips bloat, prunes cache buckets, recovers from QuotaExceededError, and restores cache', () => {
+  const modPath = path.join(__dirname, '../spotify-module.js');
+  const modSrc = fs.readFileSync(modPath, 'utf8');
+
+  // Verify AbortController timeout + finally clearTimeout + incremental/stop/finally flush + change listeners
+  assert.match(modSrc, /SP_FETCH_TIMEOUT_MS\s*=\s*15000/);
+  assert.match(modSrc, /new AbortController\(\)/);
+  assert.match(modSrc, /finally\s*\{[\s\S]*?clearTimeout\(timer\)/);
+  assert.match(modSrc, /processed\s*%\s*6\s*===\s*0/);
+  assert.match(modSrc, /stopSpBatchSearch\s*=\s*function[\s\S]*?spActiveCacheFlush/);
+  assert.match(modSrc, /\['spBatchDate',\s*'spBatchDays',\s*'spScanMarket'\]/);
+
+  // Load spotify-module.js in an isolated VM sandbox to exercise slimSpotifyItem, QuotaExceededError recovery, and cache restoration
+  const backing = new Map();
+  let quotaLimitBytes = Infinity;
+  const mockStore = {
+    getItem(k) { return backing.has(k) ? backing.get(k) : null; },
+    setItem(k, v) {
+      const str = String(v);
+      let total = str.length;
+      for (const [ek, ev] of backing.entries()) {
+        if (ek !== k) total += String(ev).length;
+      }
+      if (total > quotaLimitBytes) {
+        const err = new Error('Storage quota exceeded');
+        err.name = 'QuotaExceededError';
+        err.code = 22;
+        throw err;
+      }
+      backing.set(k, str);
+    },
+    removeItem(k) { backing.delete(k); }
+  };
+
+  const elements = {
+    spBatchDate: { value: '2026-12-11', addEventListener() {} },
+    spBatchDays: { value: '1', addEventListener() {} },
+    spScanMarket: { value: 'NZ', addEventListener() {} },
+    spBatchStatus: { textContent: '' },
+    btnSpBatchExport: { disabled: true },
+    btnSpExportSnapshot: { disabled: true },
+    spotifyAutoFeed: { innerHTML: '', className: '', querySelector() { return null; }, querySelectorAll() { return []; }, appendChild() {} },
+    spGenrePills: { innerHTML: '', addEventListener() {} }
+  };
+
+  const sandbox = {
+    console: { log() {}, warn() {}, error() {}, debug() {} },
+    Date, Math, JSON, Set, Map, Array, Object, Number, String, Boolean, RegExp, Error, Promise, URLSearchParams,
+    setTimeout, clearTimeout,
+    encodeURIComponent, decodeURIComponent,
+    CSS: { escape: s => String(s) },
+    CustomEvent: class CustomEvent { constructor(type, init) { this.type = type; this.detail = init?.detail; } },
+    location: { hostname: '127.0.0.1', pathname: '/index-enhanced.html', port: '8000', origin: 'http://127.0.0.1:8000' },
+    localStorage: mockStore,
+    sessionStorage: mockStore,
+    document: {
+      getElementById: id => elements[id] || null,
+      querySelector: () => null,
+      createElement: () => ({ setAttribute() {}, className: '', innerHTML: '' })
+    },
+    fetch: async () => ({ ok: false, status: 500, json: async () => ({}), text: async () => '' }),
+    window: null
+  };
+  sandbox.window = sandbox;
+  sandbox.NAFSpotifyCatalog = catalog;
+  sandbox.NAF_STORAGE = mockStore;
+  sandbox.NAF_PUBLIC_MODE = false;
+  sandbox.addEventListener = () => {};
+  sandbox.dispatchEvent = () => {};
+
+  vm.runInNewContext(modSrc, sandbox, { filename: modPath });
+  const internal = sandbox.__NAF_SPOTIFY_INTERNAL__;
+  assert.ok(internal, 'Expected __NAF_SPOTIFY_INTERNAL__ test hooks');
+
+  // 1. slimSpotifyItem strips available_markets, copyrights, redundant images, and trims tracks
+  const bloatedAlbum = {
+    id: 'sp_alb_1',
+    name: 'Lacuna Horizon',
+    artists: [{ id: 'a1', name: 'Aether', href: 'https://api.spotify.com/v1/artists/a1', uri: 'spotify:artist:a1' }],
+    release_date: '2026-12-11',
+    release_date_precision: 'day',
+    album_type: 'album',
+    total_tracks: 12,
+    available_markets: Array.from({ length: 180 }, (_, i) => `M${i}`),
+    copyrights: [{ text: '(C) 2026 Lacuna Recordings', type: 'C' }, { text: '(P) 2026 Lacuna Recordings', type: 'P' }],
+    images: [
+      { url: 'https://i.scdn.co/image/cover640', width: 640, height: 640 },
+      { url: 'https://i.scdn.co/image/cover300', width: 300, height: 300 },
+      { url: 'https://i.scdn.co/image/cover64', width: 64, height: 64 }
+    ],
+    external_urls: { spotify: 'https://open.spotify.com/album/sp_alb_1' },
+    href: 'https://api.spotify.com/v1/albums/sp_alb_1',
+    uri: 'spotify:album:sp_alb_1',
+    label: 'Lacuna Recordings',
+    matchedLabel: 'Lacuna',
+    category: 'melodic-bass',
+    ncmMatch: {
+      matched: true,
+      ncmAlbumId: 999001,
+      ncmAlbumLink: 'https://music.163.com/#/album?id=999001',
+      ncmArtistId: 12345,
+      ncmPicUrl: 'https://p1.music.126.net/cover.jpg',
+      trackCount: 1,
+      extraBlob: 'x'.repeat(400),
+      tracks: [{ id: 777, name: 'Track 1', artists: 'Aether', link: 'https://music.163.com/#/song?id=777', rawMeta: 'z'.repeat(200) }]
+    }
+  };
+
+  const slim = internal.slimSpotifyItem(bloatedAlbum);
+  assert.equal(slim.id, 'sp_alb_1');
+  assert.equal('available_markets' in slim, false);
+  assert.equal('copyrights' in slim, false);
+  assert.equal('href' in slim, false);
+  assert.equal(slim.images.length, 1);
+  assert.equal(slim.picUrl, 'https://i.scdn.co/image/cover640');
+  assert.deepEqual(JSON.parse(JSON.stringify(slim.artists)), [{ name: 'Aether' }]);
+  assert.equal(slim.ncmMatch.matched, true);
+  assert.equal(slim.ncmMatch.tracks.length, 1);
+  assert.equal('rawMeta' in slim.ncmMatch.tracks[0], false);
+  assert.ok(JSON.stringify(slim).length < JSON.stringify(bloatedAlbum).length * 0.45);
+
+  // 2. saveJsonStore prunes scanCacheAll to 3 newest buckets
+  const multiBuckets = {
+    '2026-12-01_r1_NZ': { Lacuna: { ts: 1000, mode: 'smart', items: [bloatedAlbum] } },
+    '2026-12-05_r1_NZ': { Lacuna: { ts: 2000, mode: 'smart', items: [bloatedAlbum] } },
+    '2026-12-08_r1_NZ': { Lacuna: { ts: 3000, mode: 'smart', items: [bloatedAlbum] } },
+    '2026-12-10_r1_NZ': { Lacuna: { ts: 4000, mode: 'smart', items: [bloatedAlbum] } },
+    '2026-12-11_r2_NZ': { Lacuna: { ts: 5000, mode: 'smart', items: [bloatedAlbum] } }
+  };
+  assert.equal(internal.saveJsonStore(internal.SP_LABEL_SCAN_CACHE_KEY, multiBuckets), true);
+  const storedAfterPrune = JSON.parse(mockStore.getItem(internal.SP_LABEL_SCAN_CACHE_KEY));
+  assert.deepEqual(Object.keys(storedAfterPrune).sort(), ['2026-12-08_r1_NZ', '2026-12-10_r1_NZ', '2026-12-11_r2_NZ']);
+  assert.equal('available_markets' in storedAfterPrune['2026-12-11_r2_NZ'].Lacuna.items[0], false);
+
+  // 3. QuotaExceededError recovery evicts older buckets / albumMetaCache and still persists newest bucket
+  mockStore.setItem(internal.SP_ALBUM_META_CACHE_KEY, JSON.stringify({ big: 'a'.repeat(1800) }));
+  const newestSize = JSON.stringify({ '2026-12-11_r2_NZ': storedAfterPrune['2026-12-11_r2_NZ'] }).length;
+  quotaLimitBytes = newestSize + 200; // Too tight for 3 buckets + albumMetaCache, fits after eviction
+  const savedAfterRecovery = internal.saveJsonStore(internal.SP_LABEL_SCAN_CACHE_KEY, {
+    '2026-12-08_r1_NZ': { Lacuna: { ts: 3000, mode: 'smart', items: [bloatedAlbum] } },
+    '2026-12-10_r1_NZ': { Lacuna: { ts: 4000, mode: 'smart', items: [bloatedAlbum] } },
+    '2026-12-11_r2_NZ': { Lacuna: { ts: 5000, mode: 'smart', items: [bloatedAlbum] } }
+  });
+  assert.equal(savedAfterRecovery, true);
+  const recovered = JSON.parse(mockStore.getItem(internal.SP_LABEL_SCAN_CACHE_KEY));
+  assert.deepEqual(Object.keys(recovered), ['2026-12-11_r2_NZ']);
+  quotaLimitBytes = Infinity;
+
+  // 4. restoreCachedLocalDayResults restores fallback dateStr_r*_market bucket with cover art & NCM match and enables export buttons
+  internal.restoreCachedLocalDayResults();
+  const radarItems = sandbox.getSpotifyRadarItems();
+  assert.equal(radarItems.length, 1);
+  assert.equal(radarItems[0].id, 'sp_alb_1');
+  assert.equal(radarItems[0].picUrl, 'https://i.scdn.co/image/cover640');
+  assert.equal(radarItems[0].ncmMatch.matched, true);
+  assert.equal(elements.btnSpBatchExport.disabled, false);
+  assert.equal(elements.btnSpExportSnapshot.disabled, false);
 });
