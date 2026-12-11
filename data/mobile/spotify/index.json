@@ -1,15 +1,14 @@
 {
   "schema_version": 1,
   "timezone": "Asia/Shanghai",
-  "updated_at": "2026-12-11T09:04:13.174Z",
+  "updated_at": "2026-12-11T10:35:09.201Z",
   "latest_date": "2026-12-11",
   "label_count": 224,
-  "elapsed_ms": 1220,
-  "matched_ncm_count": 137,
+  "matched_ncm_count": 271,
   "dates": [
     {
       "date": "2026-12-11",
-      "count": 50
+      "count": 213
     },
     {
       "date": "2026-12-10",
