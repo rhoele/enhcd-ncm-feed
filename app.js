@@ -2744,6 +2744,14 @@
         renderEnhancedPanelsFromState();
         // 扫描进度触发的重渲染要保持用户当前滚动位置，否则每 30 秒被拉回顶部
         activateEnhancedTab(__enhancedUiState.activeTab, { preserveCurrentScroll: !!quiet, restoreScroll: !!quiet });
+        if(!__enhancedUiState.newReleases.length){
+          const compCnt = __enhancedUiState.compilations.length;
+          renderFeedSection(
+            ENHANCED_TAB_NEW,
+            [],
+            `${scopeText} 暂未产出本人新作快照（合辑区已有 ${compCnt} 张），可切换“扫描合辑”或“前一天”查看。`
+          );
+        }
         persistEnhancedUiState();
         try{ window.NAF_STORAGE.setItem(rangedKey, JSON.stringify(items)); }catch{}
         __staticStatusText = `云端快照 ${scopeText} · ${items.length} 张（只读模式）`
