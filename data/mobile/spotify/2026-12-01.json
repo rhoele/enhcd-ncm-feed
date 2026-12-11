@@ -1,0 +1,684 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-01",
+  "timezone": "Asia/Shanghai",
+  "updated_at": "2026-12-11T16:27:06.618Z",
+  "count": 13,
+  "items": [
+    {
+      "id": "0BdeIffFh5Gvq6kXJs6r62",
+      "name": "Winter Mix Vol.3",
+      "artists": [
+        {
+          "name": "DnB Allstars"
+        }
+      ],
+      "artistName": "DnB Allstars",
+      "release_date": "2026-12-01",
+      "publishTime": 1796054400000,
+      "album_type": "album",
+      "total_tracks": 25,
+      "label": "DnB Allstars",
+      "matchedLabel": "DnB Allstars Records",
+      "category": "dnb",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b273b542ca2a6e7d7304bbb74174",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/0BdeIffFh5Gvq6kXJs6r62"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b273b542ca2a6e7d7304bbb74174",
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "ncmMatch": {
+        "matched": false,
+        "score": 0,
+        "ncmAlbumId": 0,
+        "ncmAlbumLink": "",
+        "ncmArtistId": 0,
+        "ncmArtistName": "",
+        "ncmName": "",
+        "ncmPicUrl": "",
+        "ncmCompany": "",
+        "publishTime": 0,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Winter%20Mix%20Vol.3%20DnB%20Allstars&type=10"
+      }
+    },
+    {
+      "id": "4KuNxyaokf3gVx5GdBNwQe",
+      "name": "The Sky EP",
+      "artists": [
+        {
+          "name": "Alex Albrecht"
+        }
+      ],
+      "artistName": "Alex Albrecht",
+      "release_date": "2026-12-01",
+      "publishTime": 1796054400000,
+      "album_type": "single",
+      "total_tracks": 5,
+      "label": "Anjunadeep",
+      "matchedLabel": "Anjunadeep",
+      "category": "house-trance",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b2737a2ccb3f9e57f3be495c203a",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/4KuNxyaokf3gVx5GdBNwQe"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b2737a2ccb3f9e57f3be495c203a",
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "ncmMatch": {
+        "matched": true,
+        "score": 0,
+        "ncmAlbumId": 412521502,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=412521502",
+        "ncmArtistId": 14121287,
+        "ncmArtistName": "",
+        "ncmName": "",
+        "ncmPicUrl": "https://p3.music.126.net/heiCE8BHO4gRwA6Qxwi-og==/109951174361665691.jpg",
+        "ncmCompany": "",
+        "publishTime": 0,
+        "tracks": [
+          {
+            "id": 3466644459,
+            "name": "The Sky",
+            "artists": "Alex Albrecht",
+            "link": "https://music.163.com/#/song?id=3466644459"
+          },
+          {
+            "id": 3466645149,
+            "name": "Mr Proud",
+            "artists": "Alex Albrecht",
+            "link": "https://music.163.com/#/song?id=3466645149"
+          },
+          {
+            "id": 3466644461,
+            "name": "Be Yours",
+            "artists": "Alex Albrecht",
+            "link": "https://music.163.com/#/song?id=3466644461"
+          },
+          {
+            "id": 3466645151,
+            "name": "Third Time Lucky",
+            "artists": "Alex Albrecht",
+            "link": "https://music.163.com/#/song?id=3466645151"
+          },
+          {
+            "id": 3466644462,
+            "name": "The Sky (Extended Mix)",
+            "artists": "Alex Albrecht",
+            "link": "https://music.163.com/#/song?id=3466644462"
+          }
+        ],
+        "trackCount": 5,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=The%20Sky%20EP%20Alex%20Albrecht&type=10"
+      }
+    },
+    {
+      "id": "0cECHPwFWSdJjCegBMgXJp",
+      "name": "Lost in Your Goodbye",
+      "artists": [
+        {
+          "name": "HALCYON"
+        }
+      ],
+      "artistName": "HALCYON",
+      "release_date": "2026-12-01",
+      "publishTime": 1796054400000,
+      "album_type": "single",
+      "total_tracks": 5,
+      "label": "Halcyon",
+      "matchedLabel": "Halcyon",
+      "category": "dubstep-bass",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b2730dc400e37940a0a7ddf94c40",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/0cECHPwFWSdJjCegBMgXJp"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b2730dc400e37940a0a7ddf94c40",
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "ncmMatch": {
+        "matched": false,
+        "score": 0,
+        "ncmAlbumId": 0,
+        "ncmAlbumLink": "",
+        "ncmArtistId": 0,
+        "ncmArtistName": "",
+        "ncmName": "",
+        "ncmPicUrl": "",
+        "ncmCompany": "",
+        "publishTime": 0,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Lost%20in%20Your%20Goodbye%20HALCYON&type=10"
+      }
+    },
+    {
+      "id": "0zOc7Ydlz13bqgMVKed9rd",
+      "name": "UFO",
+      "artists": [
+        {
+          "name": "DARK MATTER"
+        }
+      ],
+      "artistName": "DARK MATTER",
+      "release_date": "2026-12-01",
+      "publishTime": 1796054400000,
+      "album_type": "single",
+      "total_tracks": 1,
+      "label": "WAKAAN",
+      "matchedLabel": "WAKAAN",
+      "category": "dubstep-bass",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b273b37fba2b509e13bffcf1c65d",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/0zOc7Ydlz13bqgMVKed9rd"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b273b37fba2b509e13bffcf1c65d",
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "ncmMatch": {
+        "matched": true,
+        "score": 0,
+        "ncmAlbumId": 408898638,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=408898638",
+        "ncmArtistId": 136785,
+        "ncmArtistName": "",
+        "ncmName": "",
+        "ncmPicUrl": "https://p4.music.126.net/C9SLxCySY2xCNNLSH6NPjA==/109951174273923804.jpg",
+        "ncmCompany": "",
+        "publishTime": 0,
+        "tracks": [
+          {
+            "id": 3459520656,
+            "name": "UFO",
+            "artists": "Dark Matter",
+            "link": "https://music.163.com/#/song?id=3459520656"
+          }
+        ],
+        "trackCount": 1,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=UFO%20DARK%20MATTER&type=10"
+      }
+    },
+    {
+      "id": "41cTxJEKqUVvLiCa4AD7jX",
+      "name": "Germ",
+      "artists": [
+        {
+          "name": "NTKND"
+        },
+        {
+          "name": "DnB Doctor"
+        }
+      ],
+      "artistName": "NTKND, DnB Doctor",
+      "release_date": "2026-12-01",
+      "publishTime": 1796054400000,
+      "album_type": "single",
+      "total_tracks": 1,
+      "label": "DnB Doctor.",
+      "matchedLabel": "DnB Doctor.",
+      "category": "dnb",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b27316289c4d1c25b377bafb4001",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/41cTxJEKqUVvLiCa4AD7jX"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b27316289c4d1c25b377bafb4001",
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "ncmMatch": {
+        "matched": true,
+        "score": 0,
+        "ncmAlbumId": 410163811,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=410163811",
+        "ncmArtistId": 131078627,
+        "ncmArtistName": "",
+        "ncmName": "",
+        "ncmPicUrl": "https://p4.music.126.net/mK5DxNEEo5Zolnf2jehrsQ==/109951174294538227.jpg",
+        "ncmCompany": "",
+        "publishTime": 0,
+        "tracks": [
+          {
+            "id": 3462019783,
+            "name": "Germ",
+            "artists": "NTKND / DnB Doctor",
+            "link": "https://music.163.com/#/song?id=3462019783"
+          }
+        ],
+        "trackCount": 1,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Germ%20NTKND&type=10"
+      }
+    },
+    {
+      "id": "206fWdtWIIUV3JgdW0oYFW",
+      "name": "Heaven's Gate",
+      "artists": [
+        {
+          "name": "Whos Fault"
+        }
+      ],
+      "artistName": "Whos Fault",
+      "release_date": "2026-12-01",
+      "publishTime": 1796054400000,
+      "album_type": "single",
+      "total_tracks": 1,
+      "label": "NCS",
+      "matchedLabel": "NCS",
+      "category": "house-trance",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b273af21758a554c4d283faac0dc",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/206fWdtWIIUV3JgdW0oYFW"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b273af21758a554c4d283faac0dc",
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "ncmMatch": {
+        "matched": true,
+        "score": 0,
+        "ncmAlbumId": 408380736,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=408380736",
+        "ncmArtistId": 0,
+        "ncmArtistName": "",
+        "ncmName": "",
+        "ncmPicUrl": "https://p4.music.126.net/THxlEcberEmZhqpX2QLqyQ==/109951174240194070.jpg",
+        "ncmCompany": "",
+        "publishTime": 0,
+        "tracks": [
+          {
+            "id": 3458457411,
+            "name": "Heaven's Gate",
+            "artists": "Whos Fault",
+            "link": "https://music.163.com/#/song?id=3458457411"
+          }
+        ],
+        "trackCount": 1,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Heaven's%20Gate%20Whos%20Fault&type=10"
+      }
+    },
+    {
+      "id": "4FbvAMqbCJFxXc4bD9heEa",
+      "name": "RN",
+      "artists": [
+        {
+          "name": "Phocust"
+        },
+        {
+          "name": "Green Matter"
+        }
+      ],
+      "artistName": "Phocust, Green Matter",
+      "release_date": "2026-12-01",
+      "publishTime": 1796054400000,
+      "album_type": "single",
+      "total_tracks": 1,
+      "label": "Disciple",
+      "matchedLabel": "Disciple",
+      "category": "dubstep-bass",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b27397f61dd39d7210237897e988",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/4FbvAMqbCJFxXc4bD9heEa"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b27397f61dd39d7210237897e988",
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "ncmMatch": {
+        "matched": true,
+        "score": 0,
+        "ncmAlbumId": 410763156,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=410763156",
+        "ncmArtistId": 12736044,
+        "ncmArtistName": "",
+        "ncmName": "",
+        "ncmPicUrl": "https://p3.music.126.net/fZCj7O7QdTn-u0nqifjHDQ==/109951174310099019.jpg",
+        "ncmCompany": "",
+        "publishTime": 0,
+        "tracks": [
+          {
+            "id": 3463178557,
+            "name": "RN",
+            "artists": "Phocust / Green Matter",
+            "link": "https://music.163.com/#/song?id=3463178557"
+          }
+        ],
+        "trackCount": 1,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=RN%20Phocust&type=10"
+      }
+    },
+    {
+      "id": "53YVf5r5UPt5AZAt933bkX",
+      "name": "Lucid",
+      "artists": [
+        {
+          "name": "Flexible Fire"
+        },
+        {
+          "name": "Macblue"
+        }
+      ],
+      "artistName": "Flexible Fire, Macblue",
+      "release_date": "2026-12-01",
+      "publishTime": 1796054400000,
+      "album_type": "single",
+      "total_tracks": 1,
+      "label": "Monstercat",
+      "matchedLabel": "Monstercat",
+      "category": "house-trance",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b27306bc22cb75df1112dbbf251e",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/53YVf5r5UPt5AZAt933bkX"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b27306bc22cb75df1112dbbf251e",
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "ncmMatch": {
+        "matched": true,
+        "score": 0,
+        "ncmAlbumId": 409484917,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=409484917",
+        "ncmArtistId": 32692384,
+        "ncmArtistName": "",
+        "ncmName": "",
+        "ncmPicUrl": "https://p4.music.126.net/XlklUSlmqC3GcqEthVSbcQ==/109951174271319571.jpg",
+        "ncmCompany": "",
+        "publishTime": 0,
+        "tracks": [
+          {
+            "id": 3460639167,
+            "name": "Lucid",
+            "artists": "Flexible Fire / Macblue",
+            "link": "https://music.163.com/#/song?id=3460639167"
+          }
+        ],
+        "trackCount": 1,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Lucid%20Flexible%20Fire&type=10"
+      }
+    },
+    {
+      "id": "28RKJjWoJpUzowtBK4N2ZZ",
+      "name": "DON'T STOP",
+      "artists": [
+        {
+          "name": "QUOTEX"
+        }
+      ],
+      "artistName": "QUOTEX",
+      "release_date": "2026-12-01",
+      "publishTime": 1796054400000,
+      "album_type": "single",
+      "total_tracks": 1,
+      "label": "LVLD MUSIC",
+      "matchedLabel": "LVLD Music",
+      "category": "dnb",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b2737713b94985304864814f1b36",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/28RKJjWoJpUzowtBK4N2ZZ"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b2737713b94985304864814f1b36",
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "ncmMatch": {
+        "matched": true,
+        "score": 0,
+        "ncmAlbumId": 407933577,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=407933577",
+        "ncmArtistId": 32924096,
+        "ncmArtistName": "",
+        "ncmName": "",
+        "ncmPicUrl": "https://p3.music.126.net/D7EJZxirgN9rttWoA0pczw==/109951174227419692.jpg",
+        "ncmCompany": "",
+        "publishTime": 0,
+        "tracks": [
+          {
+            "id": 3457633508,
+            "name": "DON'T STOP",
+            "artists": "QUOTEX",
+            "link": "https://music.163.com/#/song?id=3457633508"
+          }
+        ],
+        "trackCount": 1,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=DON'T%20STOP%20QUOTEX&type=10"
+      }
+    },
+    {
+      "id": "0wRzTzb285YaRUCf2EIQ3X",
+      "name": "Spectacula",
+      "artists": [
+        {
+          "name": "Boogie T"
+        }
+      ],
+      "artistName": "Boogie T",
+      "release_date": "2026-12-01",
+      "publishTime": 1796054400000,
+      "album_type": "single",
+      "total_tracks": 1,
+      "label": "Drama Club Recordings",
+      "matchedLabel": "Drama Club Recordings",
+      "category": "dubstep-bass",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b27315b2ceef9ab3d88c0a45fa24",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/0wRzTzb285YaRUCf2EIQ3X"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b27315b2ceef9ab3d88c0a45fa24",
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "ncmMatch": {
+        "matched": true,
+        "score": 0,
+        "ncmAlbumId": 411175212,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=411175212",
+        "ncmArtistId": 12539386,
+        "ncmArtistName": "",
+        "ncmName": "",
+        "ncmPicUrl": "https://p3.music.126.net/4FwNjIIRl2tMt0ZUZOonSw==/109951174321814954.jpg",
+        "ncmCompany": "",
+        "publishTime": 0,
+        "tracks": [
+          {
+            "id": 3463963862,
+            "name": "Spectacula",
+            "artists": "Boogie T",
+            "link": "https://music.163.com/#/song?id=3463963862"
+          }
+        ],
+        "trackCount": 1,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Spectacula%20Boogie%20T&type=10"
+      }
+    },
+    {
+      "id": "1nYDN5fxOoSrBHtvkTYHtj",
+      "name": "Waves",
+      "artists": [
+        {
+          "name": "Rex Hooligan"
+        },
+        {
+          "name": "Nellie Mar"
+        }
+      ],
+      "artistName": "Rex Hooligan, Nellie Mar",
+      "release_date": "2026-12-01",
+      "publishTime": 1796054400000,
+      "album_type": "single",
+      "total_tracks": 1,
+      "label": "Ridmic",
+      "matchedLabel": "Ridmic",
+      "category": "dnb",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b273e5117dd0735d4490180168b2",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/1nYDN5fxOoSrBHtvkTYHtj"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b273e5117dd0735d4490180168b2",
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "ncmMatch": {
+        "matched": true,
+        "score": 0,
+        "ncmAlbumId": 410873818,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=410873818",
+        "ncmArtistId": 33518872,
+        "ncmArtistName": "",
+        "ncmName": "",
+        "ncmPicUrl": "https://p4.music.126.net/lKyQPkk9WlpX4vfl4GKP4Q==/109951174382447320.jpg",
+        "ncmCompany": "",
+        "publishTime": 0,
+        "tracks": [
+          {
+            "id": 3463399297,
+            "name": "Waves",
+            "artists": "Rex Hooligan",
+            "link": "https://music.163.com/#/song?id=3463399297"
+          }
+        ],
+        "trackCount": 1,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Waves%20Rex%20Hooligan&type=10"
+      }
+    },
+    {
+      "id": "404mTOIsFdonR5JHrWIbyS",
+      "name": "Weightless",
+      "artists": [
+        {
+          "name": "Mefjus"
+        },
+        {
+          "name": "Kate McGill"
+        }
+      ],
+      "artistName": "Mefjus, Kate McGill",
+      "release_date": "2026-12-01",
+      "publishTime": 1796054400000,
+      "album_type": "single",
+      "total_tracks": 1,
+      "label": "MODUS",
+      "matchedLabel": "MODUS",
+      "category": "dnb",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b273a1d5f2856a94a1b31db95fff",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/404mTOIsFdonR5JHrWIbyS"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b273a1d5f2856a94a1b31db95fff",
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "ncmMatch": {
+        "matched": true,
+        "score": 0,
+        "ncmAlbumId": 412554722,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=412554722",
+        "ncmArtistId": 542286,
+        "ncmArtistName": "",
+        "ncmName": "",
+        "ncmPicUrl": "https://p4.music.126.net/SU4SqrFQNGaUXnXoM63Gkw==/109951174363184832.jpg",
+        "ncmCompany": "",
+        "publishTime": 0,
+        "tracks": [
+          {
+            "id": 3466723141,
+            "name": "Weightless",
+            "artists": "Mefjus / Kate McGill",
+            "link": "https://music.163.com/#/song?id=3466723141"
+          }
+        ],
+        "trackCount": 1,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Weightless%20Mefjus&type=10"
+      }
+    },
+    {
+      "id": "1jAbnpUL1LRgZ3OAbbbvsm",
+      "name": "STRONGER THAN EVER",
+      "artists": [
+        {
+          "name": "HEY C"
+        }
+      ],
+      "artistName": "HEY C",
+      "release_date": "2026-12-01",
+      "publishTime": 1796054400000,
+      "album_type": "single",
+      "total_tracks": 1,
+      "label": "LEGION RECORDS",
+      "matchedLabel": "Legion Records",
+      "category": "house-trance",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b273b372cb2bcbd78c77fa0cd02b",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/1jAbnpUL1LRgZ3OAbbbvsm"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b273b372cb2bcbd78c77fa0cd02b",
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "ncmMatch": {
+        "matched": true,
+        "score": 0,
+        "ncmAlbumId": 413032487,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=413032487",
+        "ncmArtistId": 0,
+        "ncmArtistName": "",
+        "ncmName": "",
+        "ncmPicUrl": "https://p3.music.126.net/2Yje4QfoPdejr02j34e_Kg==/109951174380384250.jpg",
+        "ncmCompany": "",
+        "publishTime": 0,
+        "tracks": [
+          {
+            "id": 3467770758,
+            "name": "STRONGER THAN EVER",
+            "artists": "HEY C",
+            "link": "https://music.163.com/#/song?id=3467770758"
+          }
+        ],
+        "trackCount": 1,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=STRONGER%20THAN%20EVER%20HEY%20C&type=10"
+      }
+    }
+  ]
+}

@@ -1,0 +1,774 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-02",
+  "timezone": "Asia/Shanghai",
+  "updated_at": "2026-12-11T16:27:06.618Z",
+  "count": 15,
+  "items": [
+    {
+      "id": "6prRSrscHaQ3OzDAESCpWr",
+      "name": "ARRIVAL",
+      "artists": [
+        {
+          "name": "US + THEM"
+        }
+      ],
+      "artistName": "US + THEM",
+      "release_date": "2026-12-02",
+      "publishTime": 1796140800000,
+      "album_type": "single",
+      "total_tracks": 4,
+      "label": "Hospital Records",
+      "matchedLabel": "Hospital Records",
+      "category": "dnb",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b273ac50cddf18410b2b3d459fb6",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/6prRSrscHaQ3OzDAESCpWr"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b273ac50cddf18410b2b3d459fb6",
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "ncmMatch": {
+        "matched": true,
+        "score": 0,
+        "ncmAlbumId": 409689950,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=409689950",
+        "ncmArtistId": 0,
+        "ncmArtistName": "",
+        "ncmName": "",
+        "ncmPicUrl": "https://p3.music.126.net/LxmM7q6LvSUY5GVFdC17_w==/109951174277062430.jpg",
+        "ncmCompany": "",
+        "publishTime": 0,
+        "tracks": [
+          {
+            "id": 3461054346,
+            "name": "Hyperion",
+            "artists": "US + THEM",
+            "link": "https://music.163.com/#/song?id=3461054346"
+          },
+          {
+            "id": 3461053498,
+            "name": "Osiris",
+            "artists": "US + THEM",
+            "link": "https://music.163.com/#/song?id=3461053498"
+          },
+          {
+            "id": 3461053499,
+            "name": "Hide Away",
+            "artists": "US + THEM / Sanna Frankie",
+            "link": "https://music.163.com/#/song?id=3461053499"
+          },
+          {
+            "id": 3461053500,
+            "name": "Metamorphs",
+            "artists": "US + THEM",
+            "link": "https://music.163.com/#/song?id=3461053500"
+          }
+        ],
+        "trackCount": 4,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=ARRIVAL%20US%20%2B%20THEM&type=10"
+      }
+    },
+    {
+      "id": "3MymsOuapuRLgmEqUMtIDn",
+      "name": "EVERYTHING YOU NEED",
+      "artists": [
+        {
+          "name": "BGZ"
+        }
+      ],
+      "artistName": "BGZ",
+      "release_date": "2026-12-02",
+      "publishTime": 1796140800000,
+      "album_type": "single",
+      "total_tracks": 2,
+      "label": "Jadu Dala",
+      "matchedLabel": "Jadu Dala",
+      "category": "dubstep-bass",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b27302f0a87559bf076b1d7d8a8f",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/3MymsOuapuRLgmEqUMtIDn"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b27302f0a87559bf076b1d7d8a8f",
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "ncmMatch": {
+        "matched": true,
+        "score": 0,
+        "ncmAlbumId": 406385789,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=406385789",
+        "ncmArtistId": 29400066,
+        "ncmArtistName": "",
+        "ncmName": "",
+        "ncmPicUrl": "https://p4.music.126.net/KgDJ4JfbOLZDOCt__FrgUw==/109951174182355686.jpg",
+        "ncmCompany": "",
+        "publishTime": 0,
+        "tracks": [
+          {
+            "id": 3454503517,
+            "name": "EVERYTHING YOU NEED",
+            "artists": "BGZ",
+            "link": "https://music.163.com/#/song?id=3454503517"
+          },
+          {
+            "id": 3454504533,
+            "name": "EVERYTHING YOU NEED (Extended Mix)",
+            "artists": "BGZ",
+            "link": "https://music.163.com/#/song?id=3454504533"
+          }
+        ],
+        "trackCount": 2,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=EVERYTHING%20YOU%20NEED%20BGZ&type=10"
+      }
+    },
+    {
+      "id": "7fKiDLqrjaHaui69OhPGRm",
+      "name": "I Lied",
+      "artists": [
+        {
+          "name": "DAAUZD"
+        }
+      ],
+      "artistName": "DAAUZD",
+      "release_date": "2026-12-02",
+      "publishTime": 1796140800000,
+      "album_type": "single",
+      "total_tracks": 2,
+      "label": "The MasterBeat Project",
+      "matchedLabel": "The MasterBeat Project",
+      "category": "house-trance",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b273590d51c2d05d35dd546d9eb4",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/7fKiDLqrjaHaui69OhPGRm"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b273590d51c2d05d35dd546d9eb4",
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "ncmMatch": {
+        "matched": true,
+        "score": 0,
+        "ncmAlbumId": 407000113,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=407000113",
+        "ncmArtistId": 123087033,
+        "ncmArtistName": "",
+        "ncmName": "",
+        "ncmPicUrl": "https://p4.music.126.net/fCDk79pXtTsVlWT5_vRPog==/109951174198137053.jpg",
+        "ncmCompany": "",
+        "publishTime": 0,
+        "tracks": [
+          {
+            "id": 3455734262,
+            "name": "I Lied",
+            "artists": "DAAUZD",
+            "link": "https://music.163.com/#/song?id=3455734262"
+          },
+          {
+            "id": 3455734263,
+            "name": "I Lied (Extended Mix)",
+            "artists": "DAAUZD",
+            "link": "https://music.163.com/#/song?id=3455734263"
+          }
+        ],
+        "trackCount": 2,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=I%20Lied%20DAAUZD&type=10"
+      }
+    },
+    {
+      "id": "3LtC82tTIUy80HSgtzuW6C",
+      "name": "FRESH (BALLS)",
+      "artists": [
+        {
+          "name": "Tokyo Machine"
+        }
+      ],
+      "artistName": "Tokyo Machine",
+      "release_date": "2026-12-02",
+      "publishTime": 1796140800000,
+      "album_type": "single",
+      "total_tracks": 1,
+      "label": "Monstercat",
+      "matchedLabel": "Monstercat",
+      "category": "house-trance",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b27396aad5cb10ced94486f05b7a",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/3LtC82tTIUy80HSgtzuW6C"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b27396aad5cb10ced94486f05b7a",
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "ncmMatch": {
+        "matched": true,
+        "score": 0,
+        "ncmAlbumId": 412090579,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=412090579",
+        "ncmArtistId": 12080129,
+        "ncmArtistName": "",
+        "ncmName": "",
+        "ncmPicUrl": "https://p4.music.126.net/0Iw8L3BPO2DHCIwu9Jv-jA==/109951174397718049.jpg",
+        "ncmCompany": "",
+        "publishTime": 0,
+        "tracks": [
+          {
+            "id": 3465818599,
+            "name": "FRESH (BALLS)",
+            "artists": "Tokyo Machine",
+            "link": "https://music.163.com/#/song?id=3465818599"
+          }
+        ],
+        "trackCount": 1,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=FRESH%20(BALLS)%20Tokyo%20Machine&type=10"
+      }
+    },
+    {
+      "id": "2AjtMPglY5an9TsA8DnL3F",
+      "name": "Monstercat Silk Showcase 882 (Hosted by Flexible Fire)",
+      "artists": [
+        {
+          "name": "Monstercat Silk Showcase"
+        }
+      ],
+      "artistName": "Monstercat Silk Showcase",
+      "release_date": "2026-12-02",
+      "publishTime": 1796140800000,
+      "album_type": "single",
+      "total_tracks": 1,
+      "label": "Monstercat",
+      "matchedLabel": "Monstercat",
+      "category": "house-trance",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b273661d4be5fef7c441b079fee9",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/2AjtMPglY5an9TsA8DnL3F"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b273661d4be5fef7c441b079fee9",
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "ncmMatch": {
+        "matched": false,
+        "score": 0,
+        "ncmAlbumId": 0,
+        "ncmAlbumLink": "",
+        "ncmArtistId": 0,
+        "ncmArtistName": "",
+        "ncmName": "",
+        "ncmPicUrl": "",
+        "ncmCompany": "",
+        "publishTime": 0,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Monstercat%20Silk%20Showcase%20882%20(Hosted%20by%20Flexible%20Fire)%20Monstercat%20Silk%20Showcase&type=10"
+      }
+    },
+    {
+      "id": "3JNgOjEyw7joA7l3dRnV4D",
+      "name": "638 - Monstercat Call of the Wild: HOMALS Takeover",
+      "artists": [
+        {
+          "name": "Monstercat Call of the Wild"
+        }
+      ],
+      "artistName": "Monstercat Call of the Wild",
+      "release_date": "2026-12-02",
+      "publishTime": 1796140800000,
+      "album_type": "single",
+      "total_tracks": 1,
+      "label": "Monstercat",
+      "matchedLabel": "Monstercat",
+      "category": "house-trance",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b2734b410e77c999d7752600effa",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/3JNgOjEyw7joA7l3dRnV4D"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b2734b410e77c999d7752600effa",
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "ncmMatch": {
+        "matched": false,
+        "score": 0,
+        "ncmAlbumId": 0,
+        "ncmAlbumLink": "",
+        "ncmArtistId": 0,
+        "ncmArtistName": "",
+        "ncmName": "",
+        "ncmPicUrl": "",
+        "ncmCompany": "",
+        "publishTime": 0,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=638%20-%20Monstercat%20Call%20of%20the%20Wild%3A%20HOMALS%20Takeover%20Monstercat%20Call%20of%20the%20Wild&type=10"
+      }
+    },
+    {
+      "id": "3Ihho59MI0VkjsD7y4To6C",
+      "name": "Fun Time",
+      "artists": [
+        {
+          "name": "Lucks"
+        }
+      ],
+      "artistName": "Lucks",
+      "release_date": "2026-12-02",
+      "publishTime": 1796140800000,
+      "album_type": "single",
+      "total_tracks": 1,
+      "label": "LVLD MUSIC",
+      "matchedLabel": "LVLD Music",
+      "category": "dnb",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b27356fb3f3663811b8e39327eb9",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/3Ihho59MI0VkjsD7y4To6C"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b27356fb3f3663811b8e39327eb9",
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "ncmMatch": {
+        "matched": true,
+        "score": 0,
+        "ncmAlbumId": 408301384,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=408301384",
+        "ncmArtistId": 12774269,
+        "ncmArtistName": "",
+        "ncmName": "",
+        "ncmPicUrl": "https://p3.music.126.net/TBR5HQ5MNbJQqR03QGroRQ==/109951174237109522.jpg",
+        "ncmCompany": "",
+        "publishTime": 0,
+        "tracks": [
+          {
+            "id": 3458294174,
+            "name": "Fun Time",
+            "artists": "Lucks",
+            "link": "https://music.163.com/#/song?id=3458294174"
+          }
+        ],
+        "trackCount": 1,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Fun%20Time%20Lucks&type=10"
+      }
+    },
+    {
+      "id": "5EuHOch1r8ZDoqu9LuDrLr",
+      "name": "Time To Party",
+      "artists": [
+        {
+          "name": "Lounge Boy"
+        }
+      ],
+      "artistName": "Lounge Boy",
+      "release_date": "2026-12-02",
+      "publishTime": 1796140800000,
+      "album_type": "single",
+      "total_tracks": 1,
+      "label": "LVLD MUSIC",
+      "matchedLabel": "LVLD Music",
+      "category": "dnb",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b2737c146e8b121f8f34413aa076",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/5EuHOch1r8ZDoqu9LuDrLr"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b2737c146e8b121f8f34413aa076",
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "ncmMatch": {
+        "matched": true,
+        "score": 0,
+        "ncmAlbumId": 408301455,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=408301455",
+        "ncmArtistId": 61465670,
+        "ncmArtistName": "",
+        "ncmName": "",
+        "ncmPicUrl": "https://p4.music.126.net/X_XJGprqgczFOAsyIf51kQ==/109951174237104345.jpg",
+        "ncmCompany": "",
+        "publishTime": 0,
+        "tracks": [
+          {
+            "id": 3458295137,
+            "name": "Time To Party",
+            "artists": "Lounge Boy",
+            "link": "https://music.163.com/#/song?id=3458295137"
+          }
+        ],
+        "trackCount": 1,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Time%20To%20Party%20Lounge%20Boy&type=10"
+      }
+    },
+    {
+      "id": "09e7kOdrjyprTmDSxI3exq",
+      "name": "Lasers",
+      "artists": [
+        {
+          "name": "Red Showtell"
+        }
+      ],
+      "artistName": "Red Showtell",
+      "release_date": "2026-12-02",
+      "publishTime": 1796140800000,
+      "album_type": "single",
+      "total_tracks": 1,
+      "label": "Legion Records",
+      "matchedLabel": "Legion Records",
+      "category": "house-trance",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b273c01c8185f57a1a3739fd2452",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/09e7kOdrjyprTmDSxI3exq"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b273c01c8185f57a1a3739fd2452",
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "ncmMatch": {
+        "matched": true,
+        "score": 0,
+        "ncmAlbumId": 407500279,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=407500279",
+        "ncmArtistId": 35159214,
+        "ncmArtistName": "",
+        "ncmName": "",
+        "ncmPicUrl": "https://p4.music.126.net/ufKj5BfiA32AXwpHgsLi3w==/109951174217066490.jpg",
+        "ncmCompany": "",
+        "publishTime": 0,
+        "tracks": [
+          {
+            "id": 3456808238,
+            "name": "Lasers",
+            "artists": "Red Showtell",
+            "link": "https://music.163.com/#/song?id=3456808238"
+          }
+        ],
+        "trackCount": 1,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Lasers%20Red%20Showtell&type=10"
+      }
+    },
+    {
+      "id": "7zoL6s4vFvjlwGuK85V25Z",
+      "name": "Looking For Love",
+      "artists": [
+        {
+          "name": "Javii"
+        }
+      ],
+      "artistName": "Javii",
+      "release_date": "2026-12-02",
+      "publishTime": 1796140800000,
+      "album_type": "single",
+      "total_tracks": 1,
+      "label": "Manifest",
+      "matchedLabel": "Manifest",
+      "category": "dnb",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b2730d3a32e2298d93c07612d350",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/7zoL6s4vFvjlwGuK85V25Z"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b2730d3a32e2298d93c07612d350",
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "ncmMatch": {
+        "matched": true,
+        "score": 0,
+        "ncmAlbumId": 409307546,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=409307546",
+        "ncmArtistId": 47960383,
+        "ncmArtistName": "",
+        "ncmName": "",
+        "ncmPicUrl": "https://p3.music.126.net/-a1GrS6zYbyijgsuVY0Fkw==/109951174267339809.jpg",
+        "ncmCompany": "",
+        "publishTime": 0,
+        "tracks": [
+          {
+            "id": 3460285218,
+            "name": "Looking For Love",
+            "artists": "Javii",
+            "link": "https://music.163.com/#/song?id=3460285218"
+          }
+        ],
+        "trackCount": 1,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Looking%20For%20Love%20Javii&type=10"
+      }
+    },
+    {
+      "id": "14RF38rWviWvQ9WKij7u8h",
+      "name": "Hide Away",
+      "artists": [
+        {
+          "name": "US + THEM"
+        }
+      ],
+      "artistName": "US + THEM",
+      "release_date": "2026-12-02",
+      "publishTime": 1796140800000,
+      "album_type": "single",
+      "total_tracks": 1,
+      "label": "Hospital Records",
+      "matchedLabel": "Hospital Records",
+      "category": "dnb",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b27396d9a15937534fa753de4efc",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/14RF38rWviWvQ9WKij7u8h"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b27396d9a15937534fa753de4efc",
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "ncmMatch": {
+        "matched": false,
+        "score": 0,
+        "ncmAlbumId": 0,
+        "ncmAlbumLink": "",
+        "ncmArtistId": 0,
+        "ncmArtistName": "",
+        "ncmName": "",
+        "ncmPicUrl": "",
+        "ncmCompany": "",
+        "publishTime": 0,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Hide%20Away%20US%20%2B%20THEM&type=10"
+      }
+    },
+    {
+      "id": "2aQhIco6xEOum68kuc5L2U",
+      "name": "Higher Love",
+      "artists": [
+        {
+          "name": "SunsetStation"
+        },
+        {
+          "name": "Ryat."
+        }
+      ],
+      "artistName": "SunsetStation, Ryat.",
+      "release_date": "2026-12-02",
+      "publishTime": 1796140800000,
+      "album_type": "single",
+      "total_tracks": 1,
+      "label": "FeelQ Recordings",
+      "matchedLabel": "FeelQ Recordings",
+      "category": "house-trance",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b27389716a789181a0a9a60d7948",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/2aQhIco6xEOum68kuc5L2U"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b27389716a789181a0a9a60d7948",
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "ncmMatch": {
+        "matched": true,
+        "score": 0,
+        "ncmAlbumId": 409430577,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=409430577",
+        "ncmArtistId": 59210756,
+        "ncmArtistName": "",
+        "ncmName": "",
+        "ncmPicUrl": "https://p4.music.126.net/bpMTR44UwoV7Vtv0x7UFBg==/109951174270125013.jpg",
+        "ncmCompany": "",
+        "publishTime": 0,
+        "tracks": [
+          {
+            "id": 3460513845,
+            "name": "Higher Love",
+            "artists": "SunsetStation / Ryat.",
+            "link": "https://music.163.com/#/song?id=3460513845"
+          }
+        ],
+        "trackCount": 1,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Higher%20Love%20SunsetStation&type=10"
+      }
+    },
+    {
+      "id": "5HRyPa8xN8jnXhvJz2lkin",
+      "name": "It Is Over",
+      "artists": [
+        {
+          "name": "Chipcat"
+        }
+      ],
+      "artistName": "Chipcat",
+      "release_date": "2026-12-02",
+      "publishTime": 1796140800000,
+      "album_type": "single",
+      "total_tracks": 1,
+      "label": "spiration music",
+      "matchedLabel": "Spiration Music",
+      "category": "melodic-bass",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b27342f2e679254f27b77a0fa354",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/5HRyPa8xN8jnXhvJz2lkin"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b27342f2e679254f27b77a0fa354",
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "ncmMatch": {
+        "matched": true,
+        "score": 0,
+        "ncmAlbumId": 408127670,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=408127670",
+        "ncmArtistId": 30567284,
+        "ncmArtistName": "",
+        "ncmName": "",
+        "ncmPicUrl": "https://p3.music.126.net/zNyUCuTxFWL5Z3ebaeFZfg==/109951174231950905.jpg",
+        "ncmCompany": "",
+        "publishTime": 0,
+        "tracks": [
+          {
+            "id": 3457971922,
+            "name": "It Is Over",
+            "artists": "Chipcat",
+            "link": "https://music.163.com/#/song?id=3457971922"
+          }
+        ],
+        "trackCount": 1,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=It%20Is%20Over%20Chipcat&type=10"
+      }
+    },
+    {
+      "id": "77oKZ697QtBol3izwjm0OY",
+      "name": "Bust This",
+      "artists": [
+        {
+          "name": "REXY=DEXY"
+        }
+      ],
+      "artistName": "REXY=DEXY",
+      "release_date": "2026-12-02",
+      "publishTime": 1796140800000,
+      "album_type": "single",
+      "total_tracks": 1,
+      "label": "bitbird",
+      "matchedLabel": "bitbird",
+      "category": "melodic-bass",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b273542aa5107c2f9330a68e490d",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/77oKZ697QtBol3izwjm0OY"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b273542aa5107c2f9330a68e490d",
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "ncmMatch": {
+        "matched": true,
+        "score": 0,
+        "ncmAlbumId": 402847970,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=402847970",
+        "ncmArtistId": 50573228,
+        "ncmArtistName": "",
+        "ncmName": "",
+        "ncmPicUrl": "https://p3.music.126.net/mVw0oE6duKzaE_JYZqgD8w==/109951174383462860.jpg",
+        "ncmCompany": "",
+        "publishTime": 0,
+        "tracks": [
+          {
+            "id": 3445695538,
+            "name": "Bust This",
+            "artists": "REXY=DEXY",
+            "link": "https://music.163.com/#/song?id=3445695538"
+          }
+        ],
+        "trackCount": 1,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Bust%20This%20REXY%3DDEXY&type=10"
+      }
+    },
+    {
+      "id": "53v13ogowK7BTO82JlvP4s",
+      "name": "Satellite",
+      "artists": [
+        {
+          "name": "Pablo Aristimuño"
+        },
+        {
+          "name": "Makenzi"
+        }
+      ],
+      "artistName": "Pablo Aristimuño, Makenzi",
+      "release_date": "2026-12-02",
+      "publishTime": 1796140800000,
+      "album_type": "single",
+      "total_tracks": 1,
+      "label": "ec2a",
+      "matchedLabel": "EC2A",
+      "category": "uk-bass",
+      "picUrl": "https://i.scdn.co/image/ab67616d0000b273fa59393470985598db30e516",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/album/53v13ogowK7BTO82JlvP4s"
+      },
+      "images": [
+        {
+          "url": "https://i.scdn.co/image/ab67616d0000b273fa59393470985598db30e516",
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "ncmMatch": {
+        "matched": true,
+        "score": 0,
+        "ncmAlbumId": 411079459,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=411079459",
+        "ncmArtistId": 48898863,
+        "ncmArtistName": "",
+        "ncmName": "",
+        "ncmPicUrl": "https://p3.music.126.net/VM6AlJ5Owztnbc3A2M6BLA==/109951174318809743.jpg",
+        "ncmCompany": "",
+        "publishTime": 0,
+        "tracks": [
+          {
+            "id": 3463783078,
+            "name": "Satellite",
+            "artists": "Pablo Aristimuño / Makenzi",
+            "link": "https://music.163.com/#/song?id=3463783078"
+          }
+        ],
+        "trackCount": 1,
+        "searchFallbackLink": "https://music.163.com/#/search/m/?s=Satellite%20Pablo%20Aristimu%C3%B1o&type=10"
+      }
+    }
+  ]
+}
