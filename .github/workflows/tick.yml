@@ -7,9 +7,8 @@ name: 零点补触发守护（防 Cron 漏触）
 
 on:
   schedule:
-    # 仅在北京时间 00:05 ~ 00:55 每 10 分钟检查一次当天是否已成功触发，不占用白天额度
-    - cron: '5,15,25,35,45,55 0 * * *'
-      timezone: 'Asia/Shanghai'
+    # 仅在北京时间 00:05 ~ 00:55（UTC 16:05 ~ 16:55）每 10 分钟检查一次当天是否已成功触发，不占用白天额度
+    - cron: '5,15,25,35,45,55 16 * * *'
   workflow_dispatch:
     inputs:
       force:
@@ -47,20 +46,34 @@ jobs:
           active=$(jq -r '[.workflow_runs[] | select(.status != "completed")] | length' /tmp/runs.json)
           if [ "$active" != "0" ]; then
             echo "已有 $active 个扫描在排队/运行中，跳过"
-            exit 0
+          else
+            today_bj=$(TZ=Asia/Shanghai date +%F)
+            started_today=$(jq -r --arg d "$today_bj" \
+              '[.workflow_runs[] | select((.created_at | sub("\\.[0-9]+Z$"; "Z") | fromdateiso8601 + 28800 | strftime("%Y-%m-%d")) == $d)] | length' \
+              /tmp/runs.json)
+
+            echo "北京时间今天：$today_bj | 今天已启动 scan.yml：$started_today 次"
+            if [ "$started_today" != "0" ]; then
+              echo "→ 今日已完成或已触发新作主扫描，跳过（不再重复扫描）"
+            else
+              echo "→ 今日尚未启动新作主扫描，补触发一次 scan.yml"
+              gh workflow run scan.yml --ref gh-pages
+              echo "已触发 scan.yml"
+            fi
           fi
 
+          # 北京时间 00:25 之后额外守护 spotify-labels.yml，防止厂牌雷达漏触
           today_bj=$(TZ=Asia/Shanghai date +%F)
-          started_today=$(jq -r --arg d "$today_bj" \
-            '[.workflow_runs[] | select((.created_at | sub("\\.[0-9]+Z$"; "Z") | fromdateiso8601 + 28800 | strftime("%Y-%m-%d")) == $d)] | length' \
-            /tmp/runs.json)
-
-          echo "北京时间今天：$today_bj | 今天已启动 scan.yml：$started_today 次"
-          if [ "$started_today" != "0" ]; then
-            echo "→ 今日已完成或已触发新作主扫描，跳过（不再重复扫描）"
-            exit 0
+          hhmm_bj=$(TZ=Asia/Shanghai date +%H%M)
+          if [ "$hhmm_bj" -ge "0025" ] || [ "$hhmm_bj" -ge "0100" ]; then
+            gh api "repos/$GITHUB_REPOSITORY/actions/workflows/spotify-labels.yml/runs?per_page=15" > /tmp/sp_runs.json || true
+            sp_active=$(jq -r '[.workflow_runs[]? | select(.status != "completed")] | length' /tmp/sp_runs.json 2>/dev/null || echo 0)
+            sp_today=$(jq -r --arg d "$today_bj" \
+              '[.workflow_runs[]? | select((.created_at | sub("\\.[0-9]+Z$"; "Z") | fromdateiso8601 + 28800 | strftime("%Y-%m-%d")) == $d)] | length' \
+              /tmp/sp_runs.json 2>/dev/null || echo 0)
+            echo "Spotify 厂牌雷达今日运行：active=$sp_active started_today=$sp_today"
+            if [ "$sp_active" = "0" ] && [ "$sp_today" = "0" ]; then
+              echo "→ 今日尚未启动 spotify-labels.yml，补触发一次"
+              gh workflow run spotify-labels.yml --ref gh-pages || true
+            fi
           fi
-
-          echo "→ 今日尚未启动新作主扫描，补触发一次 scan.yml"
-          gh workflow run scan.yml --ref gh-pages
-          echo "已触发 scan.yml"

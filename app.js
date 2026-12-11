@@ -167,7 +167,7 @@
   // 读云端扫描进度；文件不存在（尚未跑过带 --push-every 的扫描）时静默忽略
   async function __loadStaticProgress(){
     try{
-      const res = await fetch(__getStaticSnapshotBase() + '/progress.json', { cache: 'no-store' });
+      const res = await fetch(__getStaticSnapshotBase() + '/progress.json?_t=' + Date.now(), { cache: 'no-store' });
       if(!res.ok) return;
       __staticScanProgress = __normalizeScanProgress(await res.json());
     }catch{}
@@ -2672,7 +2672,8 @@
       __staticFailed = false;
       __staticStatusText = '正在读取云端快照…';
       __paintStaticStatus();
-      const idxRes = await fetch(base + '/index.json', { cache: 'no-store' });
+      const cacheBust = '?_t=' + Date.now();
+      const idxRes = await fetch(base + '/index.json' + cacheBust, { cache: 'no-store' });
       if(!idxRes.ok) throw new Error('index.json HTTP ' + idxRes.status);
       const idx = await idxRes.json();
       __staticIndexStamp = String(idx?.updated_at || '');
@@ -2705,7 +2706,7 @@
       const items = [];
       const seenKeys = new Set();
       for(const d of wanted){
-        const dayRes = await fetch(base + '/' + d + '.json', { cache: 'no-store' });
+        const dayRes = await fetch(base + '/' + d + '.json' + cacheBust, { cache: 'no-store' });
         // 单个日期文件缺失不该让整页报错（例如索引刚更新、某天还没产出）
         if(!dayRes.ok) continue;
         const payload = await dayRes.json();
@@ -2814,7 +2815,7 @@
           if(__staticScanProgress && __staticScanProgress.scanning) next = SCANNING_MS;
           __paintStaticStatus();
 
-          const idxRes = await fetch(base + '/index.json', { cache: 'no-store' }).catch(() => null);
+          const idxRes = await fetch(base + '/index.json?_t=' + Date.now(), { cache: 'no-store' }).catch(() => null);
           if(idxRes && idxRes.ok){
             const idx = await idxRes.json().catch(() => null);
             const stamp = String(idx?.updated_at || '');
@@ -6430,36 +6431,264 @@
     }
   }
 
-  // 厂牌汇总渲染
-  function renderLabelsFeed(items){
-    if(!els.labelsFeed) return;
-    if(!items || !items.length){
-      els.labelsFeed.innerHTML = `<div class="empty">${escapeHtml(getEnhancedEmptyMessage(ENHANCED_TAB_LABELS, 'idle'))}</div>`;
-      return;
+  // 厂牌汇总渲染（融合网易云 + Spotify 雷达双向联动 + 星期热力趋势）
+  let __lastNcmLabelsInput = [];
+  const __labelsFilterState = { keyword: '', source: 'all', hotOnly: false };
+  const __LABEL_DOW_ORDER = [1, 2, 3, 4, 5, 6, 0];
+  const __LABEL_DOW_SHORT = ['日', '一', '二', '三', '四', '五', '六'];
+
+  function normLabelSummaryKey(name, artist) {
+    const clean = s => String(s || '').toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]+/g, ' ').trim();
+    return `${clean(name)}::${clean(artist)}`;
+  }
+
+  function ensureLabelsToolbar() {
+    if (!els.labelsPanel || !els.labelsFeed) return null;
+    let bar = document.getElementById('labelsSummaryToolbar');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'labelsSummaryToolbar';
+      bar.className = 'labels-toolbar';
+      bar.innerHTML = `
+        <div class="labels-filter-pills" role="group" aria-label="厂牌汇总来源筛选">
+          <button type="button" class="sp-genre-pill is-active" data-labels-source="all">全部来源</button>
+          <button type="button" class="sp-genre-pill" data-labels-source="ncm">网易云</button>
+          <button type="button" class="sp-genre-pill" data-labels-source="spotify">Spotify</button>
+          <button type="button" class="sp-genre-pill" data-labels-hot="toggle">🔥 仅看今日高热</button>
+        </div>
+        <div class="labels-toolbar-right">
+          <span id="labelsSummaryCount" class="labels-summary-count"></span>
+          <input id="labelsKeywordFilter" class="sp-search-input" type="search" placeholder="筛选厂牌 / 专辑 / 艺人…" />
+        </div>
+      `;
+      els.labelsFeed.before(bar);
+      bar.addEventListener('click', (ev) => {
+        const srcBtn = ev.target?.closest?.('[data-labels-source]');
+        if (srcBtn) {
+          __labelsFilterState.source = srcBtn.getAttribute('data-labels-source') || 'all';
+          renderLabelsFeed(__lastNcmLabelsInput);
+          return;
+        }
+        const hotBtn = ev.target?.closest?.('[data-labels-hot]');
+        if (hotBtn) {
+          __labelsFilterState.hotOnly = !__labelsFilterState.hotOnly;
+          renderLabelsFeed(__lastNcmLabelsInput);
+        }
+      });
+      const inp = bar.querySelector('#labelsKeywordFilter');
+      if (inp) {
+        inp.addEventListener('input', () => {
+          __labelsFilterState.keyword = String(inp.value || '').trim().toLowerCase();
+          renderLabelsFeed(__lastNcmLabelsInput);
+        });
+      }
     }
+    return bar;
+  }
+
+  function renderLabelsFeed(items){
+    __lastNcmLabelsInput = Array.isArray(items) ? items : [];
+    if(!els.labelsFeed) return;
+
+    if (!els.labelsFeed.__labelsJumpBound) {
+      els.labelsFeed.__labelsJumpBound = true;
+      els.labelsFeed.addEventListener('click', (ev) => {
+        const btn = ev.target?.closest?.('[data-labels-to-spotify]');
+        if (!btn) return;
+        const lbl = btn.getAttribute('data-labels-to-spotify') || '';
+        if (typeof window.jumpToSpotifyLabel === 'function') {
+          window.jumpToSpotifyLabel(lbl);
+        } else {
+          activateEnhancedTab(ENHANCED_TAB_SPOTIFY);
+        }
+      });
+    }
+
+    const toolbar = ensureLabelsToolbar();
+    if (toolbar) {
+      toolbar.querySelectorAll('[data-labels-source]').forEach(btn => {
+        btn.classList.toggle('is-active', btn.getAttribute('data-labels-source') === __labelsFilterState.source);
+      });
+      const hotBtn = toolbar.querySelector('[data-labels-hot]');
+      if (hotBtn) hotBtn.classList.toggle('is-active', __labelsFilterState.hotOnly);
+      const inp = toolbar.querySelector('#labelsKeywordFilter');
+      if (inp && document.activeElement !== inp && inp.value.trim().toLowerCase() !== __labelsFilterState.keyword) {
+        inp.value = __labelsFilterState.keyword;
+      }
+    }
+
+    const merged = [];
+    const byNcmId = new Map();
+    const byTitleArtist = new Map();
+    for (const it of __lastNcmLabelsInput) {
+      if (!it) continue;
+      const artistText = getCardDisplayArtist(it);
+      const row = {
+        id: Number(it.id || 0),
+        name: String(it.name || ''),
+        link: String(it.link || (it.id ? `https://music.163.com/#/album?id=${it.id}` : '#')),
+        spLink: '',
+        artistText,
+        type: String(it.type || 'release'),
+        label: String(it.label || '未知厂牌').trim() || '未知厂牌',
+        source: 'ncm',
+        publishTime: Number(it.publishTime || 0)
+      };
+      merged.push(row);
+      if (row.id > 0) byNcmId.set(row.id, row);
+      const taKey = normLabelSummaryKey(row.name, artistText.split(/\s*\/\s*/)[0] || '');
+      if (taKey !== '::') byTitleArtist.set(taKey, row);
+    }
+
+    const spItems = typeof window.getSpotifyRadarItems === 'function' ? window.getSpotifyRadarItems() : [];
+    for (const sp of spItems) {
+      if (!sp || !sp.name) continue;
+      const artistsStr = (Array.isArray(sp.artists) ? sp.artists.map(a => a?.name).filter(Boolean).join(' / ') : '') || String(sp.artistName || '未知艺人');
+      const leadArtist = artistsStr.split(/\s*\/\s*/)[0] || '';
+      const matchedNcmId = Number(sp.ncmMatch?.ncmAlbumId || 0);
+      const taKey = normLabelSummaryKey(sp.name, leadArtist);
+      const existing = (matchedNcmId > 0 && byNcmId.get(matchedNcmId)) || (taKey !== '::' ? byTitleArtist.get(taKey) : null);
+      const spUrl = String(sp.external_urls?.spotify || '');
+      if (existing) {
+        existing.source = 'both';
+        if (spUrl) existing.spLink = spUrl;
+        if ((!existing.label || existing.label === '未知厂牌') && (sp.matchedLabel || sp.label)) {
+          existing.label = String(sp.matchedLabel || sp.label).trim();
+        }
+        continue;
+      }
+      const ncmLink = sp.ncmMatch?.ncmAlbumLink || '';
+      merged.push({
+        id: matchedNcmId,
+        name: String(sp.name),
+        link: ncmLink || spUrl || '#',
+        spLink: spUrl,
+        artistText: artistsStr,
+        type: String(sp.album_type || 'release'),
+        label: String(sp.matchedLabel || sp.label || '未知厂牌').trim() || '未知厂牌',
+        source: 'spotify',
+        publishTime: Number(sp.publishTime || 0)
+      });
+    }
+
+    const filteredItems = merged.filter(it => {
+      if (__labelsFilterState.source === 'ncm' && it.source !== 'ncm' && it.source !== 'both') return false;
+      if (__labelsFilterState.source === 'spotify' && it.source !== 'spotify' && it.source !== 'both') return false;
+      return true;
+    });
+
+    const Catalog = window.NAFSpotifyCatalog;
+    const hmData = typeof window.getSpotifyHeatmapData === 'function' ? window.getSpotifyHeatmapData() : null;
+    const todayDow = Catalog ? Catalog.beijingWeekday(Date.now()) : new Date().getDay();
+
     const groups = new Map();
-    for(const it of items){
-      const key = it.label || '未知厂牌';
-      if(!groups.has(key)) groups.set(key, []);
+    for (const it of filteredItems) {
+      const catEntry = Catalog ? Catalog.findCatalogEntry(it.label) : null;
+      const inCatalog = Boolean(catEntry && Catalog.LABEL_CATALOG.some(x => x.name === catEntry.name));
+      const key = inCatalog ? catEntry.name : (it.label || '未知厂牌');
+      if (!groups.has(key)) groups.set(key, []);
       groups.get(key).push(it);
     }
-    const html = Array.from(groups.entries()).sort((a,b)=>b[1].length - a[1].length).map(([label, arr]) => `
-      <section class="card">
-        <div class="meta">
-          <div class="title">${escapeHtml(label)}（${arr.length}）</div>
-          <ul class="label-list">
-            ${arr.map(x=>`
-              <li>
-                <a href="${escapeAttr(x.link)}" target="_blank" rel="noopener">${escapeHtml(x.name)}</a>
-                <span class="by"> · ${escapeHtml(getCardDisplayArtist(x))} · ${escapeHtml(x.type)}</span>
-              </li>
-            `).join('')}
-          </ul>
-        </div>
-      </section>
-    `).join('');
+
+    let groupList = Array.from(groups.entries()).map(([label, arr]) => {
+      const heat = Catalog ? Catalog.computeDayHeat(label, todayDow, hmData) : null;
+      return { label, arr, heat };
+    });
+
+    if (__labelsFilterState.hotOnly) {
+      groupList = groupList.filter(g => g.heat?.tier === 'hot');
+    }
+    if (__labelsFilterState.keyword) {
+      const kw = __labelsFilterState.keyword;
+      groupList = groupList.filter(g =>
+        g.label.toLowerCase().includes(kw)
+        || g.arr.some(x => `${x.name} ${x.artistText}`.toLowerCase().includes(kw))
+      );
+    }
+
+    groupList.sort((a, b) => {
+      const hotDiff = (b.heat?.tier === 'hot' ? 1 : 0) - (a.heat?.tier === 'hot' ? 1 : 0);
+      if (hotDiff !== 0 && !__labelsFilterState.keyword) return hotDiff;
+      return b.arr.length - a.arr.length;
+    });
+
+    const cntEl = document.getElementById('labelsSummaryCount');
+    if (cntEl) {
+      const spTotal = spItems.length;
+      cntEl.textContent = `${groupList.length} 厂牌 · ${groupList.reduce((s, g) => s + g.arr.length, 0)} 条（含 Spotify ${spTotal}）`;
+    }
+
+    if (!groupList.length) {
+      const msg = merged.length
+        ? '当前筛选条件下暂无匹配厂牌，可清空关键词或切换来源查看。'
+        : getEnhancedEmptyMessage(ENHANCED_TAB_LABELS, 'idle');
+      els.labelsFeed.innerHTML = `<div class="empty">${escapeHtml(msg)}</div>`;
+      return;
+    }
+
+    const html = groupList.map(({ label, arr, heat }) => {
+      const heatTier = heat?.tier || 'warm';
+      const heatBadge = heat
+        ? `<span class="sp-heat-tag is-${heatTier}" title="今日发布概率 ${(heat.prob * 100).toFixed(0)}% · 实测样本 ${heat.realSamples}">${heatTier === 'hot' ? '🔥 今日高热' : (heatTier === 'cold' ? '低频' : '常规')}</span>`
+        : '';
+      const sparkHtml = heat
+        ? `<div class="label-spark-row" title="周一至周日历史发布节律（金边为今日）">${__LABEL_DOW_ORDER.map(d => {
+            const p = heat.probs[d] || 0;
+            const h = Math.max(18, Math.min(100, Math.round(p * 220)));
+            return `<span class="label-spark-col${d === todayDow ? ' is-today' : ''}" title="周${__LABEL_DOW_SHORT[d]} ${(p * 100).toFixed(0)}%"><i style="height:${h}%"></i><em>${__LABEL_DOW_SHORT[d]}</em></span>`;
+          }).join('')}</div>`
+        : '';
+
+      return `
+        <section class="card label-card">
+          <div class="meta">
+            <div class="label-card-head">
+              <div class="title">${escapeHtml(label)}（${arr.length}）</div>
+              <div class="label-card-actions">
+                ${heatBadge}
+                <button type="button" class="sp-heat-jump-btn" data-labels-to-spotify="${escapeAttr(label)}" title="跳到 Spotify 雷达查看该厂牌">Spotify 雷达 →</button>
+              </div>
+            </div>
+            ${sparkHtml}
+            <ul class="label-list">
+              ${arr.map(x => {
+                const srcBadge = x.source === 'both'
+                  ? '<span class="label-src-tag is-both">双源</span>'
+                  : (x.source === 'spotify' ? '<span class="label-src-tag is-sp">Spo</span>' : '<span class="label-src-tag is-ncm">云</span>');
+                const extraSp = (x.spLink && x.link !== x.spLink)
+                  ? ` <a class="label-mini-sp" href="${escapeAttr(x.spLink)}" target="_blank" rel="noopener">Spo</a>`
+                  : '';
+                return `
+                  <li>
+                    ${srcBadge}
+                    <a href="${escapeAttr(x.link)}" target="_blank" rel="noopener">${escapeHtml(x.name)}</a>${extraSp}
+                    <span class="by"> · ${escapeHtml(x.artistText)} · ${escapeHtml(x.type)}</span>
+                  </li>
+                `;
+              }).join('')}
+            </ul>
+          </div>
+        </section>
+      `;
+    }).join('');
     els.labelsFeed.innerHTML = html;
   }
+
+  window.jumpToLabelSummary = function (labelName) {
+    __labelsFilterState.keyword = String(labelName || '').trim().toLowerCase();
+    __labelsFilterState.source = 'all';
+    __labelsFilterState.hotOnly = false;
+    activateEnhancedTab(ENHANCED_TAB_LABELS);
+    renderLabelsFeed(__lastNcmLabelsInput);
+    const inp = document.getElementById('labelsKeywordFilter');
+    if (inp) {
+      inp.value = String(labelName || '').trim();
+    }
+  };
+
+  window.addEventListener('naf:spotify-updated', () => {
+    renderLabelsFeed(__lastNcmLabelsInput);
+  });
 
   function formatDate(ts){
     const d = new Date(ts);

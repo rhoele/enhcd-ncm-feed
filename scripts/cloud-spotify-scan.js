@@ -305,6 +305,7 @@ async function main() {
   const refreshToken = String(process.env.SPOTIFY_REFRESH_TOKEN || '').trim();
   const clientSecret = String(process.env.SPOTIFY_CLIENT_SECRET || '').trim();
   const ncmCookie = String(process.env.NAF_NCM_COOKIE || '').trim();
+  console.log(`[Spotify-Cloud] env check: hasClientId=${Boolean(clientId)} hasRefreshToken=${Boolean(refreshToken)} hasClientSecret=${Boolean(clientSecret)}`);
 
   const startedAt = Date.now();
   const validDates = new Set();
@@ -365,8 +366,9 @@ async function main() {
 
         const candMap = new Map();
         const observed = [];
-        for (const qSpec of queries) {
-          for (let page = 0; page < qSpec.maxPages; page++) {
+        async function runCloudSearchSpec(qSpec, allowDynamicPage = true) {
+          let maxPages = qSpec.maxPages;
+          for (let page = 0; page < maxPages; page++) {
             const u = `https://api.spotify.com/v1/search?q=${encodeURIComponent(qSpec.q)}&type=album&limit=10&offset=${page * 10}&market=${encodeURIComponent(market)}`;
             const data = await fetchSpotifyJson(u, token);
             const items = data?.albums?.items || [];
@@ -378,8 +380,30 @@ async function main() {
                 candMap.set(it.id, { item: it, queryKind: qSpec.kind });
               }
             }
+            if (allowDynamicPage && page === 0 && items.length === 10 && maxPages < 2 && /\btag:new\b/i.test(qSpec.q)) {
+              maxPages = 2;
+            }
             if (items.length < 10) break;
             await sleep(70);
+          }
+        }
+
+        for (const qSpec of queries) {
+          await runCloudSearchSpec(qSpec, true);
+        }
+
+        const hasYearQueryRan = yearQ && queries.some(q => q.q.includes(yearQ));
+        if (opts.days <= 14 && yearQ && !hasYearQueryRan) {
+          const cands = Array.from(candMap.values());
+          const singleCount = cands.filter(c => String(c.item?.album_type || '').toLowerCase() === 'single').length;
+          const compOrAlbumCount = cands.filter(c => {
+            const t = String(c.item?.album_type || '').toLowerCase();
+            return t === 'album' || t === 'compilation';
+          }).length;
+          const needMissFallback = cands.length === 0 && heat.tier !== 'cold';
+          const needCompFallback = singleCount >= 2 && compOrAlbumCount === 0;
+          if (needMissFallback || needCompFallback) {
+            await runCloudSearchSpec({ q: `label:"${entry.name}"${yearQ}`, kind: 'label', maxPages: 2 }, false);
           }
         }
 
@@ -408,6 +432,7 @@ async function main() {
               name: item.name,
               artists: (item.artists || []).map(a => ({ name: a.name })),
               album_type: item.album_type || meta?.album_type || 'single',
+              total_tracks: Number(item.total_tracks || 1),
               release_date: item.release_date,
               release_date_precision: item.release_date_precision,
               publishTime: Date.parse(item.release_date + 'T00:00:00+08:00') || Date.now(),

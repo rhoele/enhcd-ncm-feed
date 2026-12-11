@@ -35,6 +35,8 @@
   let spScanStartedAt = 0;
   let spStaticActiveDay = '';
   let spAutoPublishPending = false;
+  let spHeatmapTierFilter = 'all'; // 'all' | 'hot' | 'warm' | 'cold'
+  let spHeatmapScale = 'prob'; // 'prob' | 'count'
 
   function getEl(id) { return document.getElementById(id); }
 
@@ -52,8 +54,23 @@
     return 'NZ';
   }
 
+  function hasScanBackend() {
+    return !window.NAF_PUBLIC_MODE || Boolean(window.NAF_PERSONAL_MODE);
+  }
+
   function isPublicReadOnly() {
-    return Boolean(window.NAF_PUBLIC_MODE && !window.NAF_PERSONAL_MODE);
+    return !hasScanBackend();
+  }
+
+  function useLocalCorsProxy() {
+    if (window.NAF_PUBLIC_MODE) return false;
+    return ['127.0.0.1', 'localhost'].includes(location.hostname);
+  }
+
+  function notifySpotifyUpdated() {
+    try {
+      window.dispatchEvent(new CustomEvent('naf:spotify-updated', { detail: { count: spResults.length } }));
+    } catch {}
   }
 
   function getSettingsObj() {
@@ -120,7 +137,12 @@
 
   function getConfiguredSpClientId() {
     const s = getSettingsObj();
-    return String(getEl('spClientId')?.value || s.spClientId || s.spotifyClientId || '').replace(/[^a-zA-Z0-9]/g, '');
+    return String(
+      getEl('spClientId')?.value
+      || s.spClientId
+      || s.spotifyClientId
+      || ''
+    ).replace(/[^a-zA-Z0-9]/g, '');
   }
 
   function formatSpDiagnosticError(err, activeClientId, activeMode) {
@@ -130,12 +152,15 @@
     if (Number(err?.status) === 403 && /active premium subscription required/i.test(msg)) {
       return `${msg}\n当前使用凭证：Client ID=${prefix} · 模式=${modeText}\n请确认该 Client ID 所属 App Owner 为有效独立 Premium 或 Family/Duo 主账号（Plan Manager）。`;
     }
+    if (Number(err?.status) === 400 && /invalid_client|redirect_uri/i.test(msg)) {
+      return `${msg}\n请检查 Spotify Developer Dashboard 的 Redirect URIs 是否已添加：${getSpRedirectUri()}`;
+    }
     return `${msg}（Client ID=${prefix} · 模式=${modeText}）`;
   }
 
   function getSpRedirectUri() {
-    let p = window.location.pathname || '/index-enhanced.html';
-    if (p === '/' || p === '') p = '/index-enhanced.html';
+    let p = window.location.pathname || '/';
+    if (!window.NAF_PUBLIC_MODE && (p === '/' || p === '')) p = '/index-enhanced.html';
     const host = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
       ? `http://127.0.0.1${window.location.port ? `:${window.location.port}` : ''}`
       : window.location.origin;
@@ -197,8 +222,10 @@
   window.handleSpLogin = function () {
     if (isPublicReadOnly()) return;
     const mode = document.querySelector('input[name="spAuthMode"]:checked')?.value || 'pkce';
-    const clientId = (getEl('spClientId')?.value || '').replace(/[^a-zA-Z0-9]/g, '');
-    if (!clientId) return alert('请输入 Client ID');
+    const clientId = getConfiguredSpClientId();
+    if (!clientId) {
+      return alert('请输入 Spotify Client ID');
+    }
     try {
       const s = loadJsonStore('netease-feed-settings-v1');
       s.spClientId = clientId;
@@ -236,7 +263,7 @@
     spResults = [];
     spRenderedIds.clear();
     spNcmMatchedCount = 0;
-    spAutoPublishPending = Boolean(getEl('spAutoPublishCloud')?.checked);
+    spAutoPublishPending = hasScanBackend() && Boolean(getEl('spAutoPublishCloud')?.checked);
     if (getEl('btnSpBatchExport')) getEl('btnSpBatchExport').disabled = true;
     if (getEl('btnSpExportSnapshot')) getEl('btnSpExportSnapshot').disabled = true;
     renderFilteredSpotifyResults();
@@ -309,14 +336,16 @@
 
   async function postSpotifyTokenExchange(bodyParams) {
     const bodyStr = bodyParams.toString();
-    try {
-      const res = await fetch(`${SP_PROXY}/spotify-token`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: bodyStr
-      });
-      if (res.status !== 502 && res.status !== 404) return res;
-    } catch {}
+    if (useLocalCorsProxy()) {
+      try {
+        const res = await fetch(`${SP_PROXY}/spotify-token`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: bodyStr
+        });
+        if (res.status !== 502 && res.status !== 404) return res;
+      } catch {}
+    }
     return fetch('https://accounts.spotify.com/api/token', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -344,7 +373,11 @@
 
     const verifier = sessionStorage.getItem('sp_pkce_verifier') || STORE.getItem('spotify_pkce_verifier');
     const s = getSettingsObj();
-    const clientId = sessionStorage.getItem('sp_pkce_client_id') || STORE.getItem('spotify_client_id_temp') || s.spClientId || s.spotifyClientId || (getEl('spClientId')?.value || '').trim();
+    const clientId = sessionStorage.getItem('sp_pkce_client_id')
+      || STORE.getItem('spotify_client_id_temp')
+      || s.spClientId
+      || s.spotifyClientId
+      || (getEl('spClientId')?.value || '').trim();
     if (!clientId || !verifier) {
       logStatus('PKCE 回调缺少 Client ID 或 code_verifier，请重试登录。');
       return;
@@ -372,8 +405,10 @@
         setSpTokenUi(`✅ User Token 已配置 (PKCE · ${formatSpIdPrefix(clientId)})`, '#2dd4bf', false);
         logStatus(`Spotify PKCE 登录成功，User Token 已就绪 (Client ID=${formatSpIdPrefix(clientId)})。`);
         alert('User Token 获取成功 (PKCE 模式)!');
-        const dlg = getEl('settingsDialog');
-        if (dlg && !dlg.open) dlg.showModal();
+        if (!isPublicReadOnly()) {
+          const dlg = getEl('settingsDialog');
+          if (dlg && !dlg.open) dlg.showModal();
+        }
       }
     } catch (e) {
       console.error(e);
@@ -385,9 +420,9 @@
 
   async function ensureValidSpToken() {
     const s = getSettingsObj();
-    const clientId = (getEl('spClientId')?.value || s.spClientId || s.spotifyClientId || '').replace(/[^a-zA-Z0-9]/g, '');
+    const clientId = getConfiguredSpClientId();
     const clientSecret = (getEl('spClientSecret')?.value || s.spClientSecret || s.spotifyClientSecret || '').replace(/[^a-zA-Z0-9]/g, '');
-    const mode = document.querySelector('input[name="spAuthMode"]:checked')?.value || s.spAuthMode || 'pkce';
+    const mode = isPublicReadOnly() ? 'pkce' : (document.querySelector('input[name="spAuthMode"]:checked')?.value || s.spAuthMode || 'pkce');
 
     const storedToken = spAccessToken || STORE.getItem('spotify_user_token') || STORE.getItem('__spotifyToken');
     const expiry = Number(STORE.getItem('spotify_user_token_expiry') || '0');
@@ -439,7 +474,7 @@
   async function fetchSpotifyWithRetry(url, token, opts = {}) {
     let retries = 0;
     const maxRetries = Number(opts.maxRetries ?? 4);
-    const targetUrl = url.includes('api.spotify.com/v1/')
+    const targetUrl = (useLocalCorsProxy() && url.includes('api.spotify.com/v1/'))
       ? url.replace('https://api.spotify.com/v1/', `${SP_PROXY}/spotify-api/`)
       : url;
 
@@ -522,14 +557,19 @@
     return Catalog.beijingWeekday(Date.now());
   }
 
-  async function loadHeatmapBaseline() {
+  function loadHeatmapBaselineSync() {
     spLiveHeatmapStore = loadJsonStore(SP_HEATMAP_LIVE_KEY);
     if (!spLiveHeatmapStore.labels) spLiveHeatmapStore = { version: 1, labels: {}, seen: {} };
+    return spLiveHeatmapStore;
+  }
+
+  async function loadHeatmapBaseline() {
+    loadHeatmapBaselineSync();
 
     let baseline = { version: 1, labels: {} };
     try {
       const url = isPublicReadOnly()
-        ? 'data/mobile/spotify/heatmap.json'
+        ? `data/mobile/spotify/heatmap.json?_t=${Date.now()}`
         : getScanBackendUrl('/api/spotify-heatmap');
       const res = await fetch(url, { cache: 'no-store' }).catch(() => null);
       if (res && res.ok) {
@@ -593,17 +633,72 @@
   function buildHeatmapGridHtml() {
     const dow = getTargetWeekday(getEl('spBatchDate')?.value || '');
     const kw = String(getEl('spHeatmapSearch')?.value || '').trim().toLowerCase();
-    const planned = Catalog.planLabelScanOrder(Catalog.LABEL_CATALOG, dow, spHeatmapData, spActiveCategory)
+    const plannedAll = Catalog.planLabelScanOrder(Catalog.LABEL_CATALOG, dow, spHeatmapData, spActiveCategory)
       .filter(p => !kw || p.entry.name.toLowerCase().includes(kw) || p.entry.aliases.some(a => a.toLowerCase().includes(kw)));
 
-    const topRows = planned.slice(0, 80);
+    const dowSampleTotals = [0, 0, 0, 0, 0, 0, 0];
+    let hotCount = 0;
+    let totalSamples = 0;
+    for (const { heat } of plannedAll) {
+      if (heat.tier === 'hot') hotCount++;
+      totalSamples += heat.realSamples;
+      for (let d = 0; d < 7; d++) {
+        dowSampleTotals[d] += (heat.ncm[d] || 0) + (heat.spo[d] || 0);
+      }
+    }
+    let peakDow = dow;
+    let peakSamples = dowSampleTotals[dow] || 0;
+    for (let d = 0; d < 7; d++) {
+      if (dowSampleTotals[d] > peakSamples) {
+        peakSamples = dowSampleTotals[d];
+        peakDow = d;
+      }
+    }
+
+    const filteredByTier = spHeatmapTierFilter === 'all'
+      ? plannedAll
+      : plannedAll.filter(p => p.heat.tier === spHeatmapTierFilter);
+    const topRows = filteredByTier.slice(0, 90);
+    const maxCellCount = Math.max(
+      1,
+      ...topRows.flatMap(({ heat }) => DISPLAY_DOW_ORDER.map(d => (heat.ncm[d] || 0) + (heat.spo[d] || 0)))
+    );
+
     const tierBadge = (t) => t === 'hot'
       ? '<span class="sp-heat-tag is-hot">高热</span>'
       : (t === 'cold' ? '<span class="sp-heat-tag is-cold">低频</span>' : '<span class="sp-heat-tag is-warm">常规</span>');
 
     return `
+      <div class="sp-heat-kpis" aria-label="热力总览指标">
+        <div class="sp-heat-kpi">
+          <span class="sp-heat-kpi-label">${WEEKDAY_LABELS[dow]}高热厂牌</span>
+          <strong class="sp-heat-kpi-val">${hotCount} / ${plannedAll.length}</strong>
+        </div>
+        <div class="sp-heat-kpi">
+          <span class="sp-heat-kpi-label">全库峰值星期</span>
+          <strong class="sp-heat-kpi-val">${WEEKDAY_LABELS[peakDow]}${peakSamples > 0 ? ` (${peakSamples} 条)` : ''}</strong>
+        </div>
+        <div class="sp-heat-kpi">
+          <span class="sp-heat-kpi-label">累计实测样本</span>
+          <strong class="sp-heat-kpi-val">${totalSamples}</strong>
+        </div>
+      </div>
+      <div class="sp-heat-controls">
+        <div class="sp-heat-tier-pills" role="group" aria-label="热力分层过滤">
+          ${[
+            ['all', `全部 (${plannedAll.length})`],
+            ['hot', `高热 (${hotCount})`],
+            ['warm', '常规'],
+            ['cold', '低频']
+          ].map(([id, text]) => `<button type="button" class="sp-genre-pill${spHeatmapTierFilter === id ? ' is-active' : ''}" data-heat-tier="${id}">${text}</button>`).join('')}
+        </div>
+        <div class="sp-heat-tier-pills" role="group" aria-label="色阶模式">
+          <button type="button" class="sp-genre-pill${spHeatmapScale === 'prob' ? ' is-active' : ''}" data-heat-scale="prob">概率分布</button>
+          <button type="button" class="sp-genre-pill${spHeatmapScale === 'count' ? ' is-active' : ''}" data-heat-scale="count">实测数量 (对数)</button>
+        </div>
+      </div>
       <div class="sp-heat-meta">
-        <span>厂牌（按${WEEKDAY_LABELS[dow]}活跃度排序，展示前 ${topRows.length}/${planned.length} 个）</span>
+        <span>按${WEEKDAY_LABELS[dow]}活跃度排序，展示 ${topRows.length}/${filteredByTier.length} 个厂牌（点击厂牌筛选卡片，点击“汇总”跳转厂牌汇总）</span>
         <div class="sp-heat-legend">
           <span>低</span>
           <i class="sp-heat-cell lvl-0"></i>
@@ -626,16 +721,24 @@
             <div class="sp-heat-row">
               <div class="sp-heat-label" title="${escapeAttr(entry.name)} · 历史样本 ${heat.realSamples}">
                 ${tierBadge(heat.tier)}
-                <span class="sp-heat-name">${escapeHtml(entry.name)}</span>
+                <button type="button" class="sp-heat-name-btn" data-heat-filter-label="${escapeAttr(entry.name)}" title="在 Spotify 结果中筛选 ${escapeAttr(entry.name)}">${escapeHtml(entry.name)}</button>
                 <span class="sp-heat-sample">${heat.realSamples > 0 ? `${heat.realSamples}条` : '先验'}</span>
+                <button type="button" class="sp-heat-jump-btn" data-sp-to-summary="${escapeAttr(entry.name)}" title="在“厂牌汇总”标签页查看">汇总 →</button>
               </div>
               <div class="sp-heat-cells">
                 ${DISPLAY_DOW_ORDER.map(d => {
                   const p = heat.probs[d] || 0;
-                  const level = p >= 0.35 ? 4 : (p >= 0.22 ? 3 : (p >= 0.12 ? 2 : (p >= 0.05 ? 1 : 0)));
                   const rawCnt = (heat.ncm[d] || 0) + (heat.spo[d] || 0);
+                  let level = 0;
+                  if (spHeatmapScale === 'count') {
+                    const ratio = rawCnt > 0 ? Math.log1p(rawCnt) / Math.log1p(maxCellCount) : 0;
+                    level = ratio >= 0.78 ? 4 : (ratio >= 0.52 ? 3 : (ratio >= 0.28 ? 2 : (rawCnt > 0 ? 1 : 0)));
+                  } else {
+                    level = p >= 0.35 ? 4 : (p >= 0.22 ? 3 : (p >= 0.12 ? 2 : (p >= 0.05 ? 1 : 0)));
+                  }
                   const dayShort = WEEKDAY_LABELS[d].replace('周', '');
-                  return `<span class="sp-heat-cell lvl-${level}${d === dow ? ' is-today' : ''}" data-day="${dayShort}" title="${WEEKDAY_LABELS[d]} 概率 ${(p * 100).toFixed(0)}%（实测 ${rawCnt}）">${rawCnt > 0 ? rawCnt : ''}</span>`;
+                  const tip = `${entry.name} · ${WEEKDAY_LABELS[d]}：概率 ${(p * 100).toFixed(0)}%，实测 ${rawCnt}（网易云 ${heat.ncm[d] || 0} / Spotify ${heat.spo[d] || 0}）`;
+                  return `<span class="sp-heat-cell lvl-${level}${d === dow ? ' is-today' : ''}" data-day="${dayShort}" title="${escapeAttr(tip)}">${rawCnt > 0 ? rawCnt : ''}</span>`;
                 }).join('')}
               </div>
             </div>
@@ -669,6 +772,32 @@
     return Date.now();
   }
 
+  function getAlbumTypeRank(item) {
+    const t = String(item?.album_type || '').toLowerCase();
+    if (t === 'compilation') return 3;
+    if (t === 'album') return 2;
+    return 1;
+  }
+
+  function getAlbumTypeBadgeInfo(item) {
+    const t = String(item?.album_type || 'release').toLowerCase();
+    if (t === 'compilation') return { text: '合辑', cls: 'is-comp' };
+    if (t === 'album') return { text: '专辑', cls: 'is-album' };
+    if (t === 'single') return { text: '单曲/EP', cls: 'is-single' };
+    return { text: t.toUpperCase(), cls: 'is-single' };
+  }
+
+  function compareSpotifyItems(a, b) {
+    const da = String(a?.release_date || '');
+    const db = String(b?.release_date || '');
+    if (da && db && da !== db) return db.localeCompare(da);
+    const tsDiff = getItemPublishTs(b) - getItemPublishTs(a);
+    if (Math.abs(tsDiff) >= 86400000) return tsDiff;
+    const rankDiff = getAlbumTypeRank(b) - getAlbumTypeRank(a);
+    if (rankDiff !== 0) return rankDiff;
+    return Number(b?.total_tracks || 0) - Number(a?.total_tracks || 0);
+  }
+
   function buildSpotifyCardInnerHTML(item) {
     const artistsStr = (Array.isArray(item.artists) ? item.artists.map(a => a.name).join(' / ') : '') || String(item.artistName || '未知艺人');
     const imgUrl = item.picUrl || (item.images && item.images[0]?.url) || item.ncmMatch?.ncmPicUrl || '';
@@ -687,6 +816,8 @@
     const heatTag = heat
       ? `<span class="sp-card-heat is-${heat.tier}" title="${WEEKDAY_LABELS[dow]}发布规律概率 ${(heat.prob * 100).toFixed(0)}%">${heat.tier === 'hot' ? '🔥 ' : ''}${WEEKDAY_LABELS[dow]} ${(heat.prob * 100).toFixed(0)}%</span>`
       : '';
+    const typeInfo = getAlbumTypeBadgeInfo(item);
+    const ncmBtnLabel = hasScanBackend() ? '' : ' style="display:none"';
 
     const tracksHTML = tracks.length > 0 ? `
       <details class="tracks">
@@ -723,21 +854,22 @@
           <span class="preview-time">00:00</span>
         </div>
       </div>
-    ` : `<div class="sp-ncm-pending">${item._ncmPending ? '正在匹配网易云专辑与曲目…' : '暂未自动匹配到网易云曲目（可点下方检索）'}</div>`;
+    ` : `<div class="sp-ncm-pending">${item._ncmPending ? '正在匹配网易云专辑与曲目…' : (hasScanBackend() ? '暂未自动匹配到网易云曲目（可点下方检索）' : '浏览器直扫模式仅请求 Spotify 官方接口，可点下方在网易云检索该发行')}</div>`;
 
     return `
       <div class="cover">
         ${imgUrl ? `<img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${escapeAttr(imgUrl)}" alt="${escapeAttr(item.name)}" />` : ''}
         <div class="sp-cover-badges">
           <span class="sp-badge is-spotify">Spotify</span>
+          <span class="sp-badge ${typeInfo.cls}">${typeInfo.text}</span>
           ${matched ? '<span class="sp-badge is-ncm">网易云已关联</span>' : ''}
         </div>
       </div>
       <div class="meta">
         <div class="title" title="${escapeAttr(item.name)}">${escapeHtml(item.name)}</div>
-        <div class="artist" title="${escapeAttr(artistsStr)}">${escapeHtml(artistsStr)} · ${escapeHtml(String(item.album_type || 'release').toUpperCase())}</div>
+        <div class="artist" title="${escapeAttr(artistsStr)}">${escapeHtml(artistsStr)} · ${escapeHtml(typeInfo.text)}${Number(item.total_tracks) > 1 ? ` · ${Number(item.total_tracks)} 首` : ''}</div>
         <div class="sp-meta-row">
-          <span class="label-bar">厂牌：${escapeHtml(labelText)}</span>
+          <button type="button" class="pill label-bar sp-label-link" data-sp-to-summary="${escapeAttr(item.matchedLabel || labelText)}" title="在“厂牌汇总”标签页查看 ${escapeAttr(labelText)}">厂牌：${escapeHtml(labelText)} ↗</button>
           ${heatTag}
         </div>
         ${tracksHTML}
@@ -750,7 +882,7 @@
                <button type="button" class="pill action-pill album-collect-btn sp-local-only" data-album-id="${escapeAttr(String(ncmAlbumId))}" data-album-name="${escapeAttr(item.name)}" data-album-artist="${escapeAttr(artistsStr)}">收藏整专曲目</button>
                <button type="button" class="pill action-pill album-comment-btn sp-local-only" data-comment-type="album" data-resource-id="${escapeAttr(String(ncmAlbumId))}" data-resource-name="${escapeAttr(item.name)}" data-resource-subtitle="${escapeAttr(`${artistsStr} · Spotify 同步`)}">专辑评论</button>`
             : `<a class="pill" href="${escapeAttr(fallbackSearch)}" target="_blank" rel="noopener">网易云搜索</a>
-               <button type="button" class="pill sp-local-only" data-sp-rematch="${escapeAttr(String(item.id || ''))}">重查网易云</button>`}
+               <button type="button" class="pill sp-local-only"${ncmBtnLabel} data-sp-rematch="${escapeAttr(String(item.id || ''))}">重查网易云</button>`}
           <a class="pill spotify-open-pill" href="${escapeAttr(spotifyUrl)}" target="_blank" rel="noopener">打开 Spotify</a>
         </div>
       </div>
@@ -765,6 +897,7 @@
 
     const tracks = Array.isArray(item?.ncmMatch?.tracks) ? item.ncmMatch.tracks : [];
     const pubTs = getItemPublishTs(item);
+    const sortScore = Math.floor(pubTs / 86400000) * 100 + getAlbumTypeRank(item) * 10 + Math.min(9, Number(item?.total_tracks || 0));
     const sid = String(item.id || '');
     let article = sid ? feed.querySelector(`article.spotify-card-netease[data-sp-id="${CSS.escape(sid)}"]`) : null;
     if (!article) {
@@ -772,13 +905,14 @@
       article.className = 'card spotify-card-netease';
       if (sid) article.setAttribute('data-sp-id', sid);
       article.setAttribute('data-publish', String(pubTs));
+      article.setAttribute('data-sort-score', String(sortScore));
       article.setAttribute('data-track-list', encodeTrackListAttr(tracks));
       article.innerHTML = buildSpotifyCardInnerHTML(item);
 
-      const nodes = feed.querySelectorAll('article.card[data-publish]');
+      const nodes = feed.querySelectorAll('article.card[data-sort-score]');
       let inserted = false;
       for (const n of nodes) {
-        if (pubTs > Number(n.getAttribute('data-publish') || 0)) {
+        if (sortScore > Number(n.getAttribute('data-sort-score') || 0)) {
           n.before(article);
           inserted = true;
           break;
@@ -787,6 +921,7 @@
       if (!inserted) feed.appendChild(article);
     } else {
       article.setAttribute('data-publish', String(pubTs));
+      article.setAttribute('data-sort-score', String(sortScore));
       article.setAttribute('data-track-list', encodeTrackListAttr(tracks));
       article.innerHTML = buildSpotifyCardInnerHTML(item);
     }
@@ -812,16 +947,17 @@
     renderGenrePills();
     const visible = spResults
       .filter(itemMatchesActiveFilters)
-      .sort((a, b) => getItemPublishTs(b) - getItemPublishTs(a));
+      .sort(compareSpotifyItems);
 
     if (!visible.length) {
       feed.className = 'feed';
       const emptyMsg = spResults.length
         ? '当前风格或关键词筛选下暂无匹配发行，可切换“全部风格”查看。'
         : (isPublicReadOnly()
-          ? '当前日期暂无云端 Spotify 厂牌快照。可切换上方日期或等待每日 00:15 定时任务（需配置 SPOTIFY_CLIENT_ID Secrets），也可在本地扫描后点击“导出到云端快照”直接发布；下方已默认展开 223 厂牌星期热力规律。'
+          ? '当前日期暂无云端 Spotify 厂牌快照。可切换到前一天查看，或等待每日 00:15 后端定时扫描自动产出（需在仓库 Actions Secrets 预填 SPOTIFY_CLIENT_ID 与 SPOTIFY_REFRESH_TOKEN）；下方已默认展开 223 厂牌星期热力规律。'
           : '点击上方“开始智能扫描”获取最新厂牌发行（支持按星期热力规律自动优先排序并匹配网易云播放）。');
       feed.innerHTML = `<div class="empty">${escapeHtml(emptyMsg)}</div>`;
+      notifySpotifyUpdated();
       return;
     }
 
@@ -830,10 +966,11 @@
     for (const item of visible) {
       upsertSpotifyCardDom(item);
     }
+    notifySpotifyUpdated();
   }
 
   function queueNeteaseMatch(items, opts = {}) {
-    if (isPublicReadOnly()) return;
+    if (!hasScanBackend()) return;
     const list = (Array.isArray(items) ? items : []).filter(it => it && it.id && (!it.ncmMatch || opts.forceRefresh));
     if (!list.length) return;
     for (const it of list) {
@@ -896,7 +1033,7 @@
 
     if (spPendingNcmQueue.length) {
       spNcmMatchTimer = setTimeout(flushNeteaseMatchQueue, 150);
-    } else if (!spIsSearching && spAutoPublishPending && spResults.length > 0 && !isPublicReadOnly()) {
+    } else if (!spIsSearching && spAutoPublishPending && spResults.length > 0 && hasScanBackend()) {
       spAutoPublishPending = false;
       window.publishSpotifySnapshot();
     }
@@ -934,9 +1071,9 @@
     const candidateById = new Map();
     const allObserved = [];
 
-    for (const qSpec of queries) {
-      if (!spIsSearching) break;
-      for (let page = 0; page < qSpec.maxPages; page++) {
+    async function runSearchSpec(qSpec, allowDynamicPage = true) {
+      let maxPages = qSpec.maxPages;
+      for (let page = 0; page < maxPages; page++) {
         if (!spIsSearching) break;
         const offset = page * 10;
         const url = `https://api.spotify.com/v1/search?q=${encodeURIComponent(qSpec.q)}&type=album&limit=10&offset=${offset}&market=${encodeURIComponent(market)}`;
@@ -952,8 +1089,35 @@
             }
           }
         }
+        // When tag:new fills page 0 (10 items), pull page 1 so busy drop days or compilations aren't cut off
+        if (allowDynamicPage && page === 0 && items.length === 10 && maxPages < 2 && /\btag:new\b/i.test(qSpec.q)) {
+          maxPages = 2;
+        }
         if (items.length < 10) break;
-        await new Promise(r => setTimeout(r, 90));
+        await new Promise(r => setTimeout(r, 85));
+      }
+    }
+
+    for (const qSpec of queries) {
+      if (!spIsSearching) break;
+      await runSearchSpec(qSpec, true);
+    }
+
+    // Anti-miss & compilation fallback:
+    // If tag:new yielded 0 candidates on validDates (e.g. Lacuna not indexed in tag:new),
+    // or returned only >=2 singles without the parent album/compilation, run label:"<name>" year:...
+    const hasYearQueryRan = yearQ && queries.some(q => q.q.includes(yearQ));
+    if (spIsSearching && range <= 14 && yearQ && !hasYearQueryRan) {
+      const cands = Array.from(candidateById.values());
+      const singleCount = cands.filter(c => String(c.item?.album_type || '').toLowerCase() === 'single').length;
+      const compOrAlbumCount = cands.filter(c => {
+        const t = String(c.item?.album_type || '').toLowerCase();
+        return t === 'album' || t === 'compilation';
+      }).length;
+      const needMissFallback = cands.length === 0 && heat.tier !== 'cold';
+      const needCompFallback = singleCount >= 2 && compOrAlbumCount === 0;
+      if (needMissFallback || needCompFallback) {
+        await runSearchSpec({ q: `label:"${entry.name}"${yearQ}`, kind: 'label', maxPages: 2, skipDateFilter: false }, false);
       }
     }
 
@@ -995,18 +1159,23 @@
 
   window.probeSpotifyConnection = async function () {
     const activeClientId = getConfiguredSpClientId();
-    const activeMode = document.querySelector('input[name="spAuthMode"]:checked')?.value || getSettingsObj().spAuthMode || 'pkce';
-    logStatus(`正在探测本地代理 (8012) 与 Spotify API（Client ID=${formatSpIdPrefix(activeClientId)} · 模式=${activeMode}）...`);
+    const activeMode = isPublicReadOnly() ? 'pkce' : (document.querySelector('input[name="spAuthMode"]:checked')?.value || getSettingsObj().spAuthMode || 'pkce');
+    const viaProxy = useLocalCorsProxy();
+    logStatus(`正在探测 Spotify API（${viaProxy ? '本地代理 8012' : 'HTTPS 浏览器直连'} · Client ID=${formatSpIdPrefix(activeClientId)} · 模式=${activeMode}）...`);
     try {
-      const healthRes = await fetch(`${SP_PROXY}/spotify-health`).catch(() => null);
-      if (!healthRes || !healthRes.ok) {
-        logStatus('❌ 本地代理 http://127.0.0.1:8012 未启动，请先运行 node cors-proxy.js。');
-        return;
+      let proxyUpstream = 'direct-browser-cors';
+      if (viaProxy) {
+        const healthRes = await fetch(`${SP_PROXY}/spotify-health`).catch(() => null);
+        if (!healthRes || !healthRes.ok) {
+          logStatus('❌ 本地代理 http://127.0.0.1:8012 未启动，请先运行 node cors-proxy.js。');
+          return;
+        }
+        const health = await healthRes.json().catch(() => ({}));
+        proxyUpstream = health.upstreamProxy || 'direct';
       }
-      const health = await healthRes.json().catch(() => ({}));
       const token = await ensureValidSpToken();
       if (!token) {
-        logStatus(`✅ 代理正常（upstream: ${health.upstreamProxy || 'direct'}）\n⚠️ 尚未获取与当前 Client ID (${formatSpIdPrefix(activeClientId)}) 匹配的 Token，请在“设置 → Spotify 高级检索”登录后再试。`);
+        logStatus(`⚠️ 尚未获取与当前 Client ID (${formatSpIdPrefix(activeClientId)}) 匹配的 Token，请先登录后再试。`);
         return;
       }
 
@@ -1032,7 +1201,7 @@
         renderFilteredSpotifyResults();
         queueNeteaseMatch([itemObj]);
       }
-      logStatus(`✅ Spotify 探测成功！Client ID=${formatSpIdPrefix(activeClientId)} | 代理=${health.upstreamProxy || 'direct'} | /search 返回 ${items.length} 条 | ${detailInfo}`);
+      logStatus(`✅ Spotify 探测成功！Client ID=${formatSpIdPrefix(activeClientId)} | 链路=${proxyUpstream} | /search 返回 ${items.length} 条 | ${detailInfo}`);
     } catch (e) {
       logStatus(`❌ Spotify 探测失败：${formatSpDiagnosticError(e, activeClientId, activeMode)}`);
     }
@@ -1044,7 +1213,7 @@
     const activeMode = document.querySelector('input[name="spAuthMode"]:checked')?.value || getSettingsObj().spAuthMode || 'pkce';
     const validToken = await ensureValidSpToken();
     if (!validToken) {
-      return alert(`请先在设置中为当前 Client ID (${formatSpIdPrefix(activeClientId)}) 登录并获取有效 Spotify Token`);
+      return alert(`请先为当前 Client ID (${formatSpIdPrefix(activeClientId)}) 登录并获取有效 Spotify Token`);
     }
     spAccessToken = validToken;
     if (spIsSearching) return;
@@ -1076,7 +1245,7 @@
     spResults = [];
     spRenderedIds.clear();
     spNcmMatchedCount = 0;
-    spAutoPublishPending = Boolean(getEl('spAutoPublishCloud')?.checked);
+    spAutoPublishPending = hasScanBackend() && Boolean(getEl('spAutoPublishCloud')?.checked);
 
     if (getEl('btnSpBatchStart')) getEl('btnSpBatchStart').disabled = true;
     if (getEl('btnSpBatchStop')) getEl('btnSpBatchStop').disabled = false;
@@ -1207,8 +1376,11 @@
 
     if (!fatalError) {
       const elapsedStr = formatElapsed(Date.now() - spScanStartedAt);
-      logStatus(`✅ 扫描完成（耗时 ${elapsedStr}）：扫描 ${processed}/${total} 厂牌（缓存 ${cacheHits}），发现 ${spResults.length} 张发行，正在后台补全网易云匹配 (${spResults.filter(x => x.ncmMatch?.matched).length}/${spResults.length})。`);
-      if (spAutoPublishPending && spResults.length > 0 && !spPendingNcmQueue.length && !isPublicReadOnly()) {
+      const tailHint = hasScanBackend()
+        ? `正在后台补全网易云匹配 (${spResults.filter(x => x.ncmMatch?.matched).length}/${spResults.length})`
+        : '浏览器直扫模式完成（可点击卡片下方在网易云检索）';
+      logStatus(`✅ 扫描完成（耗时 ${elapsedStr}）：扫描 ${processed}/${total} 厂牌（缓存 ${cacheHits}），发现 ${spResults.length} 张发行，${tailHint}。`);
+      if (spAutoPublishPending && spResults.length > 0 && !spPendingNcmQueue.length && hasScanBackend()) {
         spAutoPublishPending = false;
         window.publishSpotifySnapshot();
       }
@@ -1358,8 +1530,11 @@
         return;
       }
 
-      const snapDate = preferredDay || getEl('snapshotDate')?.value || dates[0];
-      spStaticActiveDay = dates.includes(snapDate) ? snapDate : dates[0];
+      const requestedDay = String(preferredDay || getEl('snapshotDate')?.value || '').trim();
+      spStaticActiveDay = (requestedDay && dates.includes(requestedDay)) ? requestedDay : dates[0];
+      const fallbackNotice = (requestedDay && !dates.includes(requestedDay))
+        ? `（${requestedDay} 暂无云端快照，已自动显示最近一日 ${dates[0]}）`
+        : '';
       const range = Math.max(1, Math.min(7, parseInt(getEl('snapshotRange')?.value || '1', 10) || 1));
       const startIdx = Math.max(0, dates.indexOf(spStaticActiveDay));
       const wanted = dates.slice(startIdx, startIdx + range);
@@ -1381,6 +1556,7 @@
 
       spResults = loaded;
       spRenderedIds = new Set(loaded.map(x => x.id).filter(Boolean));
+      if (getEl('btnSpBatchExport')) getEl('btnSpBatchExport').disabled = loaded.length === 0;
       if (loaded.length > 0 && spHeatmapVisible) {
         spHeatmapVisible = false;
         renderHeatmapDrawer();
@@ -1388,7 +1564,7 @@
       renderFilteredSpotifyResults();
       updateSpStats();
       const stamp = idx?.updated_at ? new Date(idx.updated_at).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' }) : '';
-      logStatus(`云端 Spotify 快照 (${wanted.join(', ')}) · 共 ${loaded.length} 张 · 已关联网易云 ${loaded.filter(x => x.ncmMatch?.matched).length} 张${stamp ? ` · 更新于 ${stamp}` : ''}`);
+      logStatus(`云端 Spotify 快照 (${wanted.join(', ')}) · 共 ${loaded.length} 张 · 已关联网易云 ${loaded.filter(x => x.ncmMatch?.matched).length} 张${fallbackNotice}${stamp ? ` · 更新于 ${stamp}` : ''}`);
     } catch (e) {
       logStatus(`云端 Spotify 快照读取失败：${e?.message || e}`);
     }
@@ -1432,6 +1608,30 @@
     }
   }
 
+  window.getSpotifyRadarItems = function () {
+    return spResults.map(it => ({ ...it }));
+  };
+
+  window.getSpotifyHeatmapData = function () {
+    return spHeatmapData;
+  };
+
+  window.jumpToSpotifyLabel = function (labelName) {
+    const q = String(labelName || '').trim();
+    spActiveCategory = 'all';
+    spFilterKeyword = q.toLowerCase();
+    const inp = getEl('spKeywordFilter');
+    if (inp) inp.value = q;
+    const tabSp = getEl('tabSpotify');
+    if (tabSp) tabSp.click();
+    renderFilteredSpotifyResults();
+    updateSpStats();
+    const sec = getEl('spotifyAutoFeed');
+    if (sec && typeof sec.scrollIntoView === 'function') {
+      sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   function bindPanelEvents() {
     const pills = getEl('spGenrePills');
     if (pills && !pills.__spBound) {
@@ -1471,10 +1671,50 @@
       });
     }
 
+    const hmGrid = getEl('spHeatmapGrid');
+    if (hmGrid && !hmGrid.__spHmBound) {
+      hmGrid.__spHmBound = true;
+      hmGrid.addEventListener('click', (ev) => {
+        const tierBtn = ev.target?.closest?.('[data-heat-tier]');
+        if (tierBtn) {
+          spHeatmapTierFilter = tierBtn.getAttribute('data-heat-tier') || 'all';
+          renderHeatmapDrawer();
+          return;
+        }
+        const scaleBtn = ev.target?.closest?.('[data-heat-scale]');
+        if (scaleBtn) {
+          spHeatmapScale = scaleBtn.getAttribute('data-heat-scale') || 'prob';
+          renderHeatmapDrawer();
+          return;
+        }
+        const filterBtn = ev.target?.closest?.('[data-heat-filter-label]');
+        if (filterBtn) {
+          const lbl = filterBtn.getAttribute('data-heat-filter-label') || '';
+          window.jumpToSpotifyLabel(lbl);
+          return;
+        }
+        const jumpBtn = ev.target?.closest?.('[data-sp-to-summary]');
+        if (jumpBtn) {
+          const lbl = jumpBtn.getAttribute('data-sp-to-summary') || '';
+          if (typeof window.jumpToLabelSummary === 'function') {
+            window.jumpToLabelSummary(lbl);
+          }
+        }
+      });
+    }
+
     const feed = getEl('spotifyAutoFeed');
     if (feed && !feed.__spRematchBound) {
       feed.__spRematchBound = true;
       feed.addEventListener('click', (ev) => {
+        const jumpBtn = ev.target?.closest?.('[data-sp-to-summary]');
+        if (jumpBtn) {
+          const lbl = jumpBtn.getAttribute('data-sp-to-summary') || '';
+          if (typeof window.jumpToLabelSummary === 'function') {
+            window.jumpToLabelSummary(lbl);
+          }
+          return;
+        }
         const btn = ev.target?.closest?.('[data-sp-rematch]');
         if (!btn) return;
         const sid = btn.getAttribute('data-sp-rematch');

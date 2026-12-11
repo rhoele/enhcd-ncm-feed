@@ -23,7 +23,10 @@ function checkPublic(root) {
       if (!/\.(js|html|json)$/.test(entry.name)) continue;
       const text = fs.readFileSync(file, 'utf8');
       if (/MUSIC_U=[A-Za-z0-9%+/_=-]{20,}/.test(text)
-        || /(?:spotifyClientSecret|spClientSecret|client_secret)[^\n]{0,80}['"][a-f0-9]{32}['"]/i.test(text)) {
+        || /(?:spotifyClientSecret|spClientSecret|client_secret)[^\n]{0,80}['"][a-f0-9]{32}['"]/i.test(text)
+        || /(?:spotifyClientId|spClientId|SPOTIFY_CLIENT_ID)\s*[:=]\s*['"][a-f0-9]{32}['"]/i.test(text)
+        || /(?:spotify_refresh_token|SPOTIFY_REFRESH_TOKEN)\s*[:=]\s*['"][A-Za-z0-9_-]{30,}['"]/i.test(text)
+        || /(?:09493e2c)(?:711c441db057b130d75c7b1e)/i.test(text)) {
         throw new Error('Credential detected in: ' + path.relative(root, file));
       }
     }

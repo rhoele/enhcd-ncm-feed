@@ -32,7 +32,9 @@
     const extraLabelQueries = Array.from(new Set((opts.extraLabelQueries || []).map(s => String(s || '').trim()).filter(Boolean)));
     const artistQueries = Array.from(new Set((opts.artistQueries || []).map(s => String(s || '').trim()).filter(Boolean)));
     const releaseDayPrior = Array.isArray(opts.prior) && opts.prior.length === 7 ? opts.prior.slice() : PRIOR_DEFAULT.slice();
-    return { name, category, aliases, extraLabelQueries, artistQueries, releaseDayPrior };
+    const excludePatterns = Array.isArray(opts.excludePatterns) ? opts.excludePatterns.slice() : [];
+    const strictSuffix = Boolean(opts.strictSuffix);
+    return { name, category, aliases, extraLabelQueries, artistQueries, releaseDayPrior, excludePatterns, strictSuffix };
   }
 
   const RAW_CATALOG = [
@@ -78,6 +80,7 @@
     entry('Proximity', 'melodic-bass', { prior: PRIOR_MULTI_DAY }),
     entry('Rushdown', 'melodic-bass', { prior: PRIOR_THU_FRI }),
     entry('Welcome Records', 'melodic-bass', { prior: PRIOR_FRI_HEAVY }),
+    entry('Lacuna', 'melodic-bass', { aliases: ['Lacuna', 'Lacuna Recordings', 'Lacuna Recs'], extraLabelQueries: ['Lacuna Recordings', 'Lacuna Recs'], prior: PRIOR_FRI_HEAVY }),
 
     // ===== Dubstep / Bass / Riddim =====
     entry('Disciple', 'dubstep-bass', { aliases: ['Disciple', 'Disciple Recordings', 'Disciple Round Table'], extraLabelQueries: ['Disciple Round Table'], prior: PRIOR_TUE_FRI }),
@@ -139,7 +142,9 @@
     entry('V Recordings', 'dnb', { aliases: ['V Recordings', 'Liquid V', 'Chronic'], extraLabelQueries: ['Liquid V'], prior: PRIOR_FRI_HEAVY }),
     entry('Fokuz Recordings', 'dnb', { aliases: ['Fokuz Recordings', 'Fokuz'], prior: PRIOR_FRI_HEAVY }),
     entry('Sofa Sound', 'dnb', { aliases: ['Sofa Sound', 'Sofa Sound Bristol'], prior: PRIOR_THU_FRI }),
-    entry('Elevate Records', 'dnb', { aliases: ['Elevate Records', 'Elevate Records (UK)'], prior: PRIOR_FRI_HEAVY }),
+    entry('Elevate Records', 'dnb', { aliases: ['Elevate Records', 'Elevate Records (UK)'], excludePatterns: [/\belevate\s*[-–—]\s*records\b/i, /^elevate$/i], strictSuffix: true, prior: PRIOR_FRI_HEAVY }),
+    entry('DeVice', 'dnb', { aliases: ['DeVice', 'DeVice Records', 'Take Me To The Hospital / DeVice'], prior: PRIOR_FRI_HEAVY }),
+    entry('Wobbles & Waffles', 'dnb', { aliases: ['Wobbles & Waffles', 'Wobbles and Waffles'], prior: PRIOR_FRI_HEAVY }),
     entry('Galacy Records', 'dnb', { aliases: ['Galacy Records', 'Galacy'], prior: PRIOR_THU_FRI }),
     entry('Soulvent Records', 'dnb', { prior: PRIOR_FRI_HEAVY }),
     entry('Shogun Audio', 'dnb', { prior: PRIOR_FRI_HEAVY }),
@@ -187,10 +192,8 @@
     entry('Overview Music', 'dnb', { prior: PRIOR_FRI_HEAVY }),
 
     // ===== UK Bass / Garage / Grime =====
-    entry('DeVice', 'uk-bass', { aliases: ['DeVice', 'DeVice Records', 'Take Me To The Hospital / DeVice'], prior: PRIOR_FRI_HEAVY }),
     entry('YosH', 'uk-bass', { aliases: ['YosH', 'Yosh Bass', 'YosH Records'], extraLabelQueries: ['Yosh Bass'], prior: PRIOR_FRI_HEAVY }),
     entry('Crucast', 'uk-bass', { prior: PRIOR_FRI_HEAVY }),
-    entry('Wobbles & Waffles', 'uk-bass', { prior: PRIOR_FRI_HEAVY }),
     entry('Night Bass', 'uk-bass', { aliases: ['Night Bass', 'Night Bass Records'], prior: PRIOR_FRI_HEAVY }),
     entry('3000 Bass', 'uk-bass', { prior: PRIOR_FRI_HEAVY }),
     entry('Deeprot', 'uk-bass', { prior: PRIOR_FRI_HEAVY }),
@@ -286,6 +289,8 @@
     existing.aliases = Array.from(new Set([...existing.aliases, ...item.aliases]));
     existing.extraLabelQueries = Array.from(new Set([...existing.extraLabelQueries, ...item.extraLabelQueries]));
     existing.artistQueries = Array.from(new Set([...existing.artistQueries, ...item.artistQueries]));
+    existing.excludePatterns = Array.from(new Set([...(existing.excludePatterns || []), ...(item.excludePatterns || [])]));
+    existing.strictSuffix = Boolean(existing.strictSuffix || item.strictSuffix);
   }
   const LABEL_CATALOG = Array.from(catalogMap.values());
   const SP_DEFAULT_LABELS = LABEL_CATALOG.map(it => it.name);
@@ -328,29 +333,88 @@
       .trim();
   }
 
+  const GENERIC_SINGLE_WORD_CORES = new Set([
+    'elevate', 'scan', 'legion', 'vision', 'critical', 'dispatch', 'integral',
+    'symmetry', 'overview', 'manifest', 'device', 'pilot', 'glitch', 'stardust',
+    'paradise', 'simplify', 'welcome', 'protocol', 'hexagon', 'confession',
+    'interstellar', 'enhanced', 'memory', 'quality', 'interval', 'tonality',
+    'oblivion', 'primal', 'shuttle', 'rude', 'broke', 'a', 'program', 'chronic', 'modus'
+  ]);
+
+  const ALLOWED_TRAILING_TOKENS = new Set([
+    'uk', 'nl', 'us', 'de', 'records', 'recordings', 'recording', 'music', 'audio',
+    'recs', 'rec', 'sound', 'sounds', 'ltd', 'limited', 'llc', 'inc', 'gmbh',
+    'silk', 'instinct', 'uncaged', 'bristol', 'albums', 'captivating',
+    'round', 'table', 'umc', 'digital', 'group', 'entertainment'
+  ]);
+
+  function matchesExcludePattern(pattern, rawText) {
+    if (!pattern || !rawText) return false;
+    if (pattern instanceof RegExp) return pattern.test(rawText);
+    return rawText.toLowerCase().includes(String(pattern).toLowerCase());
+  }
+
+  function hasAllowedTrailingTokens(remainder) {
+    const tokens = String(remainder || '').trim().split(/\s+/).filter(Boolean);
+    return tokens.length > 0 && tokens.every(tok => ALLOWED_TRAILING_TOKENS.has(tok));
+  }
+
   function matchesLabelEntry(catalogEntry, spotifyLabel, queryKind = 'label') {
     if (queryKind === 'artist') return true;
     const rawSp = String(spotifyLabel || '').trim();
     const sp = stripLabelNoise(normalizeLabelName(rawSp));
     if (!sp) return true;
 
-    const spSegments = Array.from(new Set([
+    const rawSegments = Array.from(new Set([
       rawSp,
       ...rawSp.split(/[\/|,;()]+/)
-    ].map(s => stripLabelNoise(normalizeLabelName(s))).filter(Boolean)));
+    ].map(s => String(s || '').trim()).filter(Boolean)));
 
-    const candidates = [catalogEntry?.name, ...(catalogEntry?.aliases || []), ...(catalogEntry?.extraLabelQueries || [])]
+    const excludePatterns = Array.isArray(catalogEntry?.excludePatterns) ? catalogEntry.excludePatterns : [];
+    for (const pat of excludePatterns) {
+      if (matchesExcludePattern(pat, rawSp)) return false;
+    }
+
+    const rawCandidates = [catalogEntry?.name, ...(catalogEntry?.aliases || []), ...(catalogEntry?.extraLabelQueries || [])]
+      .map(s => String(s || '').trim())
+      .filter(Boolean);
+    const catalogHasHyphen = rawCandidates.some(s => /[-–—]/.test(s));
+    const hyphenGenericSuffixRe = /\b[a-z0-9]+\s*[-–—]\s*(?:records|recordings|music|audio|recs)\b/i;
+
+    const spSegments = [];
+    for (const rawSeg of rawSegments) {
+      let excluded = false;
+      for (const pat of excludePatterns) {
+        if (matchesExcludePattern(pat, rawSeg)) {
+          excluded = true;
+          break;
+        }
+      }
+      if (excluded) continue;
+      if (!catalogHasHyphen && hyphenGenericSuffixRe.test(rawSeg)) continue;
+      const normSeg = stripLabelNoise(normalizeLabelName(rawSeg));
+      if (normSeg) spSegments.push(normSeg);
+    }
+    if (!spSegments.length) return false;
+
+    const candidates = rawCandidates
       .map(s => stripLabelNoise(normalizeLabelName(s)))
       .filter(Boolean);
 
     for (const cand of candidates) {
       const candCore = stripLabelSuffixes(cand);
+      const requireExactOrSuffix = Boolean(catalogEntry?.strictSuffix) || GENERIC_SINGLE_WORD_CORES.has(candCore);
       for (const seg of spSegments) {
         if (seg === cand) return true;
         const segCore = stripLabelSuffixes(seg);
-        if (candCore.length >= 2 && segCore === candCore) return true;
-        if (candCore.length >= 4 && (seg.startsWith(cand + ' ') || (segCore && segCore.startsWith(candCore + ' ')))) {
-          return true;
+        if (!requireExactOrSuffix && candCore.length >= 2 && segCore === candCore) return true;
+        if (cand.length >= 4 && seg.startsWith(cand + ' ')) {
+          const remainder = seg.slice(cand.length + 1);
+          if (hasAllowedTrailingTokens(remainder)) return true;
+        }
+        if (!requireExactOrSuffix && candCore.length >= 4 && segCore && segCore.startsWith(candCore + ' ')) {
+          const coreRemainder = segCore.slice(candCore.length + 1);
+          if (hasAllowedTrailingTokens(coreRemainder)) return true;
         }
       }
     }

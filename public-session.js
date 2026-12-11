@@ -63,7 +63,9 @@
       && method === 'GET';
     const ownApi = cfg.personalMode === true && matches(url, cfg.apiBase);
     const ownScan = cfg.personalMode === true && matches(url, cfg.scanBackendBase);
-    if (!snapshot && !ownApi && !ownScan) {
+    const spotifyDirect = (url.origin === 'https://accounts.spotify.com' || url.origin === 'https://api.spotify.com')
+      && (method === 'GET' || (url.origin === 'https://accounts.spotify.com' && method === 'POST'));
+    if (!snapshot && !ownApi && !ownScan && !spotifyDirect) {
       throw new Error('公共页不会连接预置或未知后端。请在“设置”中配置自己的 HTTPS 服务。');
     }
     const headers = new Headers(init.headers || req?.headers);
@@ -75,6 +77,8 @@
     if (snapshot) {
       headers.delete('x-ncm-cookie');
       headers.delete('Authorization');
+    } else if (spotifyDirect) {
+      headers.delete('x-ncm-cookie');
     }
     const options = {
       ...init, method, headers, credentials: 'omit', redirect: 'error',

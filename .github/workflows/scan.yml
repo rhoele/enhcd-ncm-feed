@@ -13,9 +13,8 @@ name: 云端扫描新作（每日 00:00 主扫描）
 
 on:
   schedule:
-    # 每日北京时间 00:00 触发一次
-    - cron: '0 0 * * *'
-      timezone: 'Asia/Shanghai'
+    # 每日北京时间 00:00（UTC 16:00）触发一次
+    - cron: '0 16 * * *'
   workflow_dispatch:
     inputs:
       max_artists:

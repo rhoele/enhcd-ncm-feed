@@ -3,8 +3,7 @@ name: 云端 Spotify 厂牌雷达扫描
 # 每日北京时间 00:15 触发（与 00:00 网易云主扫描共用 cloud-scan 并发锁，互不冲突）
 on:
   schedule:
-    - cron: '15 0 * * *'
-      timezone: 'Asia/Shanghai'
+    - cron: '15 16 * * *'
   workflow_dispatch:
     inputs:
       mode:

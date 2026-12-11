@@ -1,0 +1,363 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-11",
+  "timezone": "Asia/Shanghai",
+  "updated_at": "2026-12-11T07:17:21.086Z",
+  "count": 6,
+  "items": [
+    {
+      "id": "ncm_410218698",
+      "name": "Underdogs - Vol 4",
+      "artists": [
+        {
+          "name": "Various Artists"
+        }
+      ],
+      "artistName": "Various Artists",
+      "release_date": "2026-12-11",
+      "publishTime": 1796918400000,
+      "album_type": "扫描合辑",
+      "total_tracks": 1,
+      "label": "Bad Medic Records",
+      "matchedLabel": "Bad Medic Records",
+      "category": "dubstep-bass",
+      "picUrl": "https://p4.music.126.net/axL0NeGNB6uGQ4YD4GSu4w==/109951174391632290.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Underdogs%20-%20Vol%204%20Various%20Artists"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/axL0NeGNB6uGQ4YD4GSu4w==/109951174391632290.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 410218698,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=410218698",
+        "ncmArtistId": 54290907,
+        "ncmArtistName": "Various Artists",
+        "ncmName": "Underdogs - Vol 4",
+        "ncmPicUrl": "https://p4.music.126.net/axL0NeGNB6uGQ4YD4GSu4w==/109951174391632290.jpg",
+        "ncmCompany": "Bad Medic Records",
+        "publishTime": 1796918400000,
+        "tracks": [
+          {
+            "id": 3462127696,
+            "name": "Escape",
+            "artists": "Vince Grave / Mono Code",
+            "link": "https://music.163.com/#/song?id=3462127696"
+          }
+        ],
+        "trackCount": 1,
+        "searchFallbackLink": "https://music.163.com/#/album?id=410218698"
+      }
+    },
+    {
+      "id": "ncm_412216870",
+      "name": "Four Corners Best of 2026",
+      "artists": [
+        {
+          "name": "Various Artists"
+        }
+      ],
+      "artistName": "Various Artists",
+      "release_date": "2026-12-11",
+      "publishTime": 1796918400000,
+      "album_type": "扫描合辑",
+      "total_tracks": 3,
+      "label": "Four Corners",
+      "matchedLabel": "Four Corners Music",
+      "category": "dnb",
+      "picUrl": "https://p3.music.126.net/NHQJWdHWppbIrz4gQkveug==/109951174351518459.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Four%20Corners%20Best%20of%202026%20Various%20Artists"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/NHQJWdHWppbIrz4gQkveug==/109951174351518459.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 412216870,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=412216870",
+        "ncmArtistId": 13942347,
+        "ncmArtistName": "Various Artists",
+        "ncmName": "Four Corners Best of 2026",
+        "ncmPicUrl": "https://p3.music.126.net/NHQJWdHWppbIrz4gQkveug==/109951174351518459.jpg",
+        "ncmCompany": "Four Corners",
+        "publishTime": 1796918400000,
+        "tracks": [
+          {
+            "id": 3466050232,
+            "name": "Coastin'",
+            "artists": "pyxis / Melinki / MC Astro / T.R.A.C",
+            "link": "https://music.163.com/#/song?id=3466050232"
+          },
+          {
+            "id": 3466050875,
+            "name": "Swarm",
+            "artists": "Hexa",
+            "link": "https://music.163.com/#/song?id=3466050875"
+          },
+          {
+            "id": 3466050870,
+            "name": "Catch Your Breath",
+            "artists": "Hexa",
+            "link": "https://music.163.com/#/song?id=3466050870"
+          }
+        ],
+        "trackCount": 3,
+        "searchFallbackLink": "https://music.163.com/#/album?id=412216870"
+      }
+    },
+    {
+      "id": "ncm_412472044",
+      "name": "Black Hole Trance Music 12-26",
+      "artists": [
+        {
+          "name": "Various Artists"
+        }
+      ],
+      "artistName": "Various Artists",
+      "release_date": "2026-12-11",
+      "publishTime": 1796918400000,
+      "album_type": "扫描合辑",
+      "total_tracks": 1,
+      "label": "Black Hole Recordings",
+      "matchedLabel": "Black hole Recordings",
+      "category": "house-trance",
+      "picUrl": "https://p3.music.126.net/SGVNOtl_v5PBtBCpfW5TuQ==/109951174360358231.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Black%20Hole%20Trance%20Music%2012-26%20Various%20Artists"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/SGVNOtl_v5PBtBCpfW5TuQ==/109951174360358231.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 412472044,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=412472044",
+        "ncmArtistId": 148763,
+        "ncmArtistName": "Various Artists",
+        "ncmName": "Black Hole Trance Music 12-26",
+        "ncmPicUrl": "https://p3.music.126.net/SGVNOtl_v5PBtBCpfW5TuQ==/109951174360358231.jpg",
+        "ncmCompany": "Black Hole Recordings",
+        "publishTime": 1796918400000,
+        "tracks": [
+          {
+            "id": 3466564426,
+            "name": "Stay In Your Lane (Extended Mix)",
+            "artists": "Key4050 / John O'Callaghan / Bryan Kearney",
+            "link": "https://music.163.com/#/song?id=3466564426"
+          }
+        ],
+        "trackCount": 1,
+        "searchFallbackLink": "https://music.163.com/#/album?id=412472044"
+      }
+    },
+    {
+      "id": "ncm_412990918",
+      "name": "Shipped By: Aweminus",
+      "artists": [
+        {
+          "name": "Various Artists"
+        }
+      ],
+      "artistName": "Various Artists",
+      "release_date": "2026-12-11",
+      "publishTime": 1796918400000,
+      "album_type": "扫描合辑",
+      "total_tracks": 2,
+      "label": "Port Zero",
+      "matchedLabel": "Port Zero",
+      "category": "asian-bass",
+      "picUrl": "https://p4.music.126.net/ThjF2WCSwrkIYk--vMl2qw==/109951174396321350.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Shipped%20By%3A%20Aweminus%20Various%20Artists"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/ThjF2WCSwrkIYk--vMl2qw==/109951174396321350.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 412990918,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=412990918",
+        "ncmArtistId": 12462291,
+        "ncmArtistName": "Various Artists",
+        "ncmName": "Shipped By: Aweminus",
+        "ncmPicUrl": "https://p4.music.126.net/ThjF2WCSwrkIYk--vMl2qw==/109951174396321350.jpg",
+        "ncmCompany": "Port Zero",
+        "publishTime": 1796918400000,
+        "tracks": [
+          {
+            "id": 3467703624,
+            "name": "ESSENCE",
+            "artists": "Leotrix",
+            "link": "https://music.163.com/#/song?id=3467703624"
+          },
+          {
+            "id": 3467704405,
+            "name": "SPECTER",
+            "artists": "Hukae / BAW",
+            "link": "https://music.163.com/#/song?id=3467704405"
+          }
+        ],
+        "trackCount": 2,
+        "searchFallbackLink": "https://music.163.com/#/album?id=412990918"
+      }
+    },
+    {
+      "id": "ncm_413665850",
+      "name": "All I Want For Christmas Is Bass Vol. 10",
+      "artists": [
+        {
+          "name": "Various Artists"
+        }
+      ],
+      "artistName": "Various Artists",
+      "release_date": "2026-12-11",
+      "publishTime": 1796918400000,
+      "album_type": "扫描合辑",
+      "total_tracks": 1,
+      "label": "Kannibalen Records",
+      "matchedLabel": "Kannibalen Records",
+      "category": "dubstep-bass",
+      "picUrl": "https://p4.music.126.net/KvdVhVcaWtceuqT5C68org==/109951174428003024.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/All%20I%20Want%20For%20Christmas%20Is%20Bass%20Vol.%2010%20Various%20Artists"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/KvdVhVcaWtceuqT5C68org==/109951174428003024.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 413665850,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=413665850",
+        "ncmArtistId": 1192118,
+        "ncmArtistName": "Various Artists",
+        "ncmName": "All I Want For Christmas Is Bass Vol. 10",
+        "ncmPicUrl": "https://p4.music.126.net/KvdVhVcaWtceuqT5C68org==/109951174428003024.jpg",
+        "ncmCompany": "Kannibalen Records",
+        "publishTime": 1796918400000,
+        "tracks": [
+          {
+            "id": 3469115426,
+            "name": "Don't Let Me Die",
+            "artists": "CRaymak / TERWILKO / Micah Martin",
+            "link": "https://music.163.com/#/song?id=3469115426"
+          }
+        ],
+        "trackCount": 1,
+        "searchFallbackLink": "https://music.163.com/#/album?id=413665850"
+      }
+    },
+    {
+      "id": "ncm_414776707",
+      "name": "Tritonia 548",
+      "artists": [
+        {
+          "name": "Tritonal Tritonia Radio"
+        }
+      ],
+      "artistName": "Tritonal Tritonia Radio",
+      "release_date": "2026-12-11",
+      "publishTime": 1796918400000,
+      "album_type": "扫描合辑",
+      "total_tracks": 6,
+      "label": "Enhanced Music",
+      "matchedLabel": "Enhanced",
+      "category": "house-trance",
+      "picUrl": "https://p3.music.126.net/xAO-BYXyszC55AOT8pjNVw==/109951174433181906.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Tritonia%20548%20Tritonal%20Tritonia%20Radio"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/xAO-BYXyszC55AOT8pjNVw==/109951174433181906.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 414776707,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=414776707",
+        "ncmArtistId": 104133,
+        "ncmArtistName": "Tritonal Tritonia Radio",
+        "ncmName": "Tritonia 548",
+        "ncmPicUrl": "https://p3.music.126.net/xAO-BYXyszC55AOT8pjNVw==/109951174433181906.jpg",
+        "ncmCompany": "Enhanced Music",
+        "publishTime": 1796918400000,
+        "tracks": [
+          {
+            "id": 3471547921,
+            "name": "Tritonia (Tritonia 548) (Coming Up, Pt. 3)",
+            "artists": "Tritonal",
+            "link": "https://music.163.com/#/song?id=3471547921"
+          },
+          {
+            "id": 3471547915,
+            "name": "Heavenbound (Tritonia 548) (Boehm Remix)",
+            "artists": "Tritonal / RYVM",
+            "link": "https://music.163.com/#/song?id=3471547915"
+          },
+          {
+            "id": 3471546907,
+            "name": "Tritonia (Tritonia 548) (Round Up)",
+            "artists": "Tritonal",
+            "link": "https://music.163.com/#/song?id=3471546907"
+          },
+          {
+            "id": 3471546904,
+            "name": "Walk Away (Tritonia 548) [Tritonal Throwback] (Repiet Remix)",
+            "artists": "Tritonal / HARLEE",
+            "link": "https://music.163.com/#/song?id=3471546904"
+          },
+          {
+            "id": 3471546900,
+            "name": "Tritonia (Tritonia 548) (Coming Up, Pt. 2)",
+            "artists": "Tritonal",
+            "link": "https://music.163.com/#/song?id=3471546900"
+          },
+          {
+            "id": 3471546897,
+            "name": "Tritonia (Intro)",
+            "artists": "Tritonal",
+            "link": "https://music.163.com/#/song?id=3471546897"
+          }
+        ],
+        "trackCount": 6,
+        "searchFallbackLink": "https://music.163.com/#/album?id=414776707"
+      }
+    }
+  ]
+}
