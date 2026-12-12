@@ -2,8 +2,8 @@
   "schema_version": 1,
   "date": "2026-12-11",
   "timezone": "Asia/Shanghai",
-  "updated_at": "2026-12-11T11:57:02.832Z",
-  "count": 166,
+  "updated_at": "2026-12-12T08:14:07.875Z",
+  "count": 168,
   "items": [
     {
       "id": "0F2POXZGFAinCf9JGMq8US",
@@ -10211,6 +10211,106 @@
         "tracks": [],
         "trackCount": 0,
         "searchFallbackLink": "https://music.163.com/#/album?id=413889925"
+      }
+    },
+    {
+      "id": "ncm_411845847",
+      "name": "Annual 2027 Sampler 2 (Viper Presents)",
+      "artists": [
+        {
+          "name": "coil circuit"
+        },
+        {
+          "name": "Bootch"
+        },
+        {
+          "name": "Cinet"
+        },
+        {
+          "name": "Lexed"
+        },
+        {
+          "name": "Jrace & Albert White"
+        }
+      ],
+      "artistName": "coil circuit / Bootch / Cinet / Lexed / Jrace & Albert White",
+      "release_date": "2026-12-11",
+      "publishTime": 1796918400000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Viper Recordings",
+      "matchedLabel": "Viper Recordings",
+      "category": "dnb",
+      "picUrl": "https://p4.music.126.net/c6AAiaelW5OfVxgV9EChaA==/109951174397994582.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Annual%202027%20Sampler%202%20(Viper%20Presents)%20coil%20circuit"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/c6AAiaelW5OfVxgV9EChaA==/109951174397994582.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 411845847,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=411845847",
+        "ncmArtistId": 36794683,
+        "ncmArtistName": "coil circuit / Bootch / Cinet / Lexed / Jrace & Albert White",
+        "ncmName": "Annual 2027 Sampler 2 (Viper Presents)",
+        "ncmPicUrl": "https://p4.music.126.net/c6AAiaelW5OfVxgV9EChaA==/109951174397994582.jpg",
+        "ncmCompany": "Viper Recordings",
+        "publishTime": 1796918400000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=411845847"
+      }
+    },
+    {
+      "id": "ncm_415230008",
+      "name": "Ты слышишь мам",
+      "artists": [
+        {
+          "name": "Sadness"
+        }
+      ],
+      "artistName": "Sadness",
+      "release_date": "2026-12-11",
+      "publishTime": 1796918400000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "ОСнова",
+      "matchedLabel": "Arctic Empire",
+      "category": "melodic-bass",
+      "picUrl": "https://p3.music.126.net/DcQkdjPn08jsbFa680xPLQ==/109951174446503679.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/%D0%A2%D1%8B%20%D1%81%D0%BB%D1%8B%D1%88%D0%B8%D1%88%D1%8C%20%D0%BC%D0%B0%D0%BC%20Sadness"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/DcQkdjPn08jsbFa680xPLQ==/109951174446503679.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 415230008,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=415230008",
+        "ncmArtistId": 146754,
+        "ncmArtistName": "Sadness",
+        "ncmName": "Ты слышишь мам",
+        "ncmPicUrl": "https://p3.music.126.net/DcQkdjPn08jsbFa680xPLQ==/109951174446503679.jpg",
+        "ncmCompany": "ОСнова",
+        "publishTime": 1796918400000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=415230008"
       }
     }
   ]
