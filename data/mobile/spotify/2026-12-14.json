@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-14",
+  "timezone": "Asia/Shanghai",
+  "updated_at": "2026-12-14T06:27:16.921Z",
+  "count": 3,
+  "items": [
+    {
+      "id": "ncm_407993971",
+      "name": "Vals Galactica II: Nocturne",
+      "artists": [
+        {
+          "name": "modus"
+        }
+      ],
+      "artistName": "modus",
+      "release_date": "2026-12-14",
+      "publishTime": 1797177600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "modus",
+      "matchedLabel": "MODUS",
+      "category": "dnb",
+      "picUrl": "https://p4.music.126.net/okZPjGno0Jjgp1fYYSYBNQ==/109951174229097103.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Vals%20Galactica%20II%3A%20Nocturne%20modus"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/okZPjGno0Jjgp1fYYSYBNQ==/109951174229097103.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 407993971,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=407993971",
+        "ncmArtistId": 30350179,
+        "ncmArtistName": "modus",
+        "ncmName": "Vals Galactica II: Nocturne",
+        "ncmPicUrl": "https://p4.music.126.net/okZPjGno0Jjgp1fYYSYBNQ==/109951174229097103.jpg",
+        "ncmCompany": "modus",
+        "publishTime": 1797177600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=407993971"
+      }
+    },
+    {
+      "id": "ncm_411120974",
+      "name": "Motions",
+      "artists": [
+        {
+          "name": "Terror Basslines"
+        },
+        {
+          "name": "Donkey Tae"
+        }
+      ],
+      "artistName": "Terror Basslines / Donkey Tae",
+      "release_date": "2026-12-14",
+      "publishTime": 1797177600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "The MasterBeat Project",
+      "matchedLabel": "The MasterBeat Project",
+      "category": "house-trance",
+      "picUrl": "https://p4.music.126.net/-DPu8QNHREMPngOsOkDKmA==/109951174320638310.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Motions%20Terror%20Basslines"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/-DPu8QNHREMPngOsOkDKmA==/109951174320638310.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 411120974,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=411120974",
+        "ncmArtistId": 53939865,
+        "ncmArtistName": "Terror Basslines / Donkey Tae",
+        "ncmName": "Motions",
+        "ncmPicUrl": "https://p4.music.126.net/-DPu8QNHREMPngOsOkDKmA==/109951174320638310.jpg",
+        "ncmCompany": "The MasterBeat Project",
+        "publishTime": 1797177600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=411120974"
+      }
+    },
+    {
+      "id": "ncm_412255134",
+      "name": "Take It Away",
+      "artists": [
+        {
+          "name": "Ruins"
+        },
+        {
+          "name": "Outertone"
+        }
+      ],
+      "artistName": "Ruins / Outertone",
+      "release_date": "2026-12-14",
+      "publishTime": 1797177600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Outertone",
+      "matchedLabel": "Outertone",
+      "category": "melodic-bass",
+      "picUrl": "https://p3.music.126.net/fGO6vk8z55wr8-FrIEkVXQ==/109951174352460198.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Take%20It%20Away%20Ruins"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/fGO6vk8z55wr8-FrIEkVXQ==/109951174352460198.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 412255134,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=412255134",
+        "ncmArtistId": 13224989,
+        "ncmArtistName": "Ruins / Outertone",
+        "ncmName": "Take It Away",
+        "ncmPicUrl": "https://p3.music.126.net/fGO6vk8z55wr8-FrIEkVXQ==/109951174352460198.jpg",
+        "ncmCompany": "Outertone",
+        "publishTime": 1797177600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=412255134"
+      }
+    }
+  ]
+}
