@@ -2,8 +2,8 @@
   "schema_version": 1,
   "date": "2026-12-16",
   "timezone": "Asia/Shanghai",
-  "updated_at": "2026-12-16T07:45:10.499Z",
-  "count": 3,
+  "updated_at": "2026-12-16T23:08:06.000Z",
+  "count": 4,
   "items": [
     {
       "id": "ncm_414345755",
@@ -72,6 +72,69 @@
         ],
         "trackCount": 3,
         "searchFallbackLink": "https://music.163.com/#/album?id=414345755"
+      }
+    },
+    {
+      "id": "ncm_415187489",
+      "name": "eye watched you fall",
+      "artists": [
+        {
+          "name": "Various Artists"
+        }
+      ],
+      "artistName": "Various Artists",
+      "release_date": "2026-12-16",
+      "publishTime": 1797350400000,
+      "album_type": "扫描合辑",
+      "total_tracks": 3,
+      "label": "Interval Audio",
+      "matchedLabel": "Interval Audio",
+      "category": "dubstep-bass",
+      "picUrl": "https://p4.music.126.net/iVfVc_qIkY-nX6K2YXsm7w==/109951174445641184.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/eye%20watched%20you%20fall%20Various%20Artists"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/iVfVc_qIkY-nX6K2YXsm7w==/109951174445641184.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 415187489,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=415187489",
+        "ncmArtistId": 54760713,
+        "ncmArtistName": "Various Artists",
+        "ncmName": "eye watched you fall",
+        "ncmPicUrl": "https://p4.music.126.net/iVfVc_qIkY-nX6K2YXsm7w==/109951174445641184.jpg",
+        "ncmCompany": "Interval Audio",
+        "publishTime": 1797350400000,
+        "tracks": [
+          {
+            "id": 3472398999,
+            "name": "hold me tight",
+            "artists": "zāran / scioss.",
+            "link": "https://music.163.com/#/song?id=3472398999"
+          },
+          {
+            "id": 3472396544,
+            "name": "somewhere in between",
+            "artists": "scioss. / VLNRKS",
+            "link": "https://music.163.com/#/song?id=3472396544"
+          },
+          {
+            "id": 3472396547,
+            "name": "!OK",
+            "artists": "c8o",
+            "link": "https://music.163.com/#/song?id=3472396547"
+          }
+        ],
+        "trackCount": 3,
+        "searchFallbackLink": "https://music.163.com/#/album?id=415187489"
       }
     },
     {

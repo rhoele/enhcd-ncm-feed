@@ -1,0 +1,293 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-17",
+  "timezone": "Asia/Shanghai",
+  "updated_at": "2026-12-16T23:08:05.999Z",
+  "count": 5,
+  "items": [
+    {
+      "id": "ncm_415502942",
+      "name": "TNH TEN",
+      "artists": [
+        {
+          "name": "Various Artists"
+        }
+      ],
+      "artistName": "Various Artists",
+      "release_date": "2026-12-17",
+      "publishTime": 1797436800000,
+      "album_type": "扫描合辑",
+      "total_tracks": 10,
+      "label": "This Never Happened",
+      "matchedLabel": "This Never Happened",
+      "category": "house-trance",
+      "picUrl": "https://p3.music.126.net/Uyl__xaNfDPQ03NX5aP3Ug==/109951174459458531.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/TNH%20TEN%20Various%20Artists"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/Uyl__xaNfDPQ03NX5aP3Ug==/109951174459458531.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 415502942,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=415502942",
+        "ncmArtistId": 101070,
+        "ncmArtistName": "Various Artists",
+        "ncmName": "TNH TEN",
+        "ncmPicUrl": "https://p3.music.126.net/Uyl__xaNfDPQ03NX5aP3Ug==/109951174459458531.jpg",
+        "ncmCompany": "This Never Happened",
+        "publishTime": 1797436800000,
+        "tracks": [
+          {
+            "id": 3473168268,
+            "name": "Kelam",
+            "artists": "Sultan + Shepard",
+            "link": "https://music.163.com/#/song?id=3473168268"
+          },
+          {
+            "id": 3473168265,
+            "name": "Ayla",
+            "artists": "Sultan + Shepard",
+            "link": "https://music.163.com/#/song?id=3473168265"
+          },
+          {
+            "id": 3473168255,
+            "name": "I Will Leave A Light On (Sultan + Shepard Lights Out Remix)",
+            "artists": "Le Youth / Lane 8 / Jyll / Sultan + Shepard",
+            "link": "https://music.163.com/#/song?id=3473168255"
+          },
+          {
+            "id": 3473166726,
+            "name": "1973",
+            "artists": "Colyn / Sultan + Shepard",
+            "link": "https://music.163.com/#/song?id=3473166726"
+          },
+          {
+            "id": 3473166715,
+            "name": "Raye",
+            "artists": "Sultan + Shepard / Shallou",
+            "link": "https://music.163.com/#/song?id=3473166715"
+          },
+          {
+            "id": 3473168259,
+            "name": "Grapevine",
+            "artists": "Lane 8 / Elderbrook",
+            "link": "https://music.163.com/#/song?id=3473168259"
+          },
+          {
+            "id": 3473168247,
+            "name": "Bluebird",
+            "artists": "Lane 8 / Anderholm",
+            "link": "https://music.163.com/#/song?id=3473168247"
+          },
+          {
+            "id": 3473166740,
+            "name": "Oh, Miles",
+            "artists": "Lane 8 / Julia Church",
+            "link": "https://music.163.com/#/song?id=3473166740"
+          },
+          {
+            "id": 3473166734,
+            "name": "With Me",
+            "artists": "Lane 8",
+            "link": "https://music.163.com/#/song?id=3473166734"
+          },
+          {
+            "id": 3473166725,
+            "name": "Woman",
+            "artists": "Lane 8",
+            "link": "https://music.163.com/#/song?id=3473166725"
+          }
+        ],
+        "trackCount": 10,
+        "searchFallbackLink": "https://music.163.com/#/album?id=415502942"
+      }
+    },
+    {
+      "id": "ncm_404979086",
+      "name": "Foundation / Misgiving",
+      "artists": [
+        {
+          "name": "Settle Down"
+        }
+      ],
+      "artistName": "Settle Down",
+      "release_date": "2026-12-17",
+      "publishTime": 1797436800000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Flexout Audio",
+      "matchedLabel": "Flexout Audio",
+      "category": "dnb",
+      "picUrl": "https://p3.music.126.net/3Wo85TaKdOH1unU5ysvSMA==/109951174140000837.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Foundation%20%2F%20Misgiving%20Settle%20Down"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/3Wo85TaKdOH1unU5ysvSMA==/109951174140000837.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 404979086,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=404979086",
+        "ncmArtistId": 15004844,
+        "ncmArtistName": "Settle Down",
+        "ncmName": "Foundation / Misgiving",
+        "ncmPicUrl": "https://p3.music.126.net/3Wo85TaKdOH1unU5ysvSMA==/109951174140000837.jpg",
+        "ncmCompany": "Flexout Audio",
+        "publishTime": 1797436800000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=404979086"
+      }
+    },
+    {
+      "id": "ncm_410886702",
+      "name": "The Fall",
+      "artists": [
+        {
+          "name": "ROY KNOX"
+        },
+        {
+          "name": "Ellen Louise"
+        }
+      ],
+      "artistName": "ROY KNOX / Ellen Louise",
+      "release_date": "2026-12-17",
+      "publishTime": 1797436800000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "NCS",
+      "matchedLabel": "NCS",
+      "category": "house-trance",
+      "picUrl": "https://p4.music.126.net/-oIDuwy2-RNIeAj9hFTWGw==/109951174420288255.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/The%20Fall%20ROY%20KNOX"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/-oIDuwy2-RNIeAj9hFTWGw==/109951174420288255.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 410886702,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=410886702",
+        "ncmArtistId": 34883681,
+        "ncmArtistName": "ROY KNOX / Ellen Louise",
+        "ncmName": "The Fall",
+        "ncmPicUrl": "https://p4.music.126.net/-oIDuwy2-RNIeAj9hFTWGw==/109951174420288255.jpg",
+        "ncmCompany": "NCS",
+        "publishTime": 1797436800000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=410886702"
+      }
+    },
+    {
+      "id": "ncm_413650084",
+      "name": "Mondegreen",
+      "artists": [
+        {
+          "name": "Simulcats"
+        }
+      ],
+      "artistName": "Simulcats",
+      "release_date": "2026-12-17",
+      "publishTime": 1797436800000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Monstercat",
+      "matchedLabel": "Monstercat",
+      "category": "house-trance",
+      "picUrl": "https://p4.music.126.net/5DnOfrnaoXiOGYK6cUPnTg==/109951174396930591.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Mondegreen%20Simulcats"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/5DnOfrnaoXiOGYK6cUPnTg==/109951174396930591.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 413650084,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=413650084",
+        "ncmArtistId": 55505909,
+        "ncmArtistName": "Simulcats",
+        "ncmName": "Mondegreen",
+        "ncmPicUrl": "https://p4.music.126.net/5DnOfrnaoXiOGYK6cUPnTg==/109951174396930591.jpg",
+        "ncmCompany": "Monstercat",
+        "publishTime": 1797436800000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=413650084"
+      }
+    },
+    {
+      "id": "ncm_415150707",
+      "name": "Legendary Dominion",
+      "artists": [
+        {
+          "name": "Laur"
+        }
+      ],
+      "artistName": "Laur",
+      "release_date": "2026-12-17",
+      "publishTime": 1797436800000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "HARDCORE TANO*C",
+      "matchedLabel": "HARDCORE TANO*C",
+      "category": "asian-bass",
+      "picUrl": "https://p4.music.126.net/DvlLN6gAAxeVRJx1IzPzRQ==/109951174444019322.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Legendary%20Dominion%20Laur"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/DvlLN6gAAxeVRJx1IzPzRQ==/109951174444019322.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 415150707,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=415150707",
+        "ncmArtistId": 14100246,
+        "ncmArtistName": "Laur",
+        "ncmName": "Legendary Dominion",
+        "ncmPicUrl": "https://p4.music.126.net/DvlLN6gAAxeVRJx1IzPzRQ==/109951174444019322.jpg",
+        "ncmCompany": "HARDCORE TANO*C",
+        "publishTime": 1797436800000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=415150707"
+      }
+    }
+  ]
+}
