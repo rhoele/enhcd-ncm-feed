@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-16",
+  "timezone": "Asia/Shanghai",
+  "updated_at": "2026-12-16T07:45:10.499Z",
+  "count": 3,
+  "items": [
+    {
+      "id": "ncm_414345755",
+      "name": "FSOE 993 - Future Sound Of Egypt Episode 993",
+      "artists": [
+        {
+          "name": "Aly & Fila"
+        },
+        {
+          "name": "Aly & Fila FSOE Radio"
+        },
+        {
+          "name": "Future Sound of Egypt"
+        }
+      ],
+      "artistName": "Aly & Fila / Aly & Fila FSOE Radio / Future Sound of Egypt",
+      "release_date": "2026-12-16",
+      "publishTime": 1797350400000,
+      "album_type": "扫描合辑",
+      "total_tracks": 3,
+      "label": "FSOE",
+      "matchedLabel": "FSOE",
+      "category": "house-trance",
+      "picUrl": "https://p3.music.126.net/P24CarVglu6G-tm-rl-x3g==/109951174422130746.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/FSOE%20993%20-%20Future%20Sound%20Of%20Egypt%20Episode%20993%20Aly%20%26%20Fila"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/P24CarVglu6G-tm-rl-x3g==/109951174422130746.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 414345755,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=414345755",
+        "ncmArtistId": 191566,
+        "ncmArtistName": "Aly & Fila / Aly & Fila FSOE Radio / Future Sound of Egypt",
+        "ncmName": "FSOE 993 - Future Sound Of Egypt Episode 993",
+        "ncmPicUrl": "https://p3.music.126.net/P24CarVglu6G-tm-rl-x3g==/109951174422130746.jpg",
+        "ncmCompany": "FSOE",
+        "publishTime": 1797350400000,
+        "tracks": [
+          {
+            "id": 3470638445,
+            "name": "Lamaya (FSOE993)",
+            "artists": "Craig Connelly / Sam Laxton",
+            "link": "https://music.163.com/#/song?id=3470638445"
+          },
+          {
+            "id": 3470638456,
+            "name": "Lumora (FSOE993)",
+            "artists": "Sequence Six / Ishiro",
+            "link": "https://music.163.com/#/song?id=3470638456"
+          },
+          {
+            "id": 3470637723,
+            "name": "Through The Azure (FSOE993)",
+            "artists": "Ishiro",
+            "link": "https://music.163.com/#/song?id=3470637723"
+          }
+        ],
+        "trackCount": 3,
+        "searchFallbackLink": "https://music.163.com/#/album?id=414345755"
+      }
+    },
+    {
+      "id": "ncm_411122857",
+      "name": "Hear My Soul",
+      "artists": [
+        {
+          "name": "IluSionerZ"
+        }
+      ],
+      "artistName": "IluSionerZ",
+      "release_date": "2026-12-16",
+      "publishTime": 1797350400000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "The MasterBeat Project",
+      "matchedLabel": "The MasterBeat Project",
+      "category": "house-trance",
+      "picUrl": "https://p4.music.126.net/VtKbLQEDJmlMoaDnM_U3Ug==/109951174320732125.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Hear%20My%20Soul%20IluSionerZ"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/VtKbLQEDJmlMoaDnM_U3Ug==/109951174320732125.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 411122857,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=411122857",
+        "ncmArtistId": 48270422,
+        "ncmArtistName": "IluSionerZ",
+        "ncmName": "Hear My Soul",
+        "ncmPicUrl": "https://p4.music.126.net/VtKbLQEDJmlMoaDnM_U3Ug==/109951174320732125.jpg",
+        "ncmCompany": "The MasterBeat Project",
+        "publishTime": 1797350400000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=411122857"
+      }
+    },
+    {
+      "id": "ncm_412019668",
+      "name": "Christmas Tune",
+      "artists": [
+        {
+          "name": "Explorers of the Internet"
+        }
+      ],
+      "artistName": "Explorers of the Internet",
+      "release_date": "2026-12-16",
+      "publishTime": 1797350400000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Monstercat",
+      "matchedLabel": "Monstercat",
+      "category": "house-trance",
+      "picUrl": "https://p4.music.126.net/OVFKDXCLTyC5PdvEVXNemg==/109951174346575890.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Christmas%20Tune%20Explorers%20of%20the%20Internet"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/OVFKDXCLTyC5PdvEVXNemg==/109951174346575890.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 412019668,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=412019668",
+        "ncmArtistId": 34250436,
+        "ncmArtistName": "Explorers of the Internet",
+        "ncmName": "Christmas Tune",
+        "ncmPicUrl": "https://p4.music.126.net/OVFKDXCLTyC5PdvEVXNemg==/109951174346575890.jpg",
+        "ncmCompany": "Monstercat",
+        "publishTime": 1797350400000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=412019668"
+      }
+    }
+  ]
+}
