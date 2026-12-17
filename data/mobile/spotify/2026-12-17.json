@@ -2,8 +2,8 @@
   "schema_version": 1,
   "date": "2026-12-17",
   "timezone": "Asia/Shanghai",
-  "updated_at": "2026-12-16T23:08:05.999Z",
-  "count": 5,
+  "updated_at": "2026-12-17T20:35:28.674Z",
+  "count": 6,
   "items": [
     {
       "id": "ncm_415502942",
@@ -108,6 +108,75 @@
         ],
         "trackCount": 10,
         "searchFallbackLink": "https://music.163.com/#/album?id=415502942"
+      }
+    },
+    {
+      "id": "ncm_412464360",
+      "name": "Pint Of Gaff",
+      "artists": [
+        {
+          "name": "Serum"
+        }
+      ],
+      "artistName": "Serum",
+      "release_date": "2026-12-17",
+      "publishTime": 1797436800000,
+      "album_type": "扫描合辑",
+      "total_tracks": 4,
+      "label": "Souped Up Records",
+      "matchedLabel": "Souped Up Records",
+      "category": "dnb",
+      "picUrl": "https://p3.music.126.net/QFJix3fO-WUOyQ7pj2y7VQ==/109951174383030871.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Pint%20Of%20Gaff%20Serum"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/QFJix3fO-WUOyQ7pj2y7VQ==/109951174383030871.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 412464360,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=412464360",
+        "ncmArtistId": 130607,
+        "ncmArtistName": "Serum",
+        "ncmName": "Pint Of Gaff",
+        "ncmPicUrl": "https://p3.music.126.net/QFJix3fO-WUOyQ7pj2y7VQ==/109951174383030871.jpg",
+        "ncmCompany": "Souped Up Records",
+        "publishTime": 1797436800000,
+        "tracks": [
+          {
+            "id": 3466549020,
+            "name": "Stonkers Inc",
+            "artists": "Serum",
+            "link": "https://music.163.com/#/song?id=3466549020"
+          },
+          {
+            "id": 3466547364,
+            "name": "Light Work",
+            "artists": "Serum",
+            "link": "https://music.163.com/#/song?id=3466547364"
+          },
+          {
+            "id": 3466547363,
+            "name": "MDK",
+            "artists": "Serum",
+            "link": "https://music.163.com/#/song?id=3466547363"
+          },
+          {
+            "id": 3466547362,
+            "name": "Big Mouth",
+            "artists": "Serum",
+            "link": "https://music.163.com/#/song?id=3466547362"
+          }
+        ],
+        "trackCount": 4,
+        "searchFallbackLink": "https://music.163.com/#/album?id=412464360"
       }
     },
     {
