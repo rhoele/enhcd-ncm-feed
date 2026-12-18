@@ -1,15 +1,19 @@
 {
   "schema_version": 1,
   "timezone": "Asia/Shanghai",
-  "updated_at": "2026-12-17T20:35:28.679Z",
-  "latest_date": "2026-12-18",
+  "updated_at": "2026-12-18T20:35:48.726Z",
+  "latest_date": "2026-12-19",
   "label_count": 224,
-  "elapsed_ms": 973,
-  "matched_ncm_count": 230,
+  "elapsed_ms": 1634,
+  "matched_ncm_count": 242,
   "dates": [
     {
+      "date": "2026-12-19",
+      "count": 0
+    },
+    {
       "date": "2026-12-18",
-      "count": 42
+      "count": 55
     },
     {
       "date": "2026-12-17",
@@ -58,10 +62,6 @@
     {
       "date": "2026-12-06",
       "count": 0
-    },
-    {
-      "date": "2026-12-05",
-      "count": 1
     }
   ]
 }

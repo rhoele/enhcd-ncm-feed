@@ -2,9 +2,102 @@
   "schema_version": 1,
   "date": "2026-12-18",
   "timezone": "Asia/Shanghai",
-  "updated_at": "2026-12-17T20:35:28.673Z",
-  "count": 42,
+  "updated_at": "2026-12-18T20:35:48.718Z",
+  "count": 55,
   "items": [
+    {
+      "id": "ncm_415708818",
+      "name": "Anjunadeep The Yearbook 2026",
+      "artists": [
+        {
+          "name": "Various Artists"
+        }
+      ],
+      "artistName": "Various Artists",
+      "release_date": "2026-12-18",
+      "publishTime": 1797523200000,
+      "album_type": "扫描合辑",
+      "total_tracks": 8,
+      "label": "Anjunadeep",
+      "matchedLabel": "Anjunadeep",
+      "category": "house-trance",
+      "picUrl": "https://p3.music.126.net/HVD7AgauteXcD2R92L9YJw==/109951174465074518.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Anjunadeep%20The%20Yearbook%202026%20Various%20Artists"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/HVD7AgauteXcD2R92L9YJw==/109951174465074518.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 415708818,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=415708818",
+        "ncmArtistId": 36640647,
+        "ncmArtistName": "Various Artists",
+        "ncmName": "Anjunadeep The Yearbook 2026",
+        "ncmPicUrl": "https://p3.music.126.net/HVD7AgauteXcD2R92L9YJw==/109951174465074518.jpg",
+        "ncmCompany": "Anjunadeep",
+        "publishTime": 1797523200000,
+        "tracks": [
+          {
+            "id": 3473597108,
+            "name": "Ghost In Paris",
+            "artists": "Rezident / Romain Garcia",
+            "link": "https://music.163.com/#/song?id=3473597108"
+          },
+          {
+            "id": 3473597094,
+            "name": "Ghost In Paris (Mixed)",
+            "artists": "Rezident / Romain Garcia",
+            "link": "https://music.163.com/#/song?id=3473597094"
+          },
+          {
+            "id": 3473596755,
+            "name": "Citadel",
+            "artists": "Jody Wisternoff / Jamie McDermott",
+            "link": "https://music.163.com/#/song?id=3473596755"
+          },
+          {
+            "id": 3473596749,
+            "name": "Friendly Fire (Ezequiel Arias Remix)",
+            "artists": "kiskadee / Jody Wisternoff / James Grant / Ren Ocean",
+            "link": "https://music.163.com/#/song?id=3473596749"
+          },
+          {
+            "id": 3473596736,
+            "name": "Citadel (Mixed)",
+            "artists": "Jody Wisternoff / Jamie McDermott",
+            "link": "https://music.163.com/#/song?id=3473596736"
+          },
+          {
+            "id": 3473596728,
+            "name": "Friendly Fire (Ezequiel Arias Remix (Mixed))",
+            "artists": "kiskadee / Jody Wisternoff / James Grant / Ren Ocean",
+            "link": "https://music.163.com/#/song?id=3473596728"
+          },
+          {
+            "id": 3473597091,
+            "name": "Nemora (Mixed)",
+            "artists": "Nox Vahn / Marsh",
+            "link": "https://music.163.com/#/song?id=3473597091"
+          },
+          {
+            "id": 3473596741,
+            "name": "Nemora",
+            "artists": "Nox Vahn / Marsh",
+            "link": "https://music.163.com/#/song?id=3473596741"
+          }
+        ],
+        "trackCount": 8,
+        "searchFallbackLink": "https://music.163.com/#/album?id=415708818"
+      }
+    },
     {
       "id": "ncm_414740855",
       "name": "Black Hole Recordings - Best Of 2026",
@@ -90,6 +183,255 @@
         ],
         "trackCount": 7,
         "searchFallbackLink": "https://music.163.com/#/album?id=414740855"
+      }
+    },
+    {
+      "id": "ncm_413078951",
+      "name": "YosH: Best of 2026",
+      "artists": [
+        {
+          "name": "Various Artists"
+        }
+      ],
+      "artistName": "Various Artists",
+      "release_date": "2026-12-18",
+      "publishTime": 1797523200000,
+      "album_type": "扫描合辑",
+      "total_tracks": 7,
+      "label": "YosH",
+      "matchedLabel": "YosH",
+      "category": "uk-bass",
+      "picUrl": "https://p3.music.126.net/QH0vg_z8d7ujL3_2AP_8jg==/109951174381396824.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/YosH%3A%20Best%20of%202026%20Various%20Artists"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/QH0vg_z8d7ujL3_2AP_8jg==/109951174381396824.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 413078951,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=413078951",
+        "ncmArtistId": 131548,
+        "ncmArtistName": "Various Artists",
+        "ncmName": "YosH: Best of 2026",
+        "ncmPicUrl": "https://p3.music.126.net/QH0vg_z8d7ujL3_2AP_8jg==/109951174381396824.jpg",
+        "ncmCompany": "YosH",
+        "publishTime": 1797523200000,
+        "tracks": [
+          {
+            "id": 3467877184,
+            "name": "You Get Me (Sola Remix)",
+            "artists": "CLSM / Tengu",
+            "link": "https://music.163.com/#/song?id=3467877184"
+          },
+          {
+            "id": 3467877179,
+            "name": "Into Outer Space",
+            "artists": "CLSM / Hang The DJs",
+            "link": "https://music.163.com/#/song?id=3467877179"
+          },
+          {
+            "id": 3467876341,
+            "name": "Only You",
+            "artists": "Al Storm / CLSM",
+            "link": "https://music.163.com/#/song?id=3467876341"
+          },
+          {
+            "id": 3467876340,
+            "name": "Off The Ground",
+            "artists": "FooR / Kora Wang / CLSM",
+            "link": "https://music.163.com/#/song?id=3467876340"
+          },
+          {
+            "id": 3467876333,
+            "name": "Stab Parade",
+            "artists": "FooR / CLSM / Tengu",
+            "link": "https://music.163.com/#/song?id=3467876333"
+          },
+          {
+            "id": 3467876331,
+            "name": "Sometimes",
+            "artists": "CLSM / FooR / Kora Wang",
+            "link": "https://music.163.com/#/song?id=3467876331"
+          },
+          {
+            "id": 3467877169,
+            "name": "Late On A Sunday",
+            "artists": "Tengu / Amber Jay",
+            "link": "https://music.163.com/#/song?id=3467877169"
+          }
+        ],
+        "trackCount": 7,
+        "searchFallbackLink": "https://music.163.com/#/album?id=413078951"
+      }
+    },
+    {
+      "id": "ncm_414796272",
+      "name": "Bass Rebels Best Of 2026",
+      "artists": [
+        {
+          "name": "Various Artists"
+        }
+      ],
+      "artistName": "Various Artists",
+      "release_date": "2026-12-18",
+      "publishTime": 1797523200000,
+      "album_type": "扫描合辑",
+      "total_tracks": 7,
+      "label": "Bass Rebels Recordings",
+      "matchedLabel": "Bass Rebels Records",
+      "category": "melodic-bass",
+      "picUrl": "https://p4.music.126.net/WRW2vooGZBb7CUeWb58BfQ==/109951174433582898.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Bass%20Rebels%20Best%20Of%202026%20Various%20Artists"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/WRW2vooGZBb7CUeWb58BfQ==/109951174433582898.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 414796272,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=414796272",
+        "ncmArtistId": 12930830,
+        "ncmArtistName": "Various Artists",
+        "ncmName": "Bass Rebels Best Of 2026",
+        "ncmPicUrl": "https://p4.music.126.net/WRW2vooGZBb7CUeWb58BfQ==/109951174433582898.jpg",
+        "ncmCompany": "Bass Rebels Recordings",
+        "publishTime": 1797523200000,
+        "tracks": [
+          {
+            "id": 3471585825,
+            "name": "Animal",
+            "artists": "DigitalTek / Matthew Little",
+            "link": "https://music.163.com/#/song?id=3471585825"
+          },
+          {
+            "id": 3471585818,
+            "name": "Lose It All Again",
+            "artists": "DigitalTek / Danny Boyle",
+            "link": "https://music.163.com/#/song?id=3471585818"
+          },
+          {
+            "id": 3471585813,
+            "name": "i might be in love",
+            "artists": "George Cooksey / DigitalTek",
+            "link": "https://music.163.com/#/song?id=3471585813"
+          },
+          {
+            "id": 3471585815,
+            "name": "Surrender",
+            "artists": "Chen Boi / Broeseph",
+            "link": "https://music.163.com/#/song?id=3471585815"
+          },
+          {
+            "id": 3471585823,
+            "name": "Say It",
+            "artists": "SUNZZ",
+            "link": "https://music.163.com/#/song?id=3471585823"
+          },
+          {
+            "id": 3471585814,
+            "name": "Chrome Hearts",
+            "artists": "SUNZZ",
+            "link": "https://music.163.com/#/song?id=3471585814"
+          },
+          {
+            "id": 3471584883,
+            "name": "Hold On",
+            "artists": "SEPY / Ghazal",
+            "link": "https://music.163.com/#/song?id=3471584883"
+          }
+        ],
+        "trackCount": 7,
+        "searchFallbackLink": "https://music.163.com/#/album?id=414796272"
+      }
+    },
+    {
+      "id": "ncm_415704860",
+      "name": "Anjunabeats The Yearbook 2026",
+      "artists": [
+        {
+          "name": "Various Artists"
+        }
+      ],
+      "artistName": "Various Artists",
+      "release_date": "2026-12-18",
+      "publishTime": 1797523200000,
+      "album_type": "扫描合辑",
+      "total_tracks": 5,
+      "label": "Anjunabeats",
+      "matchedLabel": "Anjunabeats",
+      "category": "house-trance",
+      "picUrl": "https://p3.music.126.net/DHnjCC5RRl1V1DNyo1Bdtw==/109951174464996562.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Anjunabeats%20The%20Yearbook%202026%20Various%20Artists"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/DHnjCC5RRl1V1DNyo1Bdtw==/109951174464996562.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 415704860,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=415704860",
+        "ncmArtistId": 132994,
+        "ncmArtistName": "Various Artists",
+        "ncmName": "Anjunabeats The Yearbook 2026",
+        "ncmPicUrl": "https://p3.music.126.net/DHnjCC5RRl1V1DNyo1Bdtw==/109951174464996562.jpg",
+        "ncmCompany": "Anjunabeats",
+        "publishTime": 1797523200000,
+        "tracks": [
+          {
+            "id": 3473588178,
+            "name": "Return Of The Vries (Mixed)",
+            "artists": "Darren Tate",
+            "link": "https://music.163.com/#/song?id=3473588178"
+          },
+          {
+            "id": 3473586763,
+            "name": "Taking Us Higher (Mixed)",
+            "artists": "Darren Tate / Genix",
+            "link": "https://music.163.com/#/song?id=3473586763"
+          },
+          {
+            "id": 3473588175,
+            "name": "Helsinki Scorchin’ (station2station Remix (Mixed))",
+            "artists": "Super8 & Tab",
+            "link": "https://music.163.com/#/song?id=3473588175"
+          },
+          {
+            "id": 3473588171,
+            "name": "Africana (Club Mix (Mixed))",
+            "artists": "ilan Bluestone / EL Waves",
+            "link": "https://music.163.com/#/song?id=3473588171"
+          },
+          {
+            "id": 3473586769,
+            "name": "Mewo Fie (Jerome Isma-Ae Remix (Mixed))",
+            "artists": "ilan Bluestone / Jonny Bluestone / EL Waves / Pieter T",
+            "link": "https://music.163.com/#/song?id=3473586769"
+          }
+        ],
+        "trackCount": 5,
+        "searchFallbackLink": "https://music.163.com/#/album?id=415704860"
       }
     },
     {
@@ -708,6 +1050,63 @@
         ],
         "trackCount": 2,
         "searchFallbackLink": "https://music.163.com/#/album?id=415439796"
+      }
+    },
+    {
+      "id": "ncm_411874866",
+      "name": "Boundary 2",
+      "artists": [
+        {
+          "name": "Various Artists"
+        }
+      ],
+      "artistName": "Various Artists",
+      "release_date": "2026-12-18",
+      "publishTime": 1797523200000,
+      "album_type": "扫描合辑",
+      "total_tracks": 2,
+      "label": "Overview Music",
+      "matchedLabel": "Overview Music",
+      "category": "dnb",
+      "picUrl": "https://p3.music.126.net/nVzCboNPPgGZ5nUsZjMPpQ==/109951174379167446.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Boundary%202%20Various%20Artists"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/nVzCboNPPgGZ5nUsZjMPpQ==/109951174379167446.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 411874866,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=411874866",
+        "ncmArtistId": 474789,
+        "ncmArtistName": "Various Artists",
+        "ncmName": "Boundary 2",
+        "ncmPicUrl": "https://p3.music.126.net/nVzCboNPPgGZ5nUsZjMPpQ==/109951174379167446.jpg",
+        "ncmCompany": "Overview Music",
+        "publishTime": 1797523200000,
+        "tracks": [
+          {
+            "id": 3465387728,
+            "name": "From The East",
+            "artists": "Trex",
+            "link": "https://music.163.com/#/song?id=3465387728"
+          },
+          {
+            "id": 3465389355,
+            "name": "BOH",
+            "artists": "Bluff / Spektiv",
+            "link": "https://music.163.com/#/song?id=3465389355"
+          }
+        ],
+        "trackCount": 2,
+        "searchFallbackLink": "https://music.163.com/#/album?id=411874866"
       }
     },
     {
@@ -2305,6 +2704,372 @@
         "tracks": [],
         "trackCount": 0,
         "searchFallbackLink": "https://music.163.com/#/album?id=416129718"
+      }
+    },
+    {
+      "id": "ncm_403901031",
+      "name": "Fallout Particle",
+      "artists": [
+        {
+          "name": "Aim High"
+        }
+      ],
+      "artistName": "Aim High",
+      "release_date": "2026-12-18",
+      "publishTime": 1797523200000,
+      "album_type": "扫描合辑",
+      "total_tracks": 1,
+      "label": "Soulvent Records",
+      "matchedLabel": "Soulvent Records",
+      "category": "dnb",
+      "picUrl": "https://p3.music.126.net/1YejvXMuAzwjVaZmRb_gkw==/109951174107504769.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Fallout%20Particle%20Aim%20High"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/1YejvXMuAzwjVaZmRb_gkw==/109951174107504769.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 403901031,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=403901031",
+        "ncmArtistId": 15287873,
+        "ncmArtistName": "Aim High",
+        "ncmName": "Fallout Particle",
+        "ncmPicUrl": "https://p3.music.126.net/1YejvXMuAzwjVaZmRb_gkw==/109951174107504769.jpg",
+        "ncmCompany": "Soulvent Records",
+        "publishTime": 1797523200000,
+        "tracks": [
+          {
+            "id": 3448162253,
+            "name": "Killing Time",
+            "artists": "Aim High / SOLAH",
+            "link": "https://music.163.com/#/song?id=3448162253"
+          }
+        ],
+        "trackCount": 1,
+        "searchFallbackLink": "https://music.163.com/#/album?id=403901031"
+      }
+    },
+    {
+      "id": "ncm_413802835",
+      "name": "Send It: Vol 1",
+      "artists": [
+        {
+          "name": "Various Artists"
+        }
+      ],
+      "artistName": "Various Artists",
+      "release_date": "2026-12-18",
+      "publishTime": 1797523200000,
+      "album_type": "扫描合辑",
+      "total_tracks": 1,
+      "label": "Riot Records",
+      "matchedLabel": "RIOT RECORDS",
+      "category": "dnb",
+      "picUrl": "https://p3.music.126.net/FwaXKWRDKe5jga1vSrzb3w==/109951174401090230.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Send%20It%3A%20Vol%201%20Various%20Artists"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/FwaXKWRDKe5jga1vSrzb3w==/109951174401090230.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 413802835,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=413802835",
+        "ncmArtistId": 31182943,
+        "ncmArtistName": "Various Artists",
+        "ncmName": "Send It: Vol 1",
+        "ncmPicUrl": "https://p3.music.126.net/FwaXKWRDKe5jga1vSrzb3w==/109951174401090230.jpg",
+        "ncmCompany": "Riot Records",
+        "publishTime": 1797523200000,
+        "tracks": [
+          {
+            "id": 3469417376,
+            "name": "Soul Eater",
+            "artists": "Max Seraph",
+            "link": "https://music.163.com/#/song?id=3469417376"
+          }
+        ],
+        "trackCount": 1,
+        "searchFallbackLink": "https://music.163.com/#/album?id=413802835"
+      }
+    },
+    {
+      "id": "ncm_616411369",
+      "name": "Королева фонка",
+      "artists": [
+        {
+          "name": "Alenina"
+        }
+      ],
+      "artistName": "Alenina",
+      "release_date": "2026-12-18",
+      "publishTime": 1797523200000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "ООО \"Балт-Мьюзик\"",
+      "matchedLabel": "Arctic Empire",
+      "category": "melodic-bass",
+      "picUrl": "https://p4.music.126.net/2nUs7AvUYzGiLYKx7uDJSQ==/109951174483293363.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/%D0%9A%D0%BE%D1%80%D0%BE%D0%BB%D0%B5%D0%B2%D0%B0%20%D1%84%D0%BE%D0%BD%D0%BA%D0%B0%20Alenina"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/2nUs7AvUYzGiLYKx7uDJSQ==/109951174483293363.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 616411369,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=616411369",
+        "ncmArtistId": 31431763,
+        "ncmArtistName": "Alenina",
+        "ncmName": "Королева фонка",
+        "ncmPicUrl": "https://p4.music.126.net/2nUs7AvUYzGiLYKx7uDJSQ==/109951174483293363.jpg",
+        "ncmCompany": "ООО \"Балт-Мьюзик\"",
+        "publishTime": 1797523200000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=616411369"
+      }
+    },
+    {
+      "id": "ncm_616436146",
+      "name": "Everything Will Be Ok",
+      "artists": [
+        {
+          "name": "Gmazer"
+        }
+      ],
+      "artistName": "Gmazer",
+      "release_date": "2026-12-18",
+      "publishTime": 1797523200000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Frequency Fifty Six",
+      "matchedLabel": "frequency fifty six",
+      "category": "house-trance",
+      "picUrl": "https://p4.music.126.net/cuctBsmPHBKDybEs_8wHRw==/109951174484022068.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Everything%20Will%20Be%20Ok%20Gmazer"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/cuctBsmPHBKDybEs_8wHRw==/109951174484022068.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 616436146,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=616436146",
+        "ncmArtistId": 13755545,
+        "ncmArtistName": "Gmazer",
+        "ncmName": "Everything Will Be Ok",
+        "ncmPicUrl": "https://p4.music.126.net/cuctBsmPHBKDybEs_8wHRw==/109951174484022068.jpg",
+        "ncmCompany": "Frequency Fifty Six",
+        "publishTime": 1797523200000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=616436146"
+      }
+    },
+    {
+      "id": "ncm_616438265",
+      "name": "empty.",
+      "artists": [
+        {
+          "name": "Hiden."
+        }
+      ],
+      "artistName": "Hiden.",
+      "release_date": "2026-12-18",
+      "publishTime": 1797523200000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Frequency Fifty Six",
+      "matchedLabel": "frequency fifty six",
+      "category": "house-trance",
+      "picUrl": "https://p3.music.126.net/STCqRpNY1-mH1tPnGWtgPQ==/109951174484058781.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/empty.%20Hiden."
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/STCqRpNY1-mH1tPnGWtgPQ==/109951174484058781.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 616438265,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=616438265",
+        "ncmArtistId": 55546585,
+        "ncmArtistName": "Hiden.",
+        "ncmName": "empty.",
+        "ncmPicUrl": "https://p3.music.126.net/STCqRpNY1-mH1tPnGWtgPQ==/109951174484058781.jpg",
+        "ncmCompany": "Frequency Fifty Six",
+        "publishTime": 1797523200000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=616438265"
+      }
+    },
+    {
+      "id": "ncm_616438719",
+      "name": "ok tomorrow",
+      "artists": [
+        {
+          "name": "Lenik"
+        }
+      ],
+      "artistName": "Lenik",
+      "release_date": "2026-12-18",
+      "publishTime": 1797523200000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Frequency Fifty Six",
+      "matchedLabel": "frequency fifty six",
+      "category": "house-trance",
+      "picUrl": "https://p3.music.126.net/Ih5oakqH1k9gsYle2MOFEQ==/109951174484096507.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/ok%20tomorrow%20Lenik"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/Ih5oakqH1k9gsYle2MOFEQ==/109951174484096507.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 616438719,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=616438719",
+        "ncmArtistId": 35530959,
+        "ncmArtistName": "Lenik",
+        "ncmName": "ok tomorrow",
+        "ncmPicUrl": "https://p3.music.126.net/Ih5oakqH1k9gsYle2MOFEQ==/109951174484096507.jpg",
+        "ncmCompany": "Frequency Fifty Six",
+        "publishTime": 1797523200000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=616438719"
+      }
+    },
+    {
+      "id": "ncm_616441191",
+      "name": "Clouds",
+      "artists": [
+        {
+          "name": "WOHOL"
+        }
+      ],
+      "artistName": "WOHOL",
+      "release_date": "2026-12-18",
+      "publishTime": 1797523200000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Frequency Fifty Six",
+      "matchedLabel": "frequency fifty six",
+      "category": "house-trance",
+      "picUrl": "https://p4.music.126.net/TNBKwa_UyhwleMDPIAI75Q==/109951174484167513.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Clouds%20WOHOL"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/TNBKwa_UyhwleMDPIAI75Q==/109951174484167513.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 616441191,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=616441191",
+        "ncmArtistId": 57119842,
+        "ncmArtistName": "WOHOL",
+        "ncmName": "Clouds",
+        "ncmPicUrl": "https://p4.music.126.net/TNBKwa_UyhwleMDPIAI75Q==/109951174484167513.jpg",
+        "ncmCompany": "Frequency Fifty Six",
+        "publishTime": 1797523200000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=616441191"
+      }
+    },
+    {
+      "id": "ncm_616524278",
+      "name": "i'm falling",
+      "artists": [
+        {
+          "name": "SHIRO"
+        }
+      ],
+      "artistName": "SHIRO",
+      "release_date": "2026-12-18",
+      "publishTime": 1797523200000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Interval Audio",
+      "matchedLabel": "Interval Audio",
+      "category": "dubstep-bass",
+      "picUrl": "https://p3.music.126.net/-IIznKrl3gsWE8fkuFHiFg==/109951174487424579.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/i'm%20falling%20SHIRO"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/-IIznKrl3gsWE8fkuFHiFg==/109951174487424579.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 616524278,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=616524278",
+        "ncmArtistId": 99745801,
+        "ncmArtistName": "SHIRO",
+        "ncmName": "i'm falling",
+        "ncmPicUrl": "https://p3.music.126.net/-IIznKrl3gsWE8fkuFHiFg==/109951174487424579.jpg",
+        "ncmCompany": "Interval Audio",
+        "publishTime": 1797523200000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=616524278"
       }
     }
   ]
