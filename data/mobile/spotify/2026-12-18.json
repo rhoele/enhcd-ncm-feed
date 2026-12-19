@@ -2,8 +2,8 @@
   "schema_version": 1,
   "date": "2026-12-18",
   "timezone": "Asia/Shanghai",
-  "updated_at": "2026-12-18T20:35:48.718Z",
-  "count": 55,
+  "updated_at": "2026-12-19T19:50:57.769Z",
+  "count": 57,
   "items": [
     {
       "id": "ncm_415708818",
@@ -357,6 +357,87 @@
         ],
         "trackCount": 7,
         "searchFallbackLink": "https://music.163.com/#/album?id=414796272"
+      }
+    },
+    {
+      "id": "ncm_413673485",
+      "name": "Play Me, The Best Of 2026",
+      "artists": [
+        {
+          "name": "Various Artists"
+        }
+      ],
+      "artistName": "Various Artists",
+      "release_date": "2026-12-18",
+      "publishTime": 1797523200000,
+      "album_type": "扫描合辑",
+      "total_tracks": 6,
+      "label": "Play Me Records",
+      "matchedLabel": "Play Me Records",
+      "category": "dubstep-bass",
+      "picUrl": "https://p3.music.126.net/Bg9yP-ryHM2Ktp6Z5bYGFQ==/109951174397495910.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Play%20Me%2C%20The%20Best%20Of%202026%20Various%20Artists"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/Bg9yP-ryHM2Ktp6Z5bYGFQ==/109951174397495910.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 413673485,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=413673485",
+        "ncmArtistId": 13540362,
+        "ncmArtistName": "Various Artists",
+        "ncmName": "Play Me, The Best Of 2026",
+        "ncmPicUrl": "https://p3.music.126.net/Bg9yP-ryHM2Ktp6Z5bYGFQ==/109951174397495910.jpg",
+        "ncmCompany": "Play Me Records",
+        "publishTime": 1797523200000,
+        "tracks": [
+          {
+            "id": 3469130081,
+            "name": "Matrix",
+            "artists": "Skellytn / Tima Dee",
+            "link": "https://music.163.com/#/song?id=3469130081"
+          },
+          {
+            "id": 3469130086,
+            "name": "BULLFROG",
+            "artists": "MAYLAY / Bass Banditz",
+            "link": "https://music.163.com/#/song?id=3469130086"
+          },
+          {
+            "id": 3469129402,
+            "name": "Feel Alive",
+            "artists": "Skellytn / Elend Winthrop",
+            "link": "https://music.163.com/#/song?id=3469129402"
+          },
+          {
+            "id": 3469130079,
+            "name": "Seal Dem",
+            "artists": "LMNOP / MAYLAY / Jason Facey",
+            "link": "https://music.163.com/#/song?id=3469130079"
+          },
+          {
+            "id": 3469129404,
+            "name": "Moves Like Fire (Deekline, Blank Canvas Remix)",
+            "artists": "LMNOP / BERTO ANTONIO",
+            "link": "https://music.163.com/#/song?id=3469129404"
+          },
+          {
+            "id": 3469130085,
+            "name": "Smoke Up",
+            "artists": "Dialective",
+            "link": "https://music.163.com/#/song?id=3469130085"
+          }
+        ],
+        "trackCount": 6,
+        "searchFallbackLink": "https://music.163.com/#/album?id=413673485"
       }
     },
     {
@@ -3070,6 +3151,57 @@
         "tracks": [],
         "trackCount": 0,
         "searchFallbackLink": "https://music.163.com/#/album?id=616524278"
+      }
+    },
+    {
+      "id": "ncm_616442313",
+      "name": "Stay Away",
+      "artists": [
+        {
+          "name": "Andrew Naklab"
+        }
+      ],
+      "artistName": "Andrew Naklab",
+      "release_date": "2026-12-18",
+      "publishTime": 1797523200000,
+      "album_type": "扫描合辑",
+      "total_tracks": 1,
+      "label": "Frequency Fifty Six",
+      "matchedLabel": "frequency fifty six",
+      "category": "house-trance",
+      "picUrl": "https://p4.music.126.net/Fy4e20UhEC_vXUvZFUJbaw==/109951174484221591.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Stay%20Away%20Andrew%20Naklab"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/Fy4e20UhEC_vXUvZFUJbaw==/109951174484221591.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 616442313,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=616442313",
+        "ncmArtistId": 13622038,
+        "ncmArtistName": "Andrew Naklab",
+        "ncmName": "Stay Away",
+        "ncmPicUrl": "https://p4.music.126.net/Fy4e20UhEC_vXUvZFUJbaw==/109951174484221591.jpg",
+        "ncmCompany": "Frequency Fifty Six",
+        "publishTime": 1797523200000,
+        "tracks": [
+          {
+            "id": 3675085721,
+            "name": "Stay Away",
+            "artists": "Andrew Naklab",
+            "link": "https://music.163.com/#/song?id=3675085721"
+          }
+        ],
+        "trackCount": 1,
+        "searchFallbackLink": "https://music.163.com/#/album?id=616442313"
       }
     }
   ]

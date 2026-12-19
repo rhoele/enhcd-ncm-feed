@@ -2,7 +2,55 @@
   "schema_version": 1,
   "date": "2026-12-19",
   "timezone": "Asia/Shanghai",
-  "updated_at": "2026-12-18T20:35:48.717Z",
-  "count": 0,
-  "items": []
+  "updated_at": "2026-12-19T19:50:57.769Z",
+  "count": 1,
+  "items": [
+    {
+      "id": "ncm_616406836",
+      "name": "펑크왕의 로맨스 OST Part.4",
+      "artists": [
+        {
+          "name": "T.S.R (Triple Seaming Rim)"
+        },
+        {
+          "name": "NEON"
+        }
+      ],
+      "artistName": "T.S.R (Triple Seaming Rim) / NEON",
+      "release_date": "2026-12-19",
+      "publishTime": 1797609600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "오감엔터테인먼트",
+      "matchedLabel": "Arctic Empire",
+      "category": "melodic-bass",
+      "picUrl": "https://p4.music.126.net/NrImtZ6-n1N6OomIF_gA0A==/109951174483229748.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/%ED%8E%91%ED%81%AC%EC%99%95%EC%9D%98%20%EB%A1%9C%EB%A7%A8%EC%8A%A4%20OST%20Part.4%20T.S.R%20(Triple%20Seaming%20Rim)"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/NrImtZ6-n1N6OomIF_gA0A==/109951174483229748.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 616406836,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=616406836",
+        "ncmArtistId": 36314049,
+        "ncmArtistName": "T.S.R (Triple Seaming Rim) / NEON",
+        "ncmName": "펑크왕의 로맨스 OST Part.4",
+        "ncmPicUrl": "https://p4.music.126.net/NrImtZ6-n1N6OomIF_gA0A==/109951174483229748.jpg",
+        "ncmCompany": "오감엔터테인먼트",
+        "publishTime": 1797609600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=616406836"
+      }
+    }
+  ]
 }

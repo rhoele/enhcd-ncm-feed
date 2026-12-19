@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-20",
+  "timezone": "Asia/Shanghai",
+  "updated_at": "2026-12-19T19:50:57.769Z",
+  "count": 1,
+  "items": [
+    {
+      "id": "ncm_411903365",
+      "name": "Trust",
+      "artists": [
+        {
+          "name": "Moneo"
+        }
+      ],
+      "artistName": "Moneo",
+      "release_date": "2026-12-20",
+      "publishTime": 1797696000000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "LVLD MUSIC",
+      "matchedLabel": "LVLD Music",
+      "category": "dnb",
+      "picUrl": "https://p3.music.126.net/p4CmDvNhZAD_XkNsL_Z5gA==/109951174344237270.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Trust%20Moneo"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/p4CmDvNhZAD_XkNsL_Z5gA==/109951174344237270.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 411903365,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=411903365",
+        "ncmArtistId": 31892446,
+        "ncmArtistName": "Moneo",
+        "ncmName": "Trust",
+        "ncmPicUrl": "https://p3.music.126.net/p4CmDvNhZAD_XkNsL_Z5gA==/109951174344237270.jpg",
+        "ncmCompany": "LVLD MUSIC",
+        "publishTime": 1797696000000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=411903365"
+      }
+    }
+  ]
+}
