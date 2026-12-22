@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-23",
+  "timezone": "Asia/Shanghai",
+  "updated_at": "2026-12-22T21:30:38.890Z",
+  "count": 2,
+  "items": [
+    {
+      "id": "ncm_415707029",
+      "name": "FSOE 994 - Future Sound Of Egypt Episode 994",
+      "artists": [
+        {
+          "name": "Aly & Fila"
+        },
+        {
+          "name": "Aly & Fila FSOE Radio"
+        },
+        {
+          "name": "Future Sound of Egypt"
+        }
+      ],
+      "artistName": "Aly & Fila / Aly & Fila FSOE Radio / Future Sound of Egypt",
+      "release_date": "2026-12-23",
+      "publishTime": 1797955200000,
+      "album_type": "扫描合辑",
+      "total_tracks": 2,
+      "label": "FSOE",
+      "matchedLabel": "FSOE",
+      "category": "house-trance",
+      "picUrl": "https://p3.music.126.net/QFl47egJJTNqz5AN0-mC5A==/109951174465041139.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/FSOE%20994%20-%20Future%20Sound%20Of%20Egypt%20Episode%20994%20Aly%20%26%20Fila"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/QFl47egJJTNqz5AN0-mC5A==/109951174465041139.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 415707029,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=415707029",
+        "ncmArtistId": 191566,
+        "ncmArtistName": "Aly & Fila / Aly & Fila FSOE Radio / Future Sound of Egypt",
+        "ncmName": "FSOE 994 - Future Sound Of Egypt Episode 994",
+        "ncmPicUrl": "https://p3.music.126.net/QFl47egJJTNqz5AN0-mC5A==/109951174465041139.jpg",
+        "ncmCompany": "FSOE",
+        "publishTime": 1797955200000,
+        "tracks": [
+          {
+            "id": 3473593499,
+            "name": "Cosmic Neighbourhood (FSOE994)",
+            "artists": "Craig Connelly",
+            "link": "https://music.163.com/#/song?id=3473593499"
+          },
+          {
+            "id": 3473593973,
+            "name": "Emerald (FSOE994)",
+            "artists": "Allen Watts",
+            "link": "https://music.163.com/#/song?id=3473593973"
+          }
+        ],
+        "trackCount": 2,
+        "searchFallbackLink": "https://music.163.com/#/album?id=415707029"
+      }
+    },
+    {
+      "id": "ncm_409306574",
+      "name": "Energy",
+      "artists": [
+        {
+          "name": "T-Trider"
+        }
+      ],
+      "artistName": "T-Trider",
+      "release_date": "2026-12-23",
+      "publishTime": 1797955200000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Manifest",
+      "matchedLabel": "Manifest",
+      "category": "dnb",
+      "picUrl": "https://p3.music.126.net/ZVdHguOw7JyplE6wine4bw==/109951174267303346.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Energy%20T-Trider"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/ZVdHguOw7JyplE6wine4bw==/109951174267303346.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 409306574,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=409306574",
+        "ncmArtistId": 13629949,
+        "ncmArtistName": "T-Trider",
+        "ncmName": "Energy",
+        "ncmPicUrl": "https://p3.music.126.net/ZVdHguOw7JyplE6wine4bw==/109951174267303346.jpg",
+        "ncmCompany": "Manifest",
+        "publishTime": 1797955200000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=409306574"
+      }
+    }
+  ]
+}
