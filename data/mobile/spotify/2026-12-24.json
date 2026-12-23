@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-24",
+  "timezone": "Asia/Shanghai",
+  "updated_at": "2026-12-23T21:21:41.847Z",
+  "count": 1,
+  "items": [
+    {
+      "id": "ncm_363784757",
+      "name": "Don't Wait",
+      "artists": [
+        {
+          "name": "Drowning Soul"
+        }
+      ],
+      "artistName": "Drowning Soul",
+      "release_date": "2026-12-24",
+      "publishTime": 1798041600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Melodic Bassment Records",
+      "matchedLabel": "Melodic Bassment Records",
+      "category": "melodic-bass",
+      "picUrl": "https://p4.music.126.net/jlz4fZffVQx-Gr3sPfB1TA==/109951172807204963.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Don't%20Wait%20Drowning%20Soul"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/jlz4fZffVQx-Gr3sPfB1TA==/109951172807204963.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 363784757,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=363784757",
+        "ncmArtistId": 60040043,
+        "ncmArtistName": "Drowning Soul",
+        "ncmName": "Don't Wait",
+        "ncmPicUrl": "https://p4.music.126.net/jlz4fZffVQx-Gr3sPfB1TA==/109951172807204963.jpg",
+        "ncmCompany": "Melodic Bassment Records",
+        "publishTime": 1798041600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=363784757"
+      }
+    }
+  ]
+}
