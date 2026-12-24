@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-25",
+  "timezone": "Asia/Shanghai",
+  "updated_at": "2026-12-24T21:22:32.126Z",
+  "count": 3,
+  "items": [
+    {
+      "id": "ncm_413996098",
+      "name": "Anything For You",
+      "artists": [
+        {
+          "name": "Will Rees"
+        },
+        {
+          "name": "Marcella Woods"
+        }
+      ],
+      "artistName": "Will Rees / Marcella Woods",
+      "release_date": "2026-12-25",
+      "publishTime": 1798128000000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "FSOE",
+      "matchedLabel": "FSOE",
+      "category": "house-trance",
+      "picUrl": "https://p3.music.126.net/lR4Hw7ppF01kYhDHR3U1Zg==/109951174408417883.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Anything%20For%20You%20Will%20Rees"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/lR4Hw7ppF01kYhDHR3U1Zg==/109951174408417883.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 413996098,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=413996098",
+        "ncmArtistId": 217652,
+        "ncmArtistName": "Will Rees / Marcella Woods",
+        "ncmName": "Anything For You",
+        "ncmPicUrl": "https://p3.music.126.net/lR4Hw7ppF01kYhDHR3U1Zg==/109951174408417883.jpg",
+        "ncmCompany": "FSOE",
+        "publishTime": 1798128000000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=413996098"
+      }
+    },
+    {
+      "id": "ncm_414034028",
+      "name": "Can't Suppress",
+      "artists": [
+        {
+          "name": "YEHOR"
+        },
+        {
+          "name": "DnB Doctor"
+        }
+      ],
+      "artistName": "YEHOR / DnB Doctor",
+      "release_date": "2026-12-25",
+      "publishTime": 1798128000000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "DnB Doctor.",
+      "matchedLabel": "DnB Doctor.",
+      "category": "dnb",
+      "picUrl": "https://p4.music.126.net/ce2Xuo-uDlreqWcFtjCKbw==/109951174410702106.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Can't%20Suppress%20YEHOR"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/ce2Xuo-uDlreqWcFtjCKbw==/109951174410702106.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 414034028,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=414034028",
+        "ncmArtistId": 50008252,
+        "ncmArtistName": "YEHOR / DnB Doctor",
+        "ncmName": "Can't Suppress",
+        "ncmPicUrl": "https://p4.music.126.net/ce2Xuo-uDlreqWcFtjCKbw==/109951174410702106.jpg",
+        "ncmCompany": "DnB Doctor.",
+        "publishTime": 1798128000000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=414034028"
+      }
+    },
+    {
+      "id": "ncm_414633439",
+      "name": "Please Me",
+      "artists": [
+        {
+          "name": "YASUKI"
+        },
+        {
+          "name": "Rayco Knoxx"
+        }
+      ],
+      "artistName": "YASUKI / Rayco Knoxx",
+      "release_date": "2026-12-25",
+      "publishTime": 1798128000000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Manifest",
+      "matchedLabel": "Manifest",
+      "category": "dnb",
+      "picUrl": "https://p4.music.126.net/3d30BtPIWEPkRv3qwrBmZA==/109951174429101174.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Please%20Me%20YASUKI"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/3d30BtPIWEPkRv3qwrBmZA==/109951174429101174.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 414633439,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=414633439",
+        "ncmArtistId": 59529062,
+        "ncmArtistName": "YASUKI / Rayco Knoxx",
+        "ncmName": "Please Me",
+        "ncmPicUrl": "https://p4.music.126.net/3d30BtPIWEPkRv3qwrBmZA==/109951174429101174.jpg",
+        "ncmCompany": "Manifest",
+        "publishTime": 1798128000000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=414633439"
+      }
+    }
+  ]
+}
