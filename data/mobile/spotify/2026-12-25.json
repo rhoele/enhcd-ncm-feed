@@ -2,9 +2,72 @@
   "schema_version": 1,
   "date": "2026-12-25",
   "timezone": "Asia/Shanghai",
-  "updated_at": "2026-12-24T21:22:32.126Z",
-  "count": 3,
+  "updated_at": "2026-12-25T21:23:41.674Z",
+  "count": 5,
   "items": [
+    {
+      "id": "ncm_413588011",
+      "name": "Various Artists Vol. 2",
+      "artists": [
+        {
+          "name": "Various Artists"
+        }
+      ],
+      "artistName": "Various Artists",
+      "release_date": "2026-12-25",
+      "publishTime": 1798128000000,
+      "album_type": "扫描合辑",
+      "total_tracks": 3,
+      "label": "DEEPNAS",
+      "matchedLabel": "DEEPNAS",
+      "category": "dnb",
+      "picUrl": "https://p4.music.126.net/lLQbKNdT6CgyfFm6nI5izw==/109951174393774600.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Various%20Artists%20Vol.%202%20Various%20Artists"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/lLQbKNdT6CgyfFm6nI5izw==/109951174393774600.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 413588011,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=413588011",
+        "ncmArtistId": 33209628,
+        "ncmArtistName": "Various Artists",
+        "ncmName": "Various Artists Vol. 2",
+        "ncmPicUrl": "https://p4.music.126.net/lLQbKNdT6CgyfFm6nI5izw==/109951174393774600.jpg",
+        "ncmCompany": "DEEPNAS",
+        "publishTime": 1798128000000,
+        "tracks": [
+          {
+            "id": 3468948622,
+            "name": "Electric Birds",
+            "artists": "Malinoviy John",
+            "link": "https://music.163.com/#/song?id=3468948622"
+          },
+          {
+            "id": 3468949478,
+            "name": "Sálvame",
+            "artists": "Dr. THC",
+            "link": "https://music.163.com/#/song?id=3468949478"
+          },
+          {
+            "id": 3468948609,
+            "name": "Promises",
+            "artists": "Bodrak",
+            "link": "https://music.163.com/#/song?id=3468948609"
+          }
+        ],
+        "trackCount": 3,
+        "searchFallbackLink": "https://music.163.com/#/album?id=413588011"
+      }
+    },
     {
       "id": "ncm_413996098",
       "name": "Anything For You",
@@ -144,6 +207,53 @@
         "tracks": [],
         "trackCount": 0,
         "searchFallbackLink": "https://music.163.com/#/album?id=414633439"
+      }
+    },
+    {
+      "id": "ncm_414429904",
+      "name": "マリオネットな君へ",
+      "artists": [
+        {
+          "name": "はびぃ"
+        },
+        {
+          "name": "可不"
+        }
+      ],
+      "artistName": "はびぃ / 可不",
+      "release_date": "2026-12-25",
+      "publishTime": 1798128000000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "はびぃ",
+      "matchedLabel": "Arctic Empire",
+      "category": "melodic-bass",
+      "picUrl": "https://p3.music.126.net/RES374DHxPEW0hW87Rdx-A==/109951174423760021.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/%E3%83%9E%E3%83%AA%E3%82%AA%E3%83%8D%E3%83%83%E3%83%88%E3%81%AA%E5%90%9B%E3%81%B8%20%E3%81%AF%E3%81%B3%E3%81%83"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/RES374DHxPEW0hW87Rdx-A==/109951174423760021.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 414429904,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=414429904",
+        "ncmArtistId": 47893107,
+        "ncmArtistName": "はびぃ / 可不",
+        "ncmName": "マリオネットな君へ",
+        "ncmPicUrl": "https://p3.music.126.net/RES374DHxPEW0hW87Rdx-A==/109951174423760021.jpg",
+        "ncmCompany": "はびぃ",
+        "publishTime": 1798128000000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=414429904"
       }
     }
   ]

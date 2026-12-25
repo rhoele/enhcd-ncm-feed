@@ -2,8 +2,8 @@
   "schema_version": 1,
   "date": "2026-12-24",
   "timezone": "Asia/Shanghai",
-  "updated_at": "2026-12-24T21:22:32.127Z",
-  "count": 1,
+  "updated_at": "2026-12-25T21:23:41.675Z",
+  "count": 2,
   "items": [
     {
       "id": "ncm_363784757",
@@ -47,6 +47,50 @@
         "tracks": [],
         "trackCount": 0,
         "searchFallbackLink": "https://music.163.com/#/album?id=363784757"
+      }
+    },
+    {
+      "id": "ncm_416255470",
+      "name": "Trustfall",
+      "artists": [
+        {
+          "name": "Angel District"
+        }
+      ],
+      "artistName": "Angel District",
+      "release_date": "2026-12-24",
+      "publishTime": 1798041600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Armada Music",
+      "matchedLabel": "Armada",
+      "category": "house-trance",
+      "picUrl": "https://p3.music.126.net/bDXu24OqHm7Unp7V2HElOw==/109951174478666576.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Trustfall%20Angel%20District"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/bDXu24OqHm7Unp7V2HElOw==/109951174478666576.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 416255470,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=416255470",
+        "ncmArtistId": 35912046,
+        "ncmArtistName": "Angel District",
+        "ncmName": "Trustfall",
+        "ncmPicUrl": "https://p3.music.126.net/bDXu24OqHm7Unp7V2HElOw==/109951174478666576.jpg",
+        "ncmCompany": "Armada Music",
+        "publishTime": 1798041600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=416255470"
       }
     }
   ]
