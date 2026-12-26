@@ -2,8 +2,8 @@
   "schema_version": 1,
   "date": "2026-12-25",
   "timezone": "Asia/Shanghai",
-  "updated_at": "2026-12-25T21:23:41.674Z",
-  "count": 5,
+  "updated_at": "2026-12-26T20:09:21.145Z",
+  "count": 7,
   "items": [
     {
       "id": "ncm_413588011",
@@ -66,6 +66,69 @@
         ],
         "trackCount": 3,
         "searchFallbackLink": "https://music.163.com/#/album?id=413588011"
+      }
+    },
+    {
+      "id": "ncm_617020222",
+      "name": "Hypersia Radio Show 173",
+      "artists": [
+        {
+          "name": "Hypersia"
+        }
+      ],
+      "artistName": "Hypersia",
+      "release_date": "2026-12-25",
+      "publishTime": 1798128000000,
+      "album_type": "扫描合辑",
+      "total_tracks": 3,
+      "label": "Hypersia Records",
+      "matchedLabel": "Hypersia Records",
+      "category": "house-trance",
+      "picUrl": "https://p4.music.126.net/wSGOtUmxq_XTvVjsDnElTw==/109951174505891808.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Hypersia%20Radio%20Show%20173%20Hypersia"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/wSGOtUmxq_XTvVjsDnElTw==/109951174505891808.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 617020222,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=617020222",
+        "ncmArtistId": 33514453,
+        "ncmArtistName": "Hypersia",
+        "ncmName": "Hypersia Radio Show 173",
+        "ncmPicUrl": "https://p4.music.126.net/wSGOtUmxq_XTvVjsDnElTw==/109951174505891808.jpg",
+        "ncmCompany": "Hypersia Records",
+        "publishTime": 1798128000000,
+        "tracks": [
+          {
+            "id": 3676456351,
+            "name": "We Are One (Hypersia Radio Show 173) (Last Soldier Remix)",
+            "artists": "Mhammed El Alami / NELLY TGM",
+            "link": "https://music.163.com/#/song?id=3676456351"
+          },
+          {
+            "id": 3676455405,
+            "name": "Waiting For Love (Hypersia Radio Show 173)",
+            "artists": "Costa / Alexander Spark / Roberta Harrison",
+            "link": "https://music.163.com/#/song?id=3676455405"
+          },
+          {
+            "id": 3676456349,
+            "name": "Eternity (Hypersia Radio Show 173)",
+            "artists": "Eximinds / Olga Murphy",
+            "link": "https://music.163.com/#/song?id=3676456349"
+          }
+        ],
+        "trackCount": 3,
+        "searchFallbackLink": "https://music.163.com/#/album?id=617020222"
       }
     },
     {
@@ -254,6 +317,53 @@
         "tracks": [],
         "trackCount": 0,
         "searchFallbackLink": "https://music.163.com/#/album?id=414429904"
+      }
+    },
+    {
+      "id": "ncm_617765875",
+      "name": "Karma (Remix)",
+      "artists": [
+        {
+          "name": "Tim Dian"
+        },
+        {
+          "name": "VLAS OF BEATS"
+        }
+      ],
+      "artistName": "Tim Dian / VLAS OF BEATS",
+      "release_date": "2026-12-25",
+      "publishTime": 1798128000000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Студия СОЮЗ",
+      "matchedLabel": "Arctic Empire",
+      "category": "melodic-bass",
+      "picUrl": "https://p4.music.126.net/c6qi91MacgmqbhwNi7t_DQ==/109951174532734895.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Karma%20(Remix)%20Tim%20Dian"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/c6qi91MacgmqbhwNi7t_DQ==/109951174532734895.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 617765875,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=617765875",
+        "ncmArtistId": 13921141,
+        "ncmArtistName": "Tim Dian / VLAS OF BEATS",
+        "ncmName": "Karma (Remix)",
+        "ncmPicUrl": "https://p4.music.126.net/c6qi91MacgmqbhwNi7t_DQ==/109951174532734895.jpg",
+        "ncmCompany": "Студия СОЮЗ",
+        "publishTime": 1798128000000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=617765875"
       }
     }
   ]

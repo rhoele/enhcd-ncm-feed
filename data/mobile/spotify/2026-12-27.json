@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-27",
+  "timezone": "Asia/Shanghai",
+  "updated_at": "2026-12-26T20:09:21.144Z",
+  "count": 1,
+  "items": [
+    {
+      "id": "ncm_412624143",
+      "name": "Fireproof",
+      "artists": [
+        {
+          "name": "Skylen"
+        }
+      ],
+      "artistName": "Skylen",
+      "release_date": "2026-12-27",
+      "publishTime": 1798300800000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "LVLD MUSIC",
+      "matchedLabel": "LVLD Music",
+      "category": "dnb",
+      "picUrl": "https://p4.music.126.net/Z5GgH-UsWlk8ckkInQ-RDA==/109951174367130359.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Fireproof%20Skylen"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/Z5GgH-UsWlk8ckkInQ-RDA==/109951174367130359.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 412624143,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=412624143",
+        "ncmArtistId": 827503,
+        "ncmArtistName": "Skylen",
+        "ncmName": "Fireproof",
+        "ncmPicUrl": "https://p4.music.126.net/Z5GgH-UsWlk8ckkInQ-RDA==/109951174367130359.jpg",
+        "ncmCompany": "LVLD MUSIC",
+        "publishTime": 1798300800000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=412624143"
+      }
+    }
+  ]
+}
