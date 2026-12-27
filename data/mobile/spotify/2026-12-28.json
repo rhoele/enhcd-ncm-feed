@@ -1,0 +1,379 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-28",
+  "timezone": "Asia/Shanghai",
+  "updated_at": "2026-12-27T20:40:26.342Z",
+  "count": 8,
+  "items": [
+    {
+      "id": "ncm_411644109",
+      "name": "Crawling Back (feat. Donna Tella)",
+      "artists": [
+        {
+          "name": "Quadrophonics"
+        },
+        {
+          "name": "Donna Tella"
+        }
+      ],
+      "artistName": "Quadrophonics / Donna Tella",
+      "release_date": "2026-12-28",
+      "publishTime": 1798387200000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "spiration music",
+      "matchedLabel": "Spiration Music",
+      "category": "melodic-bass",
+      "picUrl": "https://p4.music.126.net/W0qR4JumVIpm3yL87Alh7Q==/109951174338050132.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Crawling%20Back%20(feat.%20Donna%20Tella)%20Quadrophonics"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/W0qR4JumVIpm3yL87Alh7Q==/109951174338050132.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 411644109,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=411644109",
+        "ncmArtistId": 15382106,
+        "ncmArtistName": "Quadrophonics / Donna Tella",
+        "ncmName": "Crawling Back (feat. Donna Tella)",
+        "ncmPicUrl": "https://p4.music.126.net/W0qR4JumVIpm3yL87Alh7Q==/109951174338050132.jpg",
+        "ncmCompany": "spiration music",
+        "publishTime": 1798387200000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=411644109"
+      }
+    },
+    {
+      "id": "ncm_617142933",
+      "name": "VESTIGE",
+      "artists": [
+        {
+          "name": "Devath"
+        },
+        {
+          "name": "Malva."
+        }
+      ],
+      "artistName": "Devath / Malva.",
+      "release_date": "2026-12-28",
+      "publishTime": 1798387200000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Interval Audio",
+      "matchedLabel": "Interval Audio",
+      "category": "dubstep-bass",
+      "picUrl": "https://p3.music.126.net/PtXznKMK3_JumoicOjY1-Q==/109951174508904835.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/VESTIGE%20Devath"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/PtXznKMK3_JumoicOjY1-Q==/109951174508904835.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 617142933,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=617142933",
+        "ncmArtistId": 34950491,
+        "ncmArtistName": "Devath / Malva.",
+        "ncmName": "VESTIGE",
+        "ncmPicUrl": "https://p3.music.126.net/PtXznKMK3_JumoicOjY1-Q==/109951174508904835.jpg",
+        "ncmCompany": "Interval Audio",
+        "publishTime": 1798387200000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=617142933"
+      }
+    },
+    {
+      "id": "ncm_617142937",
+      "name": "Poinciana",
+      "artists": [
+        {
+          "name": "ranunculi"
+        },
+        {
+          "name": "LAZERBLUE"
+        }
+      ],
+      "artistName": "ranunculi / LAZERBLUE",
+      "release_date": "2026-12-28",
+      "publishTime": 1798387200000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Interval Audio",
+      "matchedLabel": "Interval Audio",
+      "category": "dubstep-bass",
+      "picUrl": "https://p3.music.126.net/teEirVhBlrBv9nwO3baF4g==/109951174508907279.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Poinciana%20ranunculi"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/teEirVhBlrBv9nwO3baF4g==/109951174508907279.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 617142937,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=617142937",
+        "ncmArtistId": 59737847,
+        "ncmArtistName": "ranunculi / LAZERBLUE",
+        "ncmName": "Poinciana",
+        "ncmPicUrl": "https://p3.music.126.net/teEirVhBlrBv9nwO3baF4g==/109951174508907279.jpg",
+        "ncmCompany": "Interval Audio",
+        "publishTime": 1798387200000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=617142937"
+      }
+    },
+    {
+      "id": "ncm_617142942",
+      "name": "BOUNCE RIGHT",
+      "artists": [
+        {
+          "name": "Armaggethur"
+        },
+        {
+          "name": "PHORIZON"
+        }
+      ],
+      "artistName": "Armaggethur / PHORIZON",
+      "release_date": "2026-12-28",
+      "publishTime": 1798387200000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Interval Audio",
+      "matchedLabel": "Interval Audio",
+      "category": "dubstep-bass",
+      "picUrl": "https://p4.music.126.net/cS4X12BRuxprdkDbaEJfAQ==/109951174508905833.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/BOUNCE%20RIGHT%20Armaggethur"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/cS4X12BRuxprdkDbaEJfAQ==/109951174508905833.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 617142942,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=617142942",
+        "ncmArtistId": 56901373,
+        "ncmArtistName": "Armaggethur / PHORIZON",
+        "ncmName": "BOUNCE RIGHT",
+        "ncmPicUrl": "https://p4.music.126.net/cS4X12BRuxprdkDbaEJfAQ==/109951174508905833.jpg",
+        "ncmCompany": "Interval Audio",
+        "publishTime": 1798387200000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=617142942"
+      }
+    },
+    {
+      "id": "ncm_617143046",
+      "name": "SAD SYNTH",
+      "artists": [
+        {
+          "name": "MAKENIX"
+        },
+        {
+          "name": "Rog"
+        }
+      ],
+      "artistName": "MAKENIX / Rog",
+      "release_date": "2026-12-28",
+      "publishTime": 1798387200000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Interval Audio",
+      "matchedLabel": "Interval Audio",
+      "category": "dubstep-bass",
+      "picUrl": "https://p3.music.126.net/bSQZmYPYCT8VcCx05Dc1yA==/109951174508908403.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/SAD%20SYNTH%20MAKENIX"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/bSQZmYPYCT8VcCx05Dc1yA==/109951174508908403.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 617143046,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=617143046",
+        "ncmArtistId": 50640532,
+        "ncmArtistName": "MAKENIX / Rog",
+        "ncmName": "SAD SYNTH",
+        "ncmPicUrl": "https://p3.music.126.net/bSQZmYPYCT8VcCx05Dc1yA==/109951174508908403.jpg",
+        "ncmCompany": "Interval Audio",
+        "publishTime": 1798387200000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=617143046"
+      }
+    },
+    {
+      "id": "ncm_617143082",
+      "name": "high octane",
+      "artists": [
+        {
+          "name": "LAZERBLUE"
+        },
+        {
+          "name": "taix2"
+        }
+      ],
+      "artistName": "LAZERBLUE / taix2",
+      "release_date": "2026-12-28",
+      "publishTime": 1798387200000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Interval Audio",
+      "matchedLabel": "Interval Audio",
+      "category": "dubstep-bass",
+      "picUrl": "https://p3.music.126.net/PxO2vyS87dQuSYBig3N2ew==/109951174508912741.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/high%20octane%20LAZERBLUE"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/PxO2vyS87dQuSYBig3N2ew==/109951174508912741.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 617143082,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=617143082",
+        "ncmArtistId": 55536162,
+        "ncmArtistName": "LAZERBLUE / taix2",
+        "ncmName": "high octane",
+        "ncmPicUrl": "https://p3.music.126.net/PxO2vyS87dQuSYBig3N2ew==/109951174508912741.jpg",
+        "ncmCompany": "Interval Audio",
+        "publishTime": 1798387200000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=617143082"
+      }
+    },
+    {
+      "id": "ncm_617143901",
+      "name": "subsonic",
+      "artists": [
+        {
+          "name": "bailzwil"
+        }
+      ],
+      "artistName": "bailzwil",
+      "release_date": "2026-12-28",
+      "publishTime": 1798387200000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Interval Audio",
+      "matchedLabel": "Interval Audio",
+      "category": "dubstep-bass",
+      "picUrl": "https://p4.music.126.net/89w29xp3a_-abbLgAYZGVg==/109951174508910528.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/subsonic%20bailzwil"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/89w29xp3a_-abbLgAYZGVg==/109951174508910528.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 617143901,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=617143901",
+        "ncmArtistId": 56845917,
+        "ncmArtistName": "bailzwil",
+        "ncmName": "subsonic",
+        "ncmPicUrl": "https://p4.music.126.net/89w29xp3a_-abbLgAYZGVg==/109951174508910528.jpg",
+        "ncmCompany": "Interval Audio",
+        "publishTime": 1798387200000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=617143901"
+      }
+    },
+    {
+      "id": "ncm_617143938",
+      "name": "Eternal",
+      "artists": [
+        {
+          "name": "Slonkers"
+        }
+      ],
+      "artistName": "Slonkers",
+      "release_date": "2026-12-28",
+      "publishTime": 1798387200000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Interval Audio",
+      "matchedLabel": "Interval Audio",
+      "category": "dubstep-bass",
+      "picUrl": "https://p4.music.126.net/6QTKl7j-uJ0LnAi7SdfEPw==/109951174508910148.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Eternal%20Slonkers"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/6QTKl7j-uJ0LnAi7SdfEPw==/109951174508910148.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 617143938,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=617143938",
+        "ncmArtistId": 56848487,
+        "ncmArtistName": "Slonkers",
+        "ncmName": "Eternal",
+        "ncmPicUrl": "https://p4.music.126.net/6QTKl7j-uJ0LnAi7SdfEPw==/109951174508910148.jpg",
+        "ncmCompany": "Interval Audio",
+        "publishTime": 1798387200000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=617143938"
+      }
+    }
+  ]
+}
