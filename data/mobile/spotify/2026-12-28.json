@@ -2,9 +2,195 @@
   "schema_version": 1,
   "date": "2026-12-28",
   "timezone": "Asia/Shanghai",
-  "updated_at": "2026-12-27T20:40:26.342Z",
-  "count": 8,
+  "updated_at": "2026-12-29T00:43:24.162Z",
+  "count": 10,
   "items": [
+    {
+      "id": "ncm_617136436",
+      "name": "Armada Music Year Mix 2026",
+      "artists": [
+        {
+          "name": "Various Artists"
+        }
+      ],
+      "artistName": "Various Artists",
+      "release_date": "2026-12-28",
+      "publishTime": 1798387200000,
+      "album_type": "扫描合辑",
+      "total_tracks": 13,
+      "label": "Armada Music Albums",
+      "matchedLabel": "Armada",
+      "category": "house-trance",
+      "picUrl": "https://p4.music.126.net/0quGnnAJR20R7UPvSuGyJg==/109951174508681971.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Armada%20Music%20Year%20Mix%202026%20Various%20Artists"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/0quGnnAJR20R7UPvSuGyJg==/109951174508681971.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 617136436,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=617136436",
+        "ncmArtistId": 129601,
+        "ncmArtistName": "Various Artists",
+        "ncmName": "Armada Music Year Mix 2026",
+        "ncmPicUrl": "https://p4.music.126.net/0quGnnAJR20R7UPvSuGyJg==/109951174508681971.jpg",
+        "ncmCompany": "Armada Music Albums",
+        "publishTime": 1798387200000,
+        "tracks": [
+          {
+            "id": 3676709177,
+            "name": "ResuRection (Mixed)",
+            "artists": "Argy / Paul Oakenfold / Planet Perfecto Knights",
+            "link": "https://music.163.com/#/song?id=3676709177"
+          },
+          {
+            "id": 3676708586,
+            "name": "Like A Child (Mixed)",
+            "artists": "Armin van Buuren / Argy / Marlo Rex",
+            "link": "https://music.163.com/#/song?id=3676708586"
+          },
+          {
+            "id": 3676709173,
+            "name": "Beg You (Mixed)",
+            "artists": "Eelke Kleijn / Layla Benitez / Leo Wood",
+            "link": "https://music.163.com/#/song?id=3676709173"
+          },
+          {
+            "id": 3676708572,
+            "name": "Push It (Mixed)",
+            "artists": "Disco Lines / Maesic / Mason / Princess Superstar",
+            "link": "https://music.163.com/#/song?id=3676708572"
+          },
+          {
+            "id": 3676709183,
+            "name": "Confession (Mixed)",
+            "artists": "D.O.D / Poppy Baskcomb",
+            "link": "https://music.163.com/#/song?id=3676709183"
+          },
+          {
+            "id": 3676709182,
+            "name": "Careful (Mixed)",
+            "artists": "D.O.D / Izzy Bizu",
+            "link": "https://music.163.com/#/song?id=3676709182"
+          },
+          {
+            "id": 3676709174,
+            "name": "I'll Be There (Mixed)",
+            "artists": "D.O.D / Aya Anne",
+            "link": "https://music.163.com/#/song?id=3676709174"
+          },
+          {
+            "id": 3676708585,
+            "name": "Twice As Nice (Mixed)",
+            "artists": "D.O.D / Armand Van Helden / Sam Harper",
+            "link": "https://music.163.com/#/song?id=3676708585"
+          },
+          {
+            "id": 3676708567,
+            "name": "Closure (Mixed)",
+            "artists": "D.O.D / Hayley May",
+            "link": "https://music.163.com/#/song?id=3676708567"
+          },
+          {
+            "id": 3676708564,
+            "name": "Promise You (Mixed)",
+            "artists": "D.O.D / Flynn",
+            "link": "https://music.163.com/#/song?id=3676708564"
+          },
+          {
+            "id": 3676709184,
+            "name": "What The Future Holds (Mixed)",
+            "artists": "OTTAGON / Giuseppe Ottaviani / Lake Silver",
+            "link": "https://music.163.com/#/song?id=3676709184"
+          },
+          {
+            "id": 3676709157,
+            "name": "Come Together (Mixed)",
+            "artists": "Dam Swindle / DJ Pierre / Simon Doty",
+            "link": "https://music.163.com/#/song?id=3676709157"
+          },
+          {
+            "id": 3676709192,
+            "name": "Run Away (Mixed)",
+            "artists": "Giuseppe Ottaviani / Dicosis",
+            "link": "https://music.163.com/#/song?id=3676709192"
+          }
+        ],
+        "trackCount": 13,
+        "searchFallbackLink": "https://music.163.com/#/album?id=617136436"
+      }
+    },
+    {
+      "id": "ncm_616511885",
+      "name": "ey3luvmusic",
+      "artists": [
+        {
+          "name": "Various Artists"
+        }
+      ],
+      "artistName": "Various Artists",
+      "release_date": "2026-12-28",
+      "publishTime": 1798387200000,
+      "album_type": "扫描合辑",
+      "total_tracks": 3,
+      "label": "Interval Audio",
+      "matchedLabel": "Interval Audio",
+      "category": "dubstep-bass",
+      "picUrl": "https://p4.music.126.net/2ODPBWnszzk-zHnp5RYFPg==/109951174487176681.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/ey3luvmusic%20Various%20Artists"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/2ODPBWnszzk-zHnp5RYFPg==/109951174487176681.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 616511885,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=616511885",
+        "ncmArtistId": 51126015,
+        "ncmArtistName": "Various Artists",
+        "ncmName": "ey3luvmusic",
+        "ncmPicUrl": "https://p4.music.126.net/2ODPBWnszzk-zHnp5RYFPg==/109951174487176681.jpg",
+        "ncmCompany": "Interval Audio",
+        "publishTime": 1798387200000,
+        "tracks": [
+          {
+            "id": 3675237896,
+            "name": "Amber",
+            "artists": "Kretoal",
+            "link": "https://music.163.com/#/song?id=3675237896"
+          },
+          {
+            "id": 3675237893,
+            "name": "Poinciana",
+            "artists": "ranunculi / LAZERBLUE",
+            "link": "https://music.163.com/#/song?id=3675237893"
+          },
+          {
+            "id": 3675236912,
+            "name": "high octane",
+            "artists": "LAZERBLUE / taix2",
+            "link": "https://music.163.com/#/song?id=3675236912"
+          }
+        ],
+        "trackCount": 3,
+        "searchFallbackLink": "https://music.163.com/#/album?id=616511885"
+      }
+    },
     {
       "id": "ncm_411644109",
       "name": "Crawling Back (feat. Donna Tella)",

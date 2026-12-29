@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-29",
+  "timezone": "Asia/Shanghai",
+  "updated_at": "2026-12-29T00:43:24.162Z",
+  "count": 2,
+  "items": [
+    {
+      "id": "ncm_413996003",
+      "name": "Shattered Web",
+      "artists": [
+        {
+          "name": "Tactical Insertion"
+        },
+        {
+          "name": "DnB Doctor"
+        }
+      ],
+      "artistName": "Tactical Insertion / DnB Doctor",
+      "release_date": "2026-12-29",
+      "publishTime": 1798473600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "DnB Doctor.",
+      "matchedLabel": "DnB Doctor.",
+      "category": "dnb",
+      "picUrl": "https://p3.music.126.net/L4SjddWqu_P305S0f2ZLUw==/109951174408417111.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Shattered%20Web%20Tactical%20Insertion"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/L4SjddWqu_P305S0f2ZLUw==/109951174408417111.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 413996003,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=413996003",
+        "ncmArtistId": 58582701,
+        "ncmArtistName": "Tactical Insertion / DnB Doctor",
+        "ncmName": "Shattered Web",
+        "ncmPicUrl": "https://p3.music.126.net/L4SjddWqu_P305S0f2ZLUw==/109951174408417111.jpg",
+        "ncmCompany": "DnB Doctor.",
+        "publishTime": 1798473600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=413996003"
+      }
+    },
+    {
+      "id": "ncm_617740444",
+      "name": "Football",
+      "artists": [
+        {
+          "name": "Rom"
+        }
+      ],
+      "artistName": "Rom",
+      "release_date": "2026-12-29",
+      "publishTime": 1798473600000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "РУМЕДИА",
+      "matchedLabel": "Arctic Empire",
+      "category": "melodic-bass",
+      "picUrl": "https://p4.music.126.net/AEKq21L3iJ9jECxPK8y0SQ==/109951174530218551.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Football%20Rom"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/AEKq21L3iJ9jECxPK8y0SQ==/109951174530218551.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 617740444,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=617740444",
+        "ncmArtistId": 13170405,
+        "ncmArtistName": "Rom",
+        "ncmName": "Football",
+        "ncmPicUrl": "https://p4.music.126.net/AEKq21L3iJ9jECxPK8y0SQ==/109951174530218551.jpg",
+        "ncmCompany": "РУМЕДИА",
+        "publishTime": 1798473600000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=617740444"
+      }
+    }
+  ]
+}
