@@ -2,9 +2,66 @@
   "schema_version": 1,
   "date": "2026-12-29",
   "timezone": "Asia/Shanghai",
-  "updated_at": "2026-12-29T00:43:24.162Z",
-  "count": 2,
+  "updated_at": "2026-12-29T22:15:57.374Z",
+  "count": 3,
   "items": [
+    {
+      "id": "ncm_617242808",
+      "name": "Tonality: Embrace II",
+      "artists": [
+        {
+          "name": "Various Artists"
+        }
+      ],
+      "artistName": "Various Artists",
+      "release_date": "2026-12-29",
+      "publishTime": 1798473600000,
+      "album_type": "扫描合辑",
+      "total_tracks": 2,
+      "label": "Tonality",
+      "matchedLabel": "Tonality",
+      "category": "house-trance",
+      "picUrl": "https://p4.music.126.net/UK7qUJWQqZxM7KnKbJVnbQ==/109951174512080678.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Tonality%3A%20Embrace%20II%20Various%20Artists"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/UK7qUJWQqZxM7KnKbJVnbQ==/109951174512080678.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 617242808,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=617242808",
+        "ncmArtistId": 99052292,
+        "ncmArtistName": "Various Artists",
+        "ncmName": "Tonality: Embrace II",
+        "ncmPicUrl": "https://p4.music.126.net/UK7qUJWQqZxM7KnKbJVnbQ==/109951174512080678.jpg",
+        "ncmCompany": "Tonality",
+        "publishTime": 1798473600000,
+        "tracks": [
+          {
+            "id": 3676927686,
+            "name": "Sondering Sojourner",
+            "artists": "ArikXu",
+            "link": "https://music.163.com/#/song?id=3676927686"
+          },
+          {
+            "id": 3676927685,
+            "name": "from roses",
+            "artists": "sydelynes.",
+            "link": "https://music.163.com/#/song?id=3676927685"
+          }
+        ],
+        "trackCount": 2,
+        "searchFallbackLink": "https://music.163.com/#/album?id=617242808"
+      }
+    },
     {
       "id": "ncm_413996003",
       "name": "Shattered Web",

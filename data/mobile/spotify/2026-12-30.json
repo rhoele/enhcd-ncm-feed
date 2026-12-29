@@ -1,0 +1,267 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-30",
+  "timezone": "Asia/Shanghai",
+  "updated_at": "2026-12-29T22:15:57.374Z",
+  "count": 5,
+  "items": [
+    {
+      "id": "ncm_617465236",
+      "name": "MEGATON KICK 8",
+      "artists": [
+        {
+          "name": "Various Artists"
+        }
+      ],
+      "artistName": "Various Artists",
+      "release_date": "2026-12-30",
+      "publishTime": 1798560000000,
+      "album_type": "扫描合辑",
+      "total_tracks": 2,
+      "label": "HARDCORE TANO*C",
+      "matchedLabel": "HARDCORE TANO*C",
+      "category": "asian-bass",
+      "picUrl": "https://p4.music.126.net/X_8VrGuIXuKSrqbTqlxoFA==/109951174518475656.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/MEGATON%20KICK%208%20Various%20Artists"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/X_8VrGuIXuKSrqbTqlxoFA==/109951174518475656.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 617465236,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=617465236",
+        "ncmArtistId": 12645310,
+        "ncmArtistName": "Various Artists",
+        "ncmName": "MEGATON KICK 8",
+        "ncmPicUrl": "https://p4.music.126.net/X_8VrGuIXuKSrqbTqlxoFA==/109951174518475656.jpg",
+        "ncmCompany": "HARDCORE TANO*C",
+        "publishTime": 1798560000000,
+        "tracks": [
+          {
+            "id": 3677447412,
+            "name": "SET ME FREE",
+            "artists": "Yuta Imai",
+            "link": "https://music.163.com/#/song?id=3677447412"
+          },
+          {
+            "id": 3677447415,
+            "name": "LOCO",
+            "artists": "Laur",
+            "link": "https://music.163.com/#/song?id=3677447415"
+          }
+        ],
+        "trackCount": 2,
+        "searchFallbackLink": "https://music.163.com/#/album?id=617465236"
+      }
+    },
+    {
+      "id": "ncm_410732289",
+      "name": "Anywhere",
+      "artists": [
+        {
+          "name": "Lost Wolves"
+        },
+        {
+          "name": "Lyonheart"
+        }
+      ],
+      "artistName": "Lost Wolves / Lyonheart",
+      "release_date": "2026-12-30",
+      "publishTime": 1798560000000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "spiration music",
+      "matchedLabel": "Spiration Music",
+      "category": "melodic-bass",
+      "picUrl": "https://p4.music.126.net/G-uaH-vl0m5BGi5g7fqksQ==/109951174309602585.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Anywhere%20Lost%20Wolves"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/G-uaH-vl0m5BGi5g7fqksQ==/109951174309602585.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 410732289,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=410732289",
+        "ncmArtistId": 36722780,
+        "ncmArtistName": "Lost Wolves / Lyonheart",
+        "ncmName": "Anywhere",
+        "ncmPicUrl": "https://p4.music.126.net/G-uaH-vl0m5BGi5g7fqksQ==/109951174309602585.jpg",
+        "ncmCompany": "spiration music",
+        "publishTime": 1798560000000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=410732289"
+      }
+    },
+    {
+      "id": "ncm_414980595",
+      "name": "South West North East (Spijt Komt Later)",
+      "artists": [
+        {
+          "name": "Isabèl Usher"
+        },
+        {
+          "name": "Armin van Buuren"
+        },
+        {
+          "name": "EV"
+        }
+      ],
+      "artistName": "Isabèl Usher / Armin van Buuren / EV",
+      "release_date": "2026-12-30",
+      "publishTime": 1798560000000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Armada Music",
+      "matchedLabel": "Armada",
+      "category": "house-trance",
+      "picUrl": "http://p3.music.126.net/RDd2j182bo8L2ZRx2iK1gw==/109951174514032761.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/South%20West%20North%20East%20(Spijt%20Komt%20Later)%20Isab%C3%A8l%20Usher"
+      },
+      "images": [
+        {
+          "url": "http://p3.music.126.net/RDd2j182bo8L2ZRx2iK1gw==/109951174514032761.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 414980595,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=414980595",
+        "ncmArtistId": 27621,
+        "ncmArtistName": "Isabèl Usher / Armin van Buuren / EV",
+        "ncmName": "South West North East (Spijt Komt Later)",
+        "ncmPicUrl": "http://p3.music.126.net/RDd2j182bo8L2ZRx2iK1gw==/109951174514032761.jpg",
+        "ncmCompany": "Armada Music",
+        "publishTime": 1798560000000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=414980595"
+      }
+    },
+    {
+      "id": "ncm_416127964",
+      "name": "FSOE 995 - Future Sound Of Egypt Episode 995",
+      "artists": [
+        {
+          "name": "Aly & Fila"
+        },
+        {
+          "name": "Aly & Fila FSOE Radio"
+        },
+        {
+          "name": "Future Sound of Egypt"
+        }
+      ],
+      "artistName": "Aly & Fila / Aly & Fila FSOE Radio / Future Sound of Egypt",
+      "release_date": "2026-12-30",
+      "publishTime": 1798560000000,
+      "album_type": "扫描合辑",
+      "total_tracks": 1,
+      "label": "FSOE",
+      "matchedLabel": "FSOE",
+      "category": "house-trance",
+      "picUrl": "https://p3.music.126.net/X0evFcIOWtbzr9Mp4fAMFw==/109951174475749248.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/FSOE%20995%20-%20Future%20Sound%20Of%20Egypt%20Episode%20995%20Aly%20%26%20Fila"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/X0evFcIOWtbzr9Mp4fAMFw==/109951174475749248.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 416127964,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=416127964",
+        "ncmArtistId": 12046889,
+        "ncmArtistName": "Aly & Fila / Aly & Fila FSOE Radio / Future Sound of Egypt",
+        "ncmName": "FSOE 995 - Future Sound Of Egypt Episode 995",
+        "ncmPicUrl": "https://p3.music.126.net/X0evFcIOWtbzr9Mp4fAMFw==/109951174475749248.jpg",
+        "ncmCompany": "FSOE",
+        "publishTime": 1798560000000,
+        "tracks": [
+          {
+            "id": 3474455373,
+            "name": "Rebirth (FSOE995)",
+            "artists": "Driftmoon / XiJaro & Pitch",
+            "link": "https://music.163.com/#/song?id=3474455373"
+          }
+        ],
+        "trackCount": 1,
+        "searchFallbackLink": "https://music.163.com/#/album?id=416127964"
+      }
+    },
+    {
+      "id": "ncm_617410580",
+      "name": "Beyond The World",
+      "artists": [
+        {
+          "name": "Ultra Line"
+        },
+        {
+          "name": "K3nto"
+        }
+      ],
+      "artistName": "Ultra Line / K3nto",
+      "release_date": "2026-12-30",
+      "publishTime": 1798560000000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "FeelQ Recordings",
+      "matchedLabel": "FeelQ Recordings",
+      "category": "house-trance",
+      "picUrl": "https://p3.music.126.net/j6sd312Ei_keVaj-AA3ITA==/109951174517228534.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Beyond%20The%20World%20Ultra%20Line"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/j6sd312Ei_keVaj-AA3ITA==/109951174517228534.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 617410580,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=617410580",
+        "ncmArtistId": 37418013,
+        "ncmArtistName": "Ultra Line / K3nto",
+        "ncmName": "Beyond The World",
+        "ncmPicUrl": "https://p3.music.126.net/j6sd312Ei_keVaj-AA3ITA==/109951174517228534.jpg",
+        "ncmCompany": "FeelQ Recordings",
+        "publishTime": 1798560000000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=617410580"
+      }
+    }
+  ]
+}
