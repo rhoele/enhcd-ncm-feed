@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-31",
+  "timezone": "Asia/Shanghai",
+  "updated_at": "2026-12-30T22:05:57.552Z",
+  "count": 5,
+  "items": [
+    {
+      "id": "ncm_400099220",
+      "name": "Flexout Presents: 2026",
+      "artists": [
+        {
+          "name": "Various Artists"
+        }
+      ],
+      "artistName": "Various Artists",
+      "release_date": "2026-12-31",
+      "publishTime": 1798646400000,
+      "album_type": "扫描合辑",
+      "total_tracks": 2,
+      "label": "Flexout Audio",
+      "matchedLabel": "Flexout Audio",
+      "category": "dnb",
+      "picUrl": "https://p4.music.126.net/mv9TsSNgUJSDRmKNEEmEjQ==/109951173986700548.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Flexout%20Presents%3A%202026%20Various%20Artists"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/mv9TsSNgUJSDRmKNEEmEjQ==/109951173986700548.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 400099220,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=400099220",
+        "ncmArtistId": 315964,
+        "ncmArtistName": "Various Artists",
+        "ncmName": "Flexout Presents: 2026",
+        "ncmPicUrl": "https://p4.music.126.net/mv9TsSNgUJSDRmKNEEmEjQ==/109951173986700548.jpg",
+        "ncmCompany": "Flexout Audio",
+        "publishTime": 1798646400000,
+        "tracks": [
+          {
+            "id": 3440145624,
+            "name": "Powder VIP",
+            "artists": "Amoss",
+            "link": "https://music.163.com/#/song?id=3440145624"
+          },
+          {
+            "id": 3440145631,
+            "name": "AGK",
+            "artists": "Mystic State",
+            "link": "https://music.163.com/#/song?id=3440145631"
+          }
+        ],
+        "trackCount": 2,
+        "searchFallbackLink": "https://music.163.com/#/album?id=400099220"
+      }
+    },
+    {
+      "id": "ncm_409529025",
+      "name": "Chasing Dragons",
+      "artists": [
+        {
+          "name": "Bella Renee"
+        }
+      ],
+      "artistName": "Bella Renee",
+      "release_date": "2026-12-31",
+      "publishTime": 1798646400000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "bitbird",
+      "matchedLabel": "bitbird",
+      "category": "melodic-bass",
+      "picUrl": "https://p3.music.126.net/XoUI2iuOKgqFc9IPbgnj_Q==/109951174273696887.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Chasing%20Dragons%20Bella%20Renee"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/XoUI2iuOKgqFc9IPbgnj_Q==/109951174273696887.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 409529025,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=409529025",
+        "ncmArtistId": 32670387,
+        "ncmArtistName": "Bella Renee",
+        "ncmName": "Chasing Dragons",
+        "ncmPicUrl": "https://p3.music.126.net/XoUI2iuOKgqFc9IPbgnj_Q==/109951174273696887.jpg",
+        "ncmCompany": "bitbird",
+        "publishTime": 1798646400000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=409529025"
+      }
+    },
+    {
+      "id": "ncm_414982189",
+      "name": "Stage D",
+      "artists": [
+        {
+          "name": "Paperclip"
+        }
+      ],
+      "artistName": "Paperclip",
+      "release_date": "2026-12-31",
+      "publishTime": 1798646400000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Paperfunk Recordings",
+      "matchedLabel": "Paperfunk Recordings",
+      "category": "dnb",
+      "picUrl": "https://p3.music.126.net/aRSPN7sZwgk7l5lG49I5xg==/109951174439166059.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Stage%20D%20Paperclip"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/aRSPN7sZwgk7l5lG49I5xg==/109951174439166059.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 414982189,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=414982189",
+        "ncmArtistId": 449062,
+        "ncmArtistName": "Paperclip",
+        "ncmName": "Stage D",
+        "ncmPicUrl": "https://p3.music.126.net/aRSPN7sZwgk7l5lG49I5xg==/109951174439166059.jpg",
+        "ncmCompany": "Paperfunk Recordings",
+        "publishTime": 1798646400000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=414982189"
+      }
+    },
+    {
+      "id": "ncm_616480888",
+      "name": "Domino (2026 Remaster)",
+      "artists": [
+        {
+          "name": "Oxia"
+        }
+      ],
+      "artistName": "Oxia",
+      "release_date": "2026-12-31",
+      "publishTime": 1798646400000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Armada Music",
+      "matchedLabel": "Armada",
+      "category": "house-trance",
+      "picUrl": "https://p3.music.126.net/MXQcB8kEAQFmLAvOVMIVrQ==/109951174485681842.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Domino%20(2026%20Remaster)%20Oxia"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/MXQcB8kEAQFmLAvOVMIVrQ==/109951174485681842.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 616480888,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=616480888",
+        "ncmArtistId": 70638,
+        "ncmArtistName": "Oxia",
+        "ncmName": "Domino (2026 Remaster)",
+        "ncmPicUrl": "https://p3.music.126.net/MXQcB8kEAQFmLAvOVMIVrQ==/109951174485681842.jpg",
+        "ncmCompany": "Armada Music",
+        "publishTime": 1798646400000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=616480888"
+      }
+    },
+    {
+      "id": "ncm_618528824",
+      "name": "The little roads Deluxe edition",
+      "artists": [
+        {
+          "name": "Rom"
+        }
+      ],
+      "artistName": "Rom",
+      "release_date": "2026-12-31",
+      "publishTime": 1798646400000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "РУМЕДИА",
+      "matchedLabel": "Arctic Empire",
+      "category": "melodic-bass",
+      "picUrl": "https://p3.music.126.net/YRij1LpZ4QNFdv1fUVNiSg==/109951174562960521.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/The%20little%20roads%20Deluxe%20edition%20Rom"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/YRij1LpZ4QNFdv1fUVNiSg==/109951174562960521.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 618528824,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=618528824",
+        "ncmArtistId": 13170405,
+        "ncmArtistName": "Rom",
+        "ncmName": "The little roads Deluxe edition",
+        "ncmPicUrl": "https://p3.music.126.net/YRij1LpZ4QNFdv1fUVNiSg==/109951174562960521.jpg",
+        "ncmCompany": "РУМЕДИА",
+        "publishTime": 1798646400000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=618528824"
+      }
+    }
+  ]
+}
