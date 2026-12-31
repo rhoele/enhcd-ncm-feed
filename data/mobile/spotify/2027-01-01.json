@@ -1,0 +1,395 @@
+{
+  "schema_version": 1,
+  "date": "2027-01-01",
+  "timezone": "Asia/Shanghai",
+  "updated_at": "2026-12-31T21:56:57.387Z",
+  "count": 8,
+  "items": [
+    {
+      "id": "ncm_617242949",
+      "name": "Mithril: Best of 2026",
+      "artists": [
+        {
+          "name": "Various Artists"
+        }
+      ],
+      "artistName": "Various Artists",
+      "release_date": "2027-01-01",
+      "publishTime": 1798732800000,
+      "album_type": "扫描合辑",
+      "total_tracks": 3,
+      "label": "Mithril Records",
+      "matchedLabel": "Mithril Records",
+      "category": "dubstep-bass",
+      "picUrl": "https://p3.music.126.net/ASiZ2CGsDvRB4AWizVI9rw==/109951174512085667.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Mithril%3A%20Best%20of%202026%20Various%20Artists"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/ASiZ2CGsDvRB4AWizVI9rw==/109951174512085667.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 617242949,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=617242949",
+        "ncmArtistId": 55882771,
+        "ncmArtistName": "Various Artists",
+        "ncmName": "Mithril: Best of 2026",
+        "ncmPicUrl": "https://p3.music.126.net/ASiZ2CGsDvRB4AWizVI9rw==/109951174512085667.jpg",
+        "ncmCompany": "Mithril Records",
+        "publishTime": 1798732800000,
+        "tracks": [
+          {
+            "id": 3676928341,
+            "name": "DEADEYE 2026",
+            "artists": "DaRoost3R",
+            "link": "https://music.163.com/#/song?id=3676928341"
+          },
+          {
+            "id": 3676928339,
+            "name": "Discus",
+            "artists": "DaRoost3R",
+            "link": "https://music.163.com/#/song?id=3676928339"
+          },
+          {
+            "id": 3676928336,
+            "name": "Return of The Bros",
+            "artists": "DaRoost3R / K-Jax / JazzaDogga / DATSFIRE",
+            "link": "https://music.163.com/#/song?id=3676928336"
+          }
+        ],
+        "trackCount": 3,
+        "searchFallbackLink": "https://music.163.com/#/album?id=617242949"
+      }
+    },
+    {
+      "id": "ncm_363059038",
+      "name": "Let Me Go",
+      "artists": [
+        {
+          "name": "Drowning Soul"
+        }
+      ],
+      "artistName": "Drowning Soul",
+      "release_date": "2027-01-01",
+      "publishTime": 1798732800000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Melodic Bassment Records",
+      "matchedLabel": "Melodic Bassment Records",
+      "category": "melodic-bass",
+      "picUrl": "https://p3.music.126.net/qF0UHp0vDgCQwbZ_BXf2_A==/109951172777185755.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Let%20Me%20Go%20Drowning%20Soul"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/qF0UHp0vDgCQwbZ_BXf2_A==/109951172777185755.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 363059038,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=363059038",
+        "ncmArtistId": 60040043,
+        "ncmArtistName": "Drowning Soul",
+        "ncmName": "Let Me Go",
+        "ncmPicUrl": "https://p3.music.126.net/qF0UHp0vDgCQwbZ_BXf2_A==/109951172777185755.jpg",
+        "ncmCompany": "Melodic Bassment Records",
+        "publishTime": 1798732800000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=363059038"
+      }
+    },
+    {
+      "id": "ncm_398836584",
+      "name": "Long Way Home",
+      "artists": [
+        {
+          "name": "Luke van Behrends"
+        },
+        {
+          "name": "HEINEM"
+        }
+      ],
+      "artistName": "Luke van Behrends / HEINEM",
+      "release_date": "2027-01-01",
+      "publishTime": 1798732800000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Stardust",
+      "matchedLabel": "Stardust",
+      "category": "melodic-bass",
+      "picUrl": "https://p3.music.126.net/9wswubCiy-v4bHpLrIf0xw==/109951173952177930.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Long%20Way%20Home%20Luke%20van%20Behrends"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/9wswubCiy-v4bHpLrIf0xw==/109951173952177930.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 398836584,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=398836584",
+        "ncmArtistId": 58401166,
+        "ncmArtistName": "Luke van Behrends / HEINEM",
+        "ncmName": "Long Way Home",
+        "ncmPicUrl": "https://p3.music.126.net/9wswubCiy-v4bHpLrIf0xw==/109951173952177930.jpg",
+        "ncmCompany": "Stardust",
+        "publishTime": 1798732800000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=398836584"
+      }
+    },
+    {
+      "id": "ncm_410527858",
+      "name": "I'm Losting",
+      "artists": [
+        {
+          "name": "Sean Ven"
+        },
+        {
+          "name": "Flame3721"
+        },
+        {
+          "name": "LaDoSo"
+        }
+      ],
+      "artistName": "Sean Ven / Flame3721 / LaDoSo",
+      "release_date": "2027-01-01",
+      "publishTime": 1798732800000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "Stardust",
+      "matchedLabel": "Stardust",
+      "category": "melodic-bass",
+      "picUrl": "https://p3.music.126.net/4cctFYiBKHBuYk5Rkofl2w==/109951174304372218.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/I'm%20Losting%20Sean%20Ven"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/4cctFYiBKHBuYk5Rkofl2w==/109951174304372218.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 410527858,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=410527858",
+        "ncmArtistId": 51320834,
+        "ncmArtistName": "Sean Ven / Flame3721 / LaDoSo",
+        "ncmName": "I'm Losting",
+        "ncmPicUrl": "https://p3.music.126.net/4cctFYiBKHBuYk5Rkofl2w==/109951174304372218.jpg",
+        "ncmCompany": "Stardust",
+        "publishTime": 1798732800000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=410527858"
+      }
+    },
+    {
+      "id": "ncm_410708142",
+      "name": "The Music Never Ends",
+      "artists": [
+        {
+          "name": "gabriawll"
+        },
+        {
+          "name": "Phantasm"
+        }
+      ],
+      "artistName": "gabriawll / Phantasm",
+      "release_date": "2027-01-01",
+      "publishTime": 1798732800000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "NCS",
+      "matchedLabel": "NCS",
+      "category": "house-trance",
+      "picUrl": "https://p4.music.126.net/MAYV3FgQOV_P3oGVgTGXvg==/109951174309135694.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/The%20Music%20Never%20Ends%20gabriawll"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/MAYV3FgQOV_P3oGVgTGXvg==/109951174309135694.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 410708142,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=410708142",
+        "ncmArtistId": 37577663,
+        "ncmArtistName": "gabriawll / Phantasm",
+        "ncmName": "The Music Never Ends",
+        "ncmPicUrl": "https://p4.music.126.net/MAYV3FgQOV_P3oGVgTGXvg==/109951174309135694.jpg",
+        "ncmCompany": "NCS",
+        "publishTime": 1798732800000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=410708142"
+      }
+    },
+    {
+      "id": "ncm_413825097",
+      "name": "Red Chomper",
+      "artists": [
+        {
+          "name": "Durability"
+        },
+        {
+          "name": "DnB Doctor"
+        }
+      ],
+      "artistName": "Durability / DnB Doctor",
+      "release_date": "2027-01-01",
+      "publishTime": 1798732800000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "DnB Doctor.",
+      "matchedLabel": "DnB Doctor.",
+      "category": "dnb",
+      "picUrl": "https://p4.music.126.net/2KgRSthOB8Dy3D75zO_N7A==/109951174402037030.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Red%20Chomper%20Durability"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/2KgRSthOB8Dy3D75zO_N7A==/109951174402037030.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 413825097,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=413825097",
+        "ncmArtistId": 58582701,
+        "ncmArtistName": "Durability / DnB Doctor",
+        "ncmName": "Red Chomper",
+        "ncmPicUrl": "https://p4.music.126.net/2KgRSthOB8Dy3D75zO_N7A==/109951174402037030.jpg",
+        "ncmCompany": "DnB Doctor.",
+        "publishTime": 1798732800000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=413825097"
+      }
+    },
+    {
+      "id": "ncm_617070432",
+      "name": "Henceforth (Cover)",
+      "artists": [
+        {
+          "name": "MyGO!!!!!"
+        }
+      ],
+      "artistName": "MyGO!!!!!",
+      "release_date": "2027-01-01",
+      "publishTime": 1798732800000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "ブシロードミュージック",
+      "matchedLabel": "Arctic Empire",
+      "category": "melodic-bass",
+      "picUrl": "https://p3.music.126.net/dQ66U_fZN7a9JmxBtviqHA==/109951174506915815.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Henceforth%20(Cover)%20MyGO!!!!!"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/dQ66U_fZN7a9JmxBtviqHA==/109951174506915815.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 617070432,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=617070432",
+        "ncmArtistId": 54743836,
+        "ncmArtistName": "MyGO!!!!!",
+        "ncmName": "Henceforth (Cover)",
+        "ncmPicUrl": "https://p3.music.126.net/dQ66U_fZN7a9JmxBtviqHA==/109951174506915815.jpg",
+        "ncmCompany": "ブシロードミュージック",
+        "publishTime": 1798732800000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=617070432"
+      }
+    },
+    {
+      "id": "ncm_618022385",
+      "name": "Wotsit Like EP",
+      "artists": [
+        {
+          "name": "The Sauce"
+        }
+      ],
+      "artistName": "The Sauce",
+      "release_date": "2027-01-01",
+      "publishTime": 1798732800000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "V Recordings",
+      "matchedLabel": "V Recordings",
+      "category": "dnb",
+      "picUrl": "https://p3.music.126.net/Pg6oJLCEF9bUMInUWVmbTg==/109951174547643605.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Wotsit%20Like%20EP%20The%20Sauce"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/Pg6oJLCEF9bUMInUWVmbTg==/109951174547643605.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 618022385,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=618022385",
+        "ncmArtistId": 13408837,
+        "ncmArtistName": "The Sauce",
+        "ncmName": "Wotsit Like EP",
+        "ncmPicUrl": "https://p3.music.126.net/Pg6oJLCEF9bUMInUWVmbTg==/109951174547643605.jpg",
+        "ncmCompany": "V Recordings",
+        "publishTime": 1798732800000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=618022385"
+      }
+    }
+  ]
+}
