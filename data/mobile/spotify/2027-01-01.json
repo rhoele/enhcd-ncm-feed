@@ -2,8 +2,8 @@
   "schema_version": 1,
   "date": "2027-01-01",
   "timezone": "Asia/Shanghai",
-  "updated_at": "2026-12-31T21:56:57.387Z",
-  "count": 8,
+  "updated_at": "2027-01-01T22:15:33.807Z",
+  "count": 10,
   "items": [
     {
       "id": "ncm_617242949",
@@ -66,6 +66,126 @@
         ],
         "trackCount": 3,
         "searchFallbackLink": "https://music.163.com/#/album?id=617242949"
+      }
+    },
+    {
+      "id": "ncm_414556768",
+      "name": "Blackout: Best Of 2026",
+      "artists": [
+        {
+          "name": "Various Artists"
+        }
+      ],
+      "artistName": "Various Artists",
+      "release_date": "2027-01-01",
+      "publishTime": 1798732800000,
+      "album_type": "扫描合辑",
+      "total_tracks": 3,
+      "label": "Blackout Music NL",
+      "matchedLabel": "Blackout Music NL",
+      "category": "dnb",
+      "picUrl": "https://p4.music.126.net/BnfJEfDxAe9xdNMA5c4-4g==/109951174427524667.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/Blackout%3A%20Best%20Of%202026%20Various%20Artists"
+      },
+      "images": [
+        {
+          "url": "https://p4.music.126.net/BnfJEfDxAe9xdNMA5c4-4g==/109951174427524667.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 414556768,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=414556768",
+        "ncmArtistId": 139553,
+        "ncmArtistName": "Various Artists",
+        "ncmName": "Blackout: Best Of 2026",
+        "ncmPicUrl": "https://p4.music.126.net/BnfJEfDxAe9xdNMA5c4-4g==/109951174427524667.jpg",
+        "ncmCompany": "Blackout Music NL",
+        "publishTime": 1798732800000,
+        "tracks": [
+          {
+            "id": 3471067479,
+            "name": "Deep In The Grave",
+            "artists": "Prolix / PENGSHUi",
+            "link": "https://music.163.com/#/song?id=3471067479"
+          },
+          {
+            "id": 3471067477,
+            "name": "No Turning Back",
+            "artists": "Prolix",
+            "link": "https://music.163.com/#/song?id=3471067477"
+          },
+          {
+            "id": 3471067468,
+            "name": "Full Savagery",
+            "artists": "Prolix / PENGSHUi",
+            "link": "https://music.163.com/#/song?id=3471067468"
+          }
+        ],
+        "trackCount": 3,
+        "searchFallbackLink": "https://music.163.com/#/album?id=414556768"
+      }
+    },
+    {
+      "id": "ncm_413804388",
+      "name": "BEST 2026",
+      "artists": [
+        {
+          "name": "Various Artists"
+        }
+      ],
+      "artistName": "Various Artists",
+      "release_date": "2027-01-01",
+      "publishTime": 1798732800000,
+      "album_type": "扫描合辑",
+      "total_tracks": 2,
+      "label": "High Resistance",
+      "matchedLabel": "High Resistance",
+      "category": "house-trance",
+      "picUrl": "https://p3.music.126.net/RMJTT75hzleN1LG2UT1tTg==/109951174401134458.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/BEST%202026%20Various%20Artists"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/RMJTT75hzleN1LG2UT1tTg==/109951174401134458.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 413804388,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=413804388",
+        "ncmArtistId": 31989612,
+        "ncmArtistName": "Various Artists",
+        "ncmName": "BEST 2026",
+        "ncmPicUrl": "https://p3.music.126.net/RMJTT75hzleN1LG2UT1tTg==/109951174401134458.jpg",
+        "ncmCompany": "High Resistance",
+        "publishTime": 1798732800000,
+        "tracks": [
+          {
+            "id": 3469419240,
+            "name": "Anyway",
+            "artists": "Unknown Being / Sindicate",
+            "link": "https://music.163.com/#/song?id=3469419240"
+          },
+          {
+            "id": 3469419242,
+            "name": "Отпусти Меня",
+            "artists": "Punchman / Krot",
+            "link": "https://music.163.com/#/song?id=3469419242"
+          }
+        ],
+        "trackCount": 2,
+        "searchFallbackLink": "https://music.163.com/#/album?id=413804388"
       }
     },
     {

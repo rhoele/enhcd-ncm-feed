@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "date": "2027-01-02",
+  "timezone": "Asia/Shanghai",
+  "updated_at": "2027-01-01T22:15:33.807Z",
+  "count": 1,
+  "items": [
+    {
+      "id": "ncm_617070429",
+      "name": "モエチャッカファイア (Cover)",
+      "artists": [
+        {
+          "name": "Ave Mujica"
+        }
+      ],
+      "artistName": "Ave Mujica",
+      "release_date": "2027-01-02",
+      "publishTime": 1798819200000,
+      "album_type": "扫描新作",
+      "total_tracks": 1,
+      "label": "ブシロードミュージック",
+      "matchedLabel": "Arctic Empire",
+      "category": "melodic-bass",
+      "picUrl": "https://p3.music.126.net/pAjWlOXW1P2hNmlyK746zw==/109951174506913411.jpg",
+      "external_urls": {
+        "spotify": "https://open.spotify.com/search/%E3%83%A2%E3%82%A8%E3%83%81%E3%83%A3%E3%83%83%E3%82%AB%E3%83%95%E3%82%A1%E3%82%A4%E3%82%A2%20(Cover)%20Ave%20Mujica"
+      },
+      "images": [
+        {
+          "url": "https://p3.music.126.net/pAjWlOXW1P2hNmlyK746zw==/109951174506913411.jpg",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "source": "ncm-label-radar",
+      "ncmMatch": {
+        "matched": true,
+        "score": 1,
+        "ncmAlbumId": 617070429,
+        "ncmAlbumLink": "https://music.163.com/#/album?id=617070429",
+        "ncmArtistId": 56525844,
+        "ncmArtistName": "Ave Mujica",
+        "ncmName": "モエチャッカファイア (Cover)",
+        "ncmPicUrl": "https://p3.music.126.net/pAjWlOXW1P2hNmlyK746zw==/109951174506913411.jpg",
+        "ncmCompany": "ブシロードミュージック",
+        "publishTime": 1798819200000,
+        "tracks": [],
+        "trackCount": 0,
+        "searchFallbackLink": "https://music.163.com/#/album?id=617070429"
+      }
+    }
+  ]
+}
